@@ -202,7 +202,7 @@ void loop() {
 
 ## 📋 Grading Rubric: Lab Activity 1 (5% Total)
 
-**Submission Requirements:** Submit a short PDF document containing screenshots/photos of the rEFInd boot menu, the Talker/Listener terminal output, the Arduino IDE "Done uploading" message, and the `/esp32_ping` topic echo output. **Upload this compiled PDF to the UTHM Author Platform (Individual Activity).**
+**Submission Requirements:** Submit a short PDF document containing screenshots/photos of the rEFInd boot menu, the Talker/Listener terminal output, the Arduino IDE "Done uploading" message, and the `/esp32_ping` topic echo output. **Upload this compiled PDF to the UTHM Author Platform (Group Activities).**
 
 | Evaluation Criteria | Excellent (Full Points) | Satisfactory (Partial Points) | Needs Improvement (Zero Points) | Max Points |
 | :--- | :--- | :--- | :--- | :--- |
