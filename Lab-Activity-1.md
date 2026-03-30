@@ -88,7 +88,7 @@ Open a new Terminal and carefully run these commands:
 
 ---
 
-## Part D: Verifying the ROS 2 Installation 🗣️👂
+## Part D: Verifying the ROS 2 Installation 
 
 **Step 1:** Open a Terminal and run: `ros2 run demo_nodes_cpp talker`
 **Step 2:** Open a *second* Terminal and run: `ros2 run demo_nodes_py listener`
