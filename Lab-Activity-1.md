@@ -1,4 +1,4 @@
-# 📋 Lab Activity 1: The Robotics Workstation Foundation
+# 📋 The Robotics Workstation Foundation
 
 **Objective:** Set up a dual-boot environment (Windows 11 and Ubuntu 24.04), install ROS 2 Jazzy Jalisco, and configure a micro-ROS hardware bridge using an ESP32 microcontroller.
 
