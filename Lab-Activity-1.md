@@ -182,4 +182,33 @@ void loop() {
   RCSOFTCHECK(rclc_executor_spin_some(&executor, RCL_MS_TO_NS(100)));
 }
 ```
-# dasds
+**Step 5: Verifying the Hardware Connection 🤝**
+1. With the Agent running in one terminal, open a new Terminal.
+2. Run `ros2 topic list`. You should see `/esp32_ping`.
+3. Run `ros2 topic echo /esp32_ping` to watch the data arrive from your microcontroller!
+
+---
+
+## Troubleshooting Common Issues 🛠️
+
+* **Boots straight to Windows:** Enter BIOS/UEFI settings (F2/F10/Del) and change "Boot Option #1" to `ubuntu` or `rEFInd`.
+* **Arduino "Permission denied" on serial port:** Open Terminal, run `sudo usermod -a -G dialout $USER`, and restart your computer.
+* **"ros2: command not found":** Ensure you sourced the environment by running `source /opt/ros/jazzy/setup.bash`.
+* **Topic `/esp32_ping` not showing:** * Verify Wi-Fi SSID, Password, and Agent IP in the Arduino code.
+    * Ensure both devices are on the exact same network.
+    * Open port 8888 on Ubuntu by running `sudo ufw allow 8888/udp`.
+
+---
+
+## 📋 Grading Rubric: Lab Activity 1 (5% Total)
+
+**Submission Requirements:** Submit a short PDF document containing screenshots/photos of the rEFInd boot menu, the Talker/Listener terminal output, the Arduino IDE "Done uploading" message, and the `/esp32_ping` topic echo output. **Upload this compiled PDF to the UTHM Author Platform (Individual Activity).**
+
+| Evaluation Criteria | Excellent (Full Points) | Satisfactory (Partial Points) | Needs Improvement (Zero Points) | Max Points |
+| :--- | :--- | :--- | :--- | :--- |
+| **Part A & B: Dual-Boot Environment** | Provides clear photo of rEFInd boot screen showing both OS options. (1.0 pt) | Shows evidence of Ubuntu installation, but dual-boot/rEFInd menu is missing or bypassed. (0.5 pts) | No evidence of successful Ubuntu or dual-boot setup. (0 pts) | **1.0** |
+| **Part C & D: ROS 2 Core Setup** | Talker and Listener terminal screenshots clearly show successful message passing. (1.0 pt) | Shows ROS 2 is installed (e.g., terminal prompt), but Talker/Listener test failed or is missing. (0.5 pts) | No evidence of ROS 2 installation or functionality. (0 pts) | **1.0** |
+| **Part E: micro-ROS Agent & Network** | Terminal screenshot proves the micro-ROS agent is successfully built and listening on port 8888. (1.0 pt) | Agent is built (shows workspace setup) but fails to run or listen on the correct port. (0.5 pts) | Workspace not created; Agent build failed or missing. (0 pts) | **1.0** |
+| **Part E: ESP32 Hardware Integration** | Screenshot clearly shows `ros2 topic echo /esp32_ping` receiving incrementing integers from the ESP32. (1.5 pts) | Code uploaded to ESP32 successfully, but no messages are arriving at the Ubuntu Agent (network/topic error). (0.75 pts) | ESP32 not flashed or not communicating. (0 pts) | **1.5** |
+| **Documentation & Code Quality** | Submission is clearly formatted, and the `.ino` code file is included with correct network modifications. (0.5 pts) | Submission is disorganized, or the code file is missing/unmodified. (0.25 pts) | No document submitted. (0 pts) | **0.5** |
+| **Total** | | | | **5.0 / 5.0** |
