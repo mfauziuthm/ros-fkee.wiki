@@ -10,21 +10,21 @@ Before altering your computer's hard drive, we must create a bootable installati
 
 **Step 1: Download the Ubuntu 24.04 ISO**
 * Navigate to the official Ubuntu download page.
-* Download the **Ubuntu 24.04 LTS (Noble Numbat) Desktop image** (64-bit version). 💿
+* Download the **Ubuntu 24.04 LTS (Noble Numbat) Desktop image** (64-bit version).
 
 **Step 2: Create the Live USB with Raspberry Pi Imager**
 * Download and install the **Raspberry Pi Imager** on your Windows machine.
 * Insert a USB thumb drive (at least 8GB). **Warning:** Everything on this drive will be erased!
 * Open the Imager. Under **Choose OS**, scroll to the bottom and select **Use custom**. Browse and select your downloaded Ubuntu 24.04 ISO.
 * Under **Choose Storage**, select your USB thumb drive.
-* Click **Write** and wait for the process to complete. ⚡
+* Click **Write** and wait for the process to complete.
 
 **Step 3: Prepare the Windows Drive (Shrink Volume)**
 * In Windows, right-click the Start button and select **Disk Management**.
 * Locate your primary Windows partition (usually the `C:` drive).
 * Right-click it and select **Shrink Volume**.
 * Enter the amount of space to shrink in megabytes (e.g., `102400` for roughly 100GB).
-* Click **Shrink**. You will now see a black bar labeled **Unallocated Space**. Leave it exactly like this! 🛡️
+* Click **Shrink**. You will now see a black bar labeled **Unallocated Space**. Leave it exactly like this! 
 
 ---
 
@@ -32,8 +32,8 @@ Before altering your computer's hard drive, we must create a bootable installati
 
 **Step 1: Accessing the Boot Menu**
 * Insert your flashed Ubuntu USB drive and restart the computer.
-* As soon as the manufacturer logo appears, rapidly tap your computer's **Boot Menu Key** (Common keys: Dell=F12, HP=F9, Lenovo=F12, Asus=Esc/F8, Acer=F12).
-* Select your USB drive (often labeled "UEFI: [Your USB Brand]") and press **Enter**. 🚀
+* As soon as the manufacturer logo appears, rapidly tap your computer's **Boot Menu Key** (Common keys: Dell=F12, HP=F9, Lenovo=F12, Asus=Esc/F2, Acer=F12 or you may search to find the correct key for your computer's model).
+* Select your USB drive (often labeled "UEFI: [Your USB Brand]") and press **Enter**. 
 
 **Step 2: Installing Ubuntu 24.04**
 * Select **Try or Install Ubuntu**.
