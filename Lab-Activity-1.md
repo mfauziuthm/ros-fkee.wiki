@@ -23,7 +23,7 @@ Before altering your computer's hard drive, we must create a bootable installati
 * In Windows, right-click the Start button and select **Disk Management**.
 * Locate your primary Windows partition (usually the `C:` drive).
 * Right-click it and select **Shrink Volume**.
-* Enter the amount of space to shrink in megabytes (e.g., `102400` for roughly 100GB).
+* Enter the amount of space to shrink in megabytes (e.g., `102400` for roughly 100GB). My suggestion is 64GB.
 * Click **Shrink**. You will now see a black bar labeled **Unallocated Space**. Leave it exactly like this! 
 
 ---
@@ -103,7 +103,7 @@ If the listener terminal prints messages matching the talker terminal, your ROS 
 1. Open Arduino IDE. Go to **File > Preferences**.
 2. Add to Additional boards manager URLs: `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
 3. Go to **Tools > Board > Boards Manager**, install `esp32` by Espressif.
-4. Go to **Sketch > Include Library > Manage Libraries**, install `micro_ros_arduino`.
+4. Go to **Sketch > Include Library > Manage Libraries**, install `micro_ros_arduino`. If not available, download the library from https://github.com/micro-ROS/micro_ros_arduino/archive/refs/tags/v2.0.8-jazzy.zip and then add it in Sketch menu >> Include Library >> Add .ZIP Library
 
 **Step 2: Building the micro-ROS Agent 🏗️**
 Open a Terminal and run:
