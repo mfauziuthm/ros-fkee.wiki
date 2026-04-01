@@ -1,4 +1,4 @@
-# 📖 Chapter 6: Hardware Integration and micro-ROS
+# 📖 Hardware Integration and micro-ROS
 
 ## 1. The Resource Gap 💻 vs 🔌
 Up until now, we have run ROS 2 on a laptop or a Raspberry Pi. These devices have Gigabytes of RAM, powerful multi-core processors, and run a full operating system like Ubuntu. 
