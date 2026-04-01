@@ -13,8 +13,6 @@ Welcome to the official course repository for the Robot Operating System at the 
 * **Session:** 2025-2026 
 * **Prerequisite:** None 
 
----
-
 👨‍🏫 Academic Staff
 * [Ts. Mohamad Fauzi bin Zakaria](https://community.uthm.edu.my/mfauzi) 
 * [PM Ir. Dr. Herdawatie binti Abdul Kadir](https://community.uthm.edu.my/watie)
