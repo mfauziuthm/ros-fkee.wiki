@@ -3,7 +3,7 @@
 
 ## 📚 1. Lecture Notes
 
-* [Chapter 1: Introduction to Modern Robotics & ROS 2](Chapter-1)
+* [Chapter 1: Introduction to ROS](Chapter-1)
 * [Chapter 2: ROS 2 Architecture, Workspaces, and Packages](Chapter-2-Architecture)
 * [Chapter 3: Nodes, Topics, and Messages (Publisher/Subscriber)](Chapter-3-Topics)
 * [Chapter 4: Services and Actions in ROS 2](Chapter-4-Services-Actions)
