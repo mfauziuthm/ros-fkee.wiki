@@ -103,7 +103,8 @@ If the listener terminal prints messages matching the talker terminal, your ROS 
 1. Open Arduino IDE. Go to **File > Preferences**.
 2. Add to Additional boards manager URLs: `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
 3. Go to **Tools > Board > Boards Manager**, install `esp32` by Espressif.
-4. Go to **Sketch > Include Library > Manage Libraries**, install `micro_ros_arduino`. If not available, download the library from https://github.com/micro-ROS/micro_ros_arduino/archive/refs/tags/v2.0.8-jazzy.zip and then add it in Sketch menu >> Include Library >> Add .ZIP Library
+4. Download the micro-ROS library from https://github.com/micro-ROS/micro_ros_arduino/archive/refs/tags/v2.0.8-jazzy.zip
+4. Then, go to **Sketch > Include Library > Add .ZIP Library...**,  to add the micro-ROS library
 
 **Step 2: Building the micro-ROS Agent 🏗️**
 Open a Terminal and run:
