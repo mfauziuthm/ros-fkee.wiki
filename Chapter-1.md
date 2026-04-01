@@ -1,4 +1,4 @@
-# 📖 Chapter 1: Introduction to Modern Robotics & ROS 2
+# 📖 Introduction to Modern Robotics & ROS 2
 
 ## 1. The Landscape of Modern Robotics
 Historically, robotics software was written from scratch for every new robot. A team building a robotic arm would have to write their own hardware drivers, kinematic solvers, and communication protocols. 
