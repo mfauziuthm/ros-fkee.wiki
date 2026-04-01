@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/UTHM_logo.png" alt="UTHM Logo" width="200"/>
+  <img src="https://www.uthm.edu.my/en/downloads/uthm-official-logo/26-logo-rasmi-uthm/file" alt="UTHM Logo" width="200"/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="https://fkee.uthm.edu.my/images/fkee_logo.png" alt="FKEE Logo" width="200"/>
 </p>
 
 <h1 align="center">BEE41603: Robot Operating System (ROS)</h1>
 
-Welcome to the official course repository for BEE41603. Below you will find the directory for all lecture materials, laboratory activities, and required reading.
+Welcome to the official course repository for BEE41603. Below is the directory for all lecture materials, laboratory activities, and required reading.
 
 ---
 
