@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/mfauziuthm/ros-fkee/blob/main/Logo/logo-uthm-web.png" alt="UTHM Logo" width="100"/>
+  <img src="https://github.com/mfauziuthm/ros-fkee/blob/main/Logo/logo-uthm-web.png" alt="UTHM Logo" width="250"/>
 </p>
 
 <h1 align="center">BEE41603: Robot Operating System (ROS)</h1>
@@ -7,7 +7,7 @@
 Welcome to the official course repository for BEE41603. Below is the directory for all lecture materials, laboratory activities, and required reading.
 
 ---
-## 📖 3. References List
+## 📖 References List
 
 **Official Documentation**
 * [ROS 2 Jazzy Jalisco Official Documentation](https://docs.ros.org/en/jazzy/index.html)
