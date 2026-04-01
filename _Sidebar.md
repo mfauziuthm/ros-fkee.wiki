@@ -4,20 +4,12 @@
 ## 📚 1. Lecture Notes
 
 * [Chapter 1: Introduction to ROS](Chapter-1)
-* [Chapter 2: ROS 2 Architecture, Workspaces, and Packages](Chapter-2-Architecture)
-* [Chapter 3: Nodes, Topics, and Messages (Publisher/Subscriber)](Chapter-3-Topics)
-* [Chapter 4: Services and Actions in ROS 2](Chapter-4-Services-Actions)
-* [Chapter 5: Coordinate Frames and TF2](Chapter-5-TF2)
-* [Chapter 6: Hardware Integration and micro-ROS](Chapter-6-Micro-ROS)
+* [Chapter 2: Foundation](Chapter-2)
 
 ---
 
 ## 💻 2. Lab Activity
 
-* [Lab Activity 1: The Robotics Workstation Foundation (Dual-Boot & micro-ROS Setup)](Lab-Activity-1)
-* [Lab Activity 2: Creating Workspaces, Packages, and Basic Nodes](Lab-Activity-2)
-* [Lab Activity 3: Implementing Publisher and Subscriber Nodes](Lab-Activity-3)
-* [Lab Activity 4: Writing Custom Services and Client Nodes](Lab-Activity-4)
-* [Lab Activity 5: Interfacing Hardware with ESP32 and micro-ROS](Lab-Activity-5)
-* [Lab Activity 6: Mobile Robot Kinematics and Teleoperation](Lab-Activity-6)
+* [Lab Activity 1: The Robotics Workstation Foundation](Lab-Activity-1)
+
 
