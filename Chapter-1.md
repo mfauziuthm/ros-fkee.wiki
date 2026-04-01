@@ -27,12 +27,30 @@ While ROS 1 became the academic standard, it relied on a centralized Master Node
 Data Distribution Service (DDS) is an industry standard used in aerospace and military systems. It operates on a Publish/Subscribe model but adds **Quality of Service (QoS)** settings. For example, a camera feed might use "Best Effort" QoS (dropping a frame is okay to keep latency low), while a critical stop command uses "Reliable" QoS (the message *must* be delivered).
 
 ## 🌐 1.3 ROS 2 Distributions & Ecosystem
-In this course, we use **ROS 2 Jazzy Jalisco**. Released in May 2024 for Ubuntu 24.04 LTS, it is a Long Term Support release that will receive updates until May 2029.
 
-When building applications, we rely on the broader ecosystem:
-* **📦 Packages:** The fundamental modular unit of ROS 2 (e.g., separating a LiDAR driver from a path-planning algorithm).
-* **📁 Workspaces:** The directory where you build your custom packages.
-* **🛠️ Colcon:** The build tool used to compile your workspace code.
+### 🐢 1.3.1 ROS 2 Distributions (Versions)
+Just like Ubuntu has versions (e.g., 22.04, 24.04), ROS 2 releases new software updates called **Distributions**. 
+* **Naming Convention:** They are released alphabetically and are often named after turtle species (e.g., *Foxy Fitzroy*, *Humble Hawksbill*, *Iron Irwini*, *Jazzy Jalisco*).
+* **LTS vs. Non-LTS:** Distributions are either standard releases (supported for 1.5 years) or **Long Term Support (LTS)** releases (supported for 5 years). In commercial robotics, LTS releases are preferred for stability.
+* **Our Course Standard:** In this course, we use **ROS 2 Jazzy Jalisco**. Released in May 2024, it is an LTS distribution designed to run specifically on **Ubuntu 24.04 LTS (Noble Numbat)**. 
+
+### 🏗️ 1.3.2 The ROS 2 Ecosystem: How Code is Organized
+When you write software in ROS 2, you don't just write a standalone script. You participate in a structured ecosystem designed for sharing and compiling complex code. 
+
+**1. Workspaces 📁**
+A workspace is the root directory on your computer where you develop your ROS 2 code (often named `ros2_ws`). When you compile your code, the system automatically creates a specific folder structure:
+* `src/`: Where you put your actual source code (Python/C++ files).
+* `build/`: Where intermediate files are stored during compilation.
+* `install/`: Where the final executable files are placed.
+* `log/`: Where error logs and warnings are saved.
+
+**2. Packages 📦**
+The `src/` folder doesn't just hold loose code files; it holds **Packages**. A package is the fundamental unit of ROS 2. It is a container that holds your code, configurations, and a list of dependencies. 
+* By organizing code into packages (e.g., one package for a camera driver, another for wheel control), you can easily share that specific capability with the global ROS community without sharing your entire robot's codebase.
+
+**3. Colcon (The Build Tool) 🛠️**
+Because a ROS 2 workspace might contain a mix of C++ packages (which need to be compiled) and Python packages (which are interpreted), we use a universal build tool called `colcon`. 
+* Running the command `colcon build` inside your workspace tells the computer to look through every package in your `src/` folder, figure out what language it is written in, and properly prepare it to run in the `install/` folder.
 
 ## 🚀 1.4 Application to Ground, Air, and Marine Robotics
 Because ROS 2 is highly modular, the exact same software architecture and tools can be applied across completely different environments. Here are some notable open-source projects across different domains:
