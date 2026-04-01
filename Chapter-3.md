@@ -1,4 +1,4 @@
-# 📖 Chapter 3: Nodes, Topics, and Messages (Publisher/Subscriber)
+# 📖 Nodes, Topics, and Messages (Publisher/Subscriber)
 
 ## 1. The ROS 2 Computation Graph
 Before looking at individual components, we need to understand how a ROS 2 system operates as a whole. A running ROS 2 system is essentially a peer-to-peer network called the **Computation Graph**.
