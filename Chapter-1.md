@@ -44,6 +44,6 @@ This modular architecture applies across different environments:
 As we move to Chapter 2, you'll begin working with **Nodes** (single executable programs) and **Topics** (the named buses for exchanging data). 
 
 When you run into bugs along the way, the ROS community is your best resource:
-* **🗣️ ROS Discourse:** The official forum for news and architectural discussions.
-* **❓ Robotics Stack Exchange:** The best place for troubleshooting and programming help.
-* **💻 GitHub:** Where the open-source code lives and issues are tracked.
+* **🗣️ [ROS Discourse](https://discourse.ros.org/):** The official forum for news, release updates, and major architectural discussions.
+* **❓ [Robotics Stack Exchange](https://robotics.stackexchange.com/):** The best place to search for specific error codes, troubleshooting, and programming help.
+* **💻 [GitHub (ROS 2)](https://github.com/ros2):** Where the actual open-source code lives. If a specific sensor driver isn't working, developers check the "Issues" tab here to see if others have solved it.
