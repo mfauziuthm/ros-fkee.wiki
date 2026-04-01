@@ -1,4 +1,4 @@
-# 📖 Chapter 5: Coordinate Frames and TF2
+# 📖 Coordinate Frames and TF2
 
 ## 1. The Problem of Multiple Perspectives 🧭
 Imagine your robot has a LiDAR scanner mounted on its front bumper, and a camera mounted on a pan-tilt neck. 
