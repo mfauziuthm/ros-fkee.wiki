@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://images.seeklogo.com/logo-png/35/1/uthm-logo-png_seeklogo-359763.png" alt="UTHM Logo" width="200"/>
+  <img src="https://github.com/mfauziuthm/ros-fkee/blob/main/Logo/UTHM.png" alt="UTHM Logo" width="200"/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="https://fkee.uthm.edu.my/images/fkee_logo.png" alt="FKEE Logo" width="200"/>
 </p>
