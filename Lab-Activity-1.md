@@ -83,8 +83,17 @@ Open a new Terminal and carefully run these commands:
    * `source ~/.bashrc`
 
 **Step 3: Installing Developer IDEs ⌨️**
+
 * **Visual Studio Code:** Run `sudo snap install --classic code`
-* **Arduino IDE:** Download the Linux AppImage (64-bit) from the Arduino website. Right-click the downloaded file > **Properties > Permissions**, check "Allow executing file as program," and double-click to run.
+* **Arduino IDE:** 1. Download the latest Linux AppImage (64-bit) from the [Arduino Software page](https://www.arduino.cc/en/software).
+  2. Because Ubuntu 24.04 requires FUSE to run AppImage files, open your Terminal and install `libfuse2` by running the following commands:
+     ```bash
+     sudo add-apt-repository universe
+     sudo apt install libfuse2
+     ```
+  3. Locate the downloaded Arduino AppImage file (usually in your `Downloads` folder).
+  4. Right-click the downloaded file > **Properties** > **Permissions** tab, and check the box for "**Allow executing file as program**".
+  5. Double-click the file to launch the Arduino IDE.
 
 ---
 
