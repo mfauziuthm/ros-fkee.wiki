@@ -156,6 +156,7 @@ int main(int argc, char **argv)
     rclcpp::shutdown(); // Shut down cleanly
     return 0;
 }
+```
 ---
 
 ## 2.4 Comparison: Python vs. C++
