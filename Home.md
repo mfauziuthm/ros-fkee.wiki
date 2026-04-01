@@ -9,8 +9,8 @@ Welcome to the official course repository for the Robot Operating System at the 
 ## 📌 Course Information
 * **Course Code:** BEE41603 
 * **Credit Value:** 3 
-* **Semester: 2 
-* **Session: 2025-2026 
+* **Semester:** 2 
+* **Session:** 2025-2026 
 * **Prerequisite:** None 
 
 ---
