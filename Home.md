@@ -2,7 +2,7 @@
   <img src="https://github.com/mfauziuthm/ros-fkee/blob/main/Logo/logo-uthm-web.png" alt="UTHM Logo" width="300"/>
 </p>
 
-<h1 align="center">Course Name: ROBOT OPERATING SYSTEM </h1>
+<h1 align="center">ROBOT OPERATING SYSTEM </h1>
 
 Welcome to the official course repository for the Robot Operating System. Below you will find the course details, directory for all lecture materials, laboratory activities, and required reading.
 
