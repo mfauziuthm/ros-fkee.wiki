@@ -23,7 +23,7 @@ Before altering your computer's hard drive, we must create a bootable installati
 * In Windows, right-click the Start button and select **Disk Management**.
 * Locate your primary Windows partition (usually the `C:` drive).
 * Right-click it and select **Shrink Volume**.
-* Enter the amount of space to shrink in megabytes (e.g., `102400` for roughly 100GB). My suggestion is 64GB.
+* Enter the amount of space to shrink in megabytes (e.g., `102400` for roughly 100GB). The suggestion is 64GB.
 * Click **Shrink**. You will now see a black bar labeled **Unallocated Space**. Leave it exactly like this! 
 
 ---
