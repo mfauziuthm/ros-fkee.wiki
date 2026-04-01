@@ -60,7 +60,7 @@ This course does not have a final exam. The continuous assessment is distributed
 **Official Documentation**
 * [ROS 2 Jazzy Jalisco Official Documentation](https://docs.ros.org/en/jazzy/index.html) 
 * [micro-ROS Official Documentation](https://micro.ros.org/docs/overview/hardware/) 
-* [Ubuntu 24.04 LTS Release Notes & Guide](https://ubuntu.com/blog/ubuntu-24-04-lts-noble-numbat-released)
+* [Ubuntu 24.04 LTS Release Notes & Guide](https://documentation.ubuntu.com/release-notes/24.04/)
 
 **Recommended Textbooks & Articles**
 1. Edouard Renard. (2024). *ROS 2 from Scratch: Get started with ROS 2 and create robotics applications with Python and C++*. Packt Publishing Limited. [Retrieved from Packt](https://www.packtpub.com/en-my/product/ros-2-from-scratch-9781835881415)
