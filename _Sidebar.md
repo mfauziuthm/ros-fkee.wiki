@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="https://github.com/mfauziuthm/ros-fkee/blob/main/Logo/UTHM.png" alt="UTHM Logo" width="200"/>
+  <img src="https://github.com/mfauziuthm/ros-fkee/blob/main/Logo/logo-uthm-web.png" alt="UTHM Logo" width="200"/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://fkee.uthm.edu.my/images/fkee_logo.png" alt="FKEE Logo" width="200"/>
+  <img src="https://github.com/mfauziuthm/ros-fkee/blob/main/Logo/FKEE%20Logo.jpg" alt="FKEE Logo" width="200"/>
 </p>
 
 <h1 align="center">BEE41603: Robot Operating System (ROS)</h1>
