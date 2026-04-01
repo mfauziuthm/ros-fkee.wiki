@@ -7,8 +7,14 @@
 Welcome to the official course repository for the Robot Operating System. Below you will find the course details, directory for all lecture materials, laboratory activities, and required reading.
 
 ## 📌 Course Information
-* **Course Code:** BEE41603 * **Credit Value:** 3 * **Semester:** Session 2025-2026 * **Prerequisite:** None ### 👨‍🏫 Academic Staff
-* [Ts. Mohamad Fauzi bin Zakaria](https://community.uthm.edu.my/fauzi) * [PM Ir. Dr. Herdawatie binti Abdul Kadir](https://community.uthm.edu.my/herdawatie) ---
+* **Course Code:** BEE41603 
+* **Credit Value:** 3 
+* **Semester: 2 ** Session 2025-2026 
+* **Prerequisite:** None 
+
+👨‍🏫 Academic Staff
+* [Ts. Mohamad Fauzi bin Zakaria](https://community.uthm.edu.my/fauzi) 
+* [PM Ir. Dr. Herdawatie binti Abdul Kadir](https://community.uthm.edu.my/herdawatie) ---
 
 ## 📖 Course Synopsis
 In this course, students are introduced to the Robot Operating System (ROS) and learn its core concepts-nodes, topics, messages, and services for robotic communication. The course covers setting up a complete ROS-based system, integrating sensors (e.g., cameras, LiDAR, IMUs) and actuators (e.g., motors, servos). A major focus is autonomous navigation, where students build a navigation stack for perception, path planning, and autonomous execution. Both simulation and real-world testing are included to provide practical experience. ---
