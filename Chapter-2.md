@@ -78,35 +78,84 @@ if __name__ == '__main__':
 
 ---
 
-## 2.3 Fundamentals of C++
-C++ is used for high-performance nodes, hardware drivers, and complex math.
+## 2.3 Fundamentals of C++ ⚙️
 
-### Core Concepts
-* **Smart Pointers**: ROS 2 C++ uses `std::shared_ptr` for nearly all objects to automate memory management.
-* **Build System (CMake)**: You must define executables and link dependencies in `CMakeLists.txt`.
-* **std::bind**: Used to connect class methods to ROS 2 callbacks.
+While Python is fantastic for rapid prototyping, C++ is the language of choice for high-performance robotics applications, heavy algorithmic computations, and writing low-level hardware drivers. In ROS 2, the C++ client library is called `rclcpp`.
 
-### [cite_start]Example: Anatomy of a C++ Node [cite: 1155-1164]
+To be successful with C++ in ROS 2, you need to understand basic syntax, Object-Oriented Programming (OOP), memory management using smart pointers, and how to configure build systems. 
+
+### 1. Basic Syntax & Data Types 🧱
+C++ is a statically typed language, meaning you must declare the data type of a variable before using it. Here are the common types you will encounter:
+* **Primitives:** `int` (whole numbers), `double` or `float` (decimals), and `bool` (`true`/`false`).
+* **Strings:** `std::string` is used for text. You will need to include the `<string>` header.
+* **ROS 2 Message Types:** When dealing with ROS 2 interfaces, you will often use strict size types like `int64_t` or `float64_t` to guarantee the size of the data across different systems.
+
+### 2. Object-Oriented Programming (Classes and Inheritance) 🧬
+Just like in Python, standard ROS 2 C++ nodes are written as classes that inherit from a core base class.
+* [cite_start]**Inheritance:** Your custom node class will publicly inherit from `rclcpp::Node`[cite: 1168].
+* [cite_start]**Constructor & Initialization Lists:** You use an initialization list to pass the node's name to the parent constructor: `MyCustomNode() : Node("node_name")`[cite: 1169, 1170].
+* [cite_start]**Access Modifiers:** ROS 2 C++ nodes utilize `public` and `private` access modifiers to encapsulate variables (like publishers and timers) and expose only the necessary methods[cite: 1168, 1171]. [cite_start]By convention, class attributes often end with an underscore (e.g., `counter_`)[cite: 1178].
+
+### 3. Smart Pointers 🧠
+ROS 2 heavily relies on modern C++ smart pointers to automatically manage memory and prevent memory leaks. You will rarely use raw pointers or `new`/`delete` keywords.
+* **`std::shared_ptr`:** Used to share ownership of an object (like your node, publishers, or messages) across different parts of the system.
+* **`std::make_shared<T>()`:** The standard and safest way to instantiate objects and immediately wrap them in a shared pointer[cite: 1174].
+
+### 4. Callbacks and `std::bind` 🔗
+In C++, passing a class method as a callback to a timer or a subscriber requires binding the method to the specific instance of the class.
+* **`std::bind`:** Used to attach the `this` pointer to the method so ROS 2 knows which object's method to execute: `std::bind(&MyCustomNode::print_hello, this)`[cite: 1178].
+
+### 5. The Build System (CMake) 🛠️
+Unlike Python, C++ is a compiled language. You cannot just run a `.cpp` file directly. 
+* **`CMakeLists.txt`:** You must edit this file to tell the `ament_cmake` build system how to compile your code.
+* [cite_start]**Core Commands:** You will routinely use `add_executable()` to name your program and link the source code, followed by `ament_target_dependencies()` to link ROS 2 libraries like `rclcpp`[cite: 1179]. [cite_start]Finally, you must use `install(TARGETS ...)` to ensure the compiled executable is placed in the correct workspace directory[cite: 1179].
+
+---
+
+### Example: The Anatomy of a ROS 2 C++ Node
+[cite_start]Here is how these fundamental concepts come together in a standard ROS 2 C++ template [cite: 1155-1164]:
 
 ```cpp
-#include "rclcpp/rclcpp.hpp"
+#include "rclcpp/rclcpp.hpp" // Includes the core ROS 2 C++ library
 
-class MyCustomNode : public rclcpp::Node {
+// 1. Inheritance: MyCustomNode publicly inherits from rclcpp::Node
+class MyCustomNode : public rclcpp::Node 
+{
 public:
-    MyCustomNode() : Node("my_node_name") {
-        RCLCPP_INFO(this->get_logger(), "Hello ROS 2");
+    // 2. Constructor & Initialization List
+    MyCustomNode() : Node("my_node_name"), counter_(0) 
+    {
+        // 3. Creating a timer and binding the callback method
+        timer_ = this->create_wall_timer(
+            std::chrono::seconds(1),
+            std::bind(&MyCustomNode::timer_callback, this));
+    }
+
+private:
+    // 4. Encapsulated class attributes
+    int counter_;
+    rclcpp::TimerBase::SharedPtr timer_; // Using a Smart Pointer for the timer
+
+    // 5. The callback method
+    void timer_callback()
+    {
+        RCLCPP_INFO(this->get_logger(), "Counter: %d", counter_);
+        counter_++;
     }
 };
 
-int main(int argc, char **argv) {
-    rclcpp::init(argc, argv);
+// 6. Entry point
+int main(int argc, char **argv)
+{
+    rclcpp::init(argc, argv); // Initialize ROS 2 communications
+    
+    // 7. Instantiating the node using a smart pointer
     auto node = std::make_shared<MyCustomNode>();
-    rclcpp::spin(node);
-    rclcpp::shutdown();
+    
+    rclcpp::spin(node); // Keep the node alive and processing callbacks
+    rclcpp::shutdown(); // Shut down cleanly
     return 0;
 }
-```
-
 ---
 
 ## 2.4 Comparison: Python vs. C++
