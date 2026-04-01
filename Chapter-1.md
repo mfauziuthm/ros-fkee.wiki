@@ -51,7 +51,39 @@ Ground robotics is the most mature area for ROS 2, ranging from DIY lawnmowers t
 | **7. Husarion ROSbot XL** | A native ROS 2 autonomous mobile robot platform designed for rapid prototyping and R&D. | [Project Page](https://husarion.com/manuals/rosbot-xl/) |
 | **8. AgileX LIMO** | A multi-modal, ROS 2-compatible mobile robot that can switch between Ackermann, differential, and tracked steering. | [Project Page](https://www.agilex.ai/products/limo) |
 | **9. TIAGo Base** | An indoor autonomous mobile base by PAL Robotics used for industrial logistics, running ROS 2. | [Project Page](https://pal-robotics.com/robots/tiago-base/) |
-| **10. Clearpath Jackal** | A rugged, outdoor unmanned ground vehicle (UGV) heavily used in field research, featuring full ROS 2 support. | [Project Page](https://clearpathrobotics
+| **10. Clearpath Jackal** | A rugged, outdoor unmanned ground vehicle (UGV) heavily used in field research, featuring full ROS 2 support. | [Project Page](https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/) |
+
+### 🚁 Air Robotics (UAVs, Drones, Swarms)
+ROS 2 integration in aerial robotics focuses heavily on allowing flight controllers to communicate with companion computers for heavy tasks like computer vision.
+
+| Project Name | Description | Resource Link |
+| :--- | :--- | :--- |
+| **1. PX4 Autopilot** | A massively popular open-source flight control software that interfaces directly with ROS 2 via DDS bridges. | [Project Page](https://px4.io/) |
+| **2. ArduPilot** | Another major open-source autopilot suite with dedicated ROS 2 integration for advanced autonomous flight. | [Project Page](https://ardupilot.org/) |
+| **3. Aerostack2** | A modular ROS 2 framework developed specifically to control and manage autonomous multi-aerial-robot systems. | [GitHub](https://github.com/aerostack2/aerostack2) |
+| **4. Crazyswarm2** | A ROS 2 architecture designed to control large flying swarms of nano-quadcopters. | [GitHub](https://github.com/IMRCLab/crazyswarm2) |
+| **5. RTABMap-ROS2-PX4** | A project integrating RTAB-Map SLAM with PX4 in ROS 2 for 3D drone mapping and environment scanning. | [GitHub](https://github.com/vahur6/RTABMap-ROS2-PX4) |
+| **6. SJTU-Drone (ROS 2)** | A Gazebo simulation package tailored for multirotor vehicles, ported to support the modern ROS 2 ecosystem. | [GitHub](https://github.com/Robotisim/drones_ROS2) |
+| **7. Dronecode Foundation** | An umbrella project hosting many open-source standards and frameworks that connect drones to the ROS 2 ecosystem. | [Project Page](https://www.dronecode.org/) |
+| **8. ROS 2 Ardupilot SITL** | A Software-In-The-Loop (SITL) integration repository for testing Ardupilot drones safely in ROS 2 Gazebo. | [GitHub](https://github.com/zizou068/ros2-ardupilot-sitl-hardware) |
+| **9. GISNav** | A ROS 2 package that estimates a drone's global position by matching its live video feed to onboard GIS maps. | [GitHub](https://github.com/hmakelin/gisnav) |
+| **10. PX4 ROS 2 Star Flight** | An educational Python repository demonstrating how to write custom ROS 2 messages to force a drone to fly in a star shape. | [GitHub](https://github.com/tanmay0145/px4-ros2-star-flight-mode) |
+
+### ⚓ Marine Robotics (USVs, AUVs, ROVs)
+Marine robotics presents unique challenges (like the lack of GPS underwater), making ROS 2 simulation extremely important.
+
+| Project Name | Description | Resource Link |
+| :--- | :--- | :--- |
+| **1. BlueROV2** | An industry-standard, highly accessible ROV by Blue Robotics that integrates with ROS 2 for underwater exploration. | [Project Page](https://bluerobotics.com/store/rov/bluerov2/) |
+| **2. Stonefish Simulator** | An advanced open-source physics simulation tool designed specifically for marine robotics, featuring a native ROS 2 interface. | [GitHub](https://github.com/patrykcieslak/stonefish_ros2) |
+| **3. Plankton (UUV Simulator)** | The ROS 2 port of the highly popular UUV (Unmanned Underwater Vehicle) Simulator used for testing underwater kinematics. | [GitHub](https://github.com/uuvsimulator/uuv_simulator) |
+| **4. VRX (Virtual RobotX)** | An open-source simulation environment built on Gazebo and ROS 2 specifically for Unmanned Surface Vehicles (boats). | [GitHub](https://github.com/osrf/vrx) |
+| **5. Isaac Underwater** | A repository utilizing NVIDIA Isaac Sim and ROS 2 Humble/Jazzy for complex water surface and underwater ROV simulations. | [GitHub](https://github.com/leonlime/isaac_underwater) |
+| **6. OceanGym** | A benchmark simulation environment for training underwater embodied AI and AUVs using deep learning. | [GitHub](https://github.com/OceanGPT/OceanGym) |
+| **7. UUV Plume Simulator** | ROS 2 nodes designed to generate and simulate turbulent underwater chemical plumes for AUV tracking research. | [GitHub](https://github.com/uuvsimulator/uuv_plume_simulator) |
+| **8. Okanagan Marine AUV** | An open-source repository containing autonomy and control packages for a university-built ROS 2 AUV. | [GitHub](https://github.com/Okanagan-Marine-Robotics/okmr_auv) |
+| **9. Multimodal-AUV** | A project using Bayesian Neural Networks and ROS 2 for data fusion to create uncertainty-aware mapping of underwater habitats. | [GitHub](https://github.com/sams-tom/Multimodal-AUV) |
+| **10. MBARI LRAUV** | The Monterey Bay Aquarium Research Institute's Long-Range AUV project, utilizing ROS architectures for oceanography. | [Project Page](https://www.mbari.org/technology/long-range-auv/) |
 
 ## 🤝 1.5 Community & Core Concepts Preview
 As we move to Chapter 2, you'll begin working with **Nodes** (single executable programs) and **Topics** (the named buses for exchanging data). 
