@@ -85,7 +85,8 @@ Open a new Terminal and carefully run these commands:
 **Step 3: Installing Developer IDEs ⌨️**
 
 * **Visual Studio Code:** Run `sudo snap install --classic code`
-* **Arduino IDE:** 1. Download the latest Linux AppImage (64-bit) from the [Arduino Software page](https://www.arduino.cc/en/software).
+* **Arduino IDE:** 
+  1. Download the latest Linux AppImage (64-bit) from the [Arduino Software page](https://www.arduino.cc/en/software).
   2. Because Ubuntu 24.04 requires FUSE to run AppImage files, open your Terminal and install `libfuse2` by running the following commands:
      ```bash
      sudo add-apt-repository universe
