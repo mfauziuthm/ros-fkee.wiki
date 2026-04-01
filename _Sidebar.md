@@ -1,13 +1,3 @@
-<p align="center">
-  <img src="https://github.com/mfauziuthm/ros-fkee/blob/main/Logo/logo-uthm-web.png" alt="UTHM Logo" width="100"/>
-</p>
-
-<h1 align="center">BEE41603: Robot Operating System (ROS)</h1>
-
-Welcome to the official course repository for BEE41603. Below is the directory for all lecture materials, laboratory activities, and required reading.
-
----
-
 ## 📚 1. Lecture Notes
 
 * [Chapter 1: Introduction to Modern Robotics & ROS 2](Chapter-1-Intro)
