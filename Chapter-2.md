@@ -1,6 +1,6 @@
 # Chapter 2: Foundation
 
-This module introduces the core prerequisites and foundational skills required before diving into Robot Operating System (ROS 2) development. Having a strong grasp of these tools and languages will significantly smooth out your learning curve and make building robotics applications much easier.
+This chapter introduces the core prerequisites and foundational skills required before diving into **Robot Operating System (ROS 2)** development. Having a strong grasp of these tools and languages will significantly smooth out your learning curve and make building robotics applications much easier.
 
 ---
 
@@ -12,7 +12,21 @@ Being comfortable with Linux, specifically **Ubuntu 24.04**, is mandatory becaus
 
 #### General Linux Operations
 
-**Navigation & Creation**
-```bash
-mkdir -p ~/ros2_ws/src    # Create workspace and src directory
-cd ~/ros2_ws              # Move to workspace root
+- **Navigation & Creation**
+  - Create and navigate workspaces:
+    ```bash
+    mkdir -p ~/ros2_ws/src
+    cd ~/ros2_ws
+    ```
+
+- **File Management**
+  - Create files and grant execution permissions for Python nodes:
+    ```bash
+    touch my_node.py
+    chmod +x my_node.py
+    ```
+
+- **System Maintenance**
+  ```bash
+  sudo apt update && sudo apt upgrade
+  sudo apt install ros-jazzy-desktop
