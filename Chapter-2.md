@@ -45,7 +45,7 @@ Python 3 is the primary language for rapid prototyping in ROS 2. It is easier to
 * **Callbacks**: Methods that trigger automatically when events occur (e.g., a timer finishing or a message arriving).
 * **Entry Points**: The `main()` function handles initialization and "spinning" the node to keep it alive.
 
-### [cite_start]Example: Anatomy of a Python Node [cite: 1073-1081]
+### Example: Anatomy of a Python Node
 
 ```python
 #!/usr/bin/env python3
