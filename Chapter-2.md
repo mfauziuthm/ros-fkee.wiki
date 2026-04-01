@@ -1,4 +1,4 @@
-# 📖 Chapter 2: ROS 2 Architecture, Workspaces, and Packages
+# 📖 ROS 2 Architecture, Workspaces, and Packages
 
 ## 1. The ROS 2 Workspace: Your Development Factory
 In standard software development, you might just create a folder on your desktop and put a Python script inside. ROS 2 requires a much more organized structure called a **Workspace**. 
