@@ -34,11 +34,24 @@ When building applications, we rely on the broader ecosystem:
 * **📁 Workspaces:** The directory where you build your custom packages.
 * **🛠️ Colcon:** The build tool used to compile your workspace code.
 
-## 🚀 1.4 Applications to Modern Robotics
-This modular architecture applies across different environments:
-* **🚗 Ground (UGVs):** Autonomous delivery rovers and warehouse logistics robots.
-* **🚁 Air (UAVs):** Drones for agricultural surveying.
-* **⚓ Marine:** Autonomous Underwater Vehicles (AUVs).
+## 🚀 1.4 Application to Ground, Air, and Marine Robotics
+Because ROS 2 is highly modular, the exact same software architecture and tools can be applied across completely different environments. Here are some notable open-source projects across different domains:
+
+### 🚗 Ground Robotics (UGVs, AMRs, Autonomous Driving)
+Ground robotics is the most mature area for ROS 2, ranging from DIY lawnmowers to full self-driving cars.
+
+| Project Name | Description | Resource Link |
+| :--- | :--- | :--- |
+| **1. Nav2 (Navigation 2)** | The core, production-grade ROS 2 navigation framework used to safely move robots from point A to point B. | [GitHub](https://github.com/ros-planning/navigation2) |
+| **2. Autoware** | The world's leading open-source software project for autonomous driving, built entirely on ROS 2. | [Project Page](https://autoware.org/) |
+| **3. OpenMower** | An open-source robotic lawnmower project utilizing RTK GPS and ROS 2 for precise, perimeter-wire-free navigation. | [GitHub](https://github.com/ClemensElflein/OpenMower) |
+| **4. Linorobot2** | A highly accessible suite of open-source ROS 2 software for building DIY 2WD, 4WD, and Mecanum mobile robots. | [GitHub](https://github.com/linorobot/linorobot2) |
+| **5. TurtleBot 4** | The official ROS 2 reference platform by Clearpath and iRobot, designed specifically for education and research. | [Project Page](https://clearpathrobotics.com/turtlebot-4/) |
+| **6. Open-RMF** | The Robotics Middleware Framework; a ROS 2 system for managing massive fleets of robots so they don't crash into each other. | [GitHub](https://github.com/open-rmf/rmf) |
+| **7. Husarion ROSbot XL** | A native ROS 2 autonomous mobile robot platform designed for rapid prototyping and R&D. | [Project Page](https://husarion.com/manuals/rosbot-xl/) |
+| **8. AgileX LIMO** | A multi-modal, ROS 2-compatible mobile robot that can switch between Ackermann, differential, and tracked steering. | [Project Page](https://www.agilex.ai/products/limo) |
+| **9. TIAGo Base** | An indoor autonomous mobile base by PAL Robotics used for industrial logistics, running ROS 2. | [Project Page](https://pal-robotics.com/robots/tiago-base/) |
+| **10. Clearpath Jackal** | A rugged, outdoor unmanned ground vehicle (UGV) heavily used in field research, featuring full ROS 2 support. | [Project Page](https://clearpathrobotics
 
 ## 🤝 1.5 Community & Core Concepts Preview
 As we move to Chapter 2, you'll begin working with **Nodes** (single executable programs) and **Topics** (the named buses for exchanging data). 
