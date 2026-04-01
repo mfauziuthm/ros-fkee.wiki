@@ -4,20 +4,20 @@
 
 <h1 align="center">ROBOT OPERATING SYSTEM </h1>
 
-Welcome to the official course repository for the Robot Operating System at the Faculty of Electrical and Electronic Engineering, UTHM. Below you will find the course details and a directory of all lecture materials, laboratory activities, and required reading.
+Welcome to the official course repository for the Robot Operating System at the Faculty of Electrical and Electronic Engineering, UTHM. Below are the course details and a directory of all lecture materials, laboratory activities, and required readings.
 
 ## 📌 Course Information
 * **Course Code:** BEE41603 
 * **Credit Value:** 3 
 * **Semester: 2 
-* ** Session: 2025-2026 
+* **Session: 2025-2026 
 * **Prerequisite:** None 
 
---
+---
 
 👨‍🏫 Academic Staff
-* [Ts. Mohamad Fauzi bin Zakaria](https://community.uthm.edu.my/fauzi) 
-* [PM Ir. Dr. Herdawatie binti Abdul Kadir](https://community.uthm.edu.my/herdawatie)
+* [Ts. Mohamad Fauzi bin Zakaria](https://community.uthm.edu.my/mfauzi) 
+* [PM Ir. Dr. Herdawatie binti Abdul Kadir](https://community.uthm.edu.my/watie)
 
 ---
 
