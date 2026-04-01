@@ -1,4 +1,4 @@
-# Chapter 2: Foundation
+# Foundation
 
 This module introduces the core prerequisites and foundational skills required before diving into Robot Operating System (ROS) development. Having a strong grasp of these tools and languages will significantly smooth out your learning curve and make building robotics applications much easier.
 
