@@ -1,4 +1,4 @@
-# 📖 Chapter 1: Introduction to Modern Robotics & ROS 2
+# 📖 Introduction to ROS
 
 ## 🎯 1.1 The Landscape & Motivation
 **The Pre-ROS Era: Reinventing the Wheel**
