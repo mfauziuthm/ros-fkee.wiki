@@ -1,4 +1,4 @@
-# 📖 Chapter 4: Services and Actions in ROS 2
+# 📖 Services and Actions in ROS 2
 
 ## 1. Beyond Topics: Why Do We Need More?
 In Chapter 3, we learned about **Topics**, which use a Publish/Subscribe model. Topics are perfect for continuous streams of data, like a camera feed or wheel speeds. 
