@@ -36,7 +36,7 @@ This course does not have a final exam. The continuous assessment is distributed
 ---
 
 ## 📚 1. Lecture Notes
-* [Chapter 1: Introduction](Chapter-1)
+* [Chapter 1: Introduction to ROS](Chapter-1)
 * [Chapter 2: Foundation](Chapter-2)
 
 ---
