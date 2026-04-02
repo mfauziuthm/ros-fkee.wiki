@@ -111,7 +111,7 @@ class Robot:
 
 robot = Robot("TurtleBot")
 robot.greet()
----
+```
 ---
 
 ### 2.3 Fundamentals of C++
@@ -182,7 +182,7 @@ int main() {
     myRobot.greet();
     return 0;
 }
-
+```
 ---
 
 ## 2.5 Git and Workspace Management
