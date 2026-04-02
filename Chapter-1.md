@@ -2,10 +2,10 @@
 
 ## 🎯 1.1 The Landscape & Motivation
 **The Pre-ROS Era: Reinventing the Wheel**
-- Historically, robotics software was written from scratch for every new robot. A team building a robotic arm would have to write their own hardware drivers, kinematic solvers, and communication protocols. This "reinventing the wheel" approach was expensive, slow, and severely limited collaboration.
+ Historically, robotics software was written from scratch for every new robot. A team building a robotic arm would have to write their own hardware drivers, kinematic solvers, and communication protocols. This "reinventing the wheel" approach was expensive, slow, and severely limited collaboration.
 
 **The Software Bottleneck**
-- Modern robotics requires a standardized framework. Robots are no longer just mechanical systems; they are complex networks of sensors (LiDAR, cameras), actuators, and heavy computational algorithms (AI, SLAM) that need to talk to each other in real-time.
+ Modern robotics requires a standardized framework. Robots are no longer just mechanical systems; they are complex networks of sensors (LiDAR, cameras), actuators, and heavy computational algorithms (AI, SLAM) that need to talk to each other in real-time.
 
 ## 💻 1.2 What is a "Robot Operating System"? (General OS vs. ROS)
 Despite its name, ROS is **not** a traditional operating system like Windows or Ubuntu. It is a **middleware** that sits *on top* of a traditional OS. 
