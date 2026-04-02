@@ -4,7 +4,7 @@
 **The Pre-ROS Era: Reinventing the Wheel:** 
 Historically, robotics software was written from scratch for every new robot. A team building a robotic arm would have to write their own hardware drivers, kinematic solvers, and communication protocols. This "reinventing the wheel" approach was expensive, slow, and severely limited collaboration. To illustrate the fragmented state of robotics software before ROS, consider this comic from IEEE Spectrum:
 
-![How Robotics Research Keeps Reinventing the Wheel](https://spectrum.ieee.org/media-library/how-robotics-research-keeps-reinventing-the-wheel.png?id=25584268&width=400&quality=85)
+![How Robotics Research Keeps Reinventing the Wheel](https://spectrum.ieee.org/media-library/how-robotics-research-keeps-reinventing-the-wheel.png?id=25584268&width=450&quality=85)
 
 > This image humorously captures how researchers repeatedly built custom wheels, sensors, and software stacks—highlighting the need for a shared framework like ROS. 🔗 [Read the full article: The Origin Story of ROS, the Linux of Robotics – IEEE Spectrum](https://spectrum.ieee.org/the-origin-story-of-ros-the-linux-of-robotics)
 
@@ -46,6 +46,8 @@ To understand how your code interacts with the hardware, visualize ROS 2 as a st
 2. **🌐 RMW (ROS Middleware Layer):** The networking engine where DDS lives, handling message delivery invisibly.
 3. **📚 RCL (ROS Client Library):** The translator providing standard programming commands (`rclpy` for Python, `rclcpp` for C++).
 4. **🤖 User Code:** The top layer where you work, containing your customized robotics applications.
+
+![ROS 2 Layered Design](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/ROS2%20Architecture.png)
 
 ## 🧩 1.5 High-Level Core Concepts
 ROS operates as a computation graph—a peer-to-peer network of independent programs:
