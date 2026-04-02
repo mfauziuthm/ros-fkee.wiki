@@ -287,5 +287,5 @@ Open a terminal and practice these essential tasks:
 ---
 
 **Exercise 2: Python and C++ OOP**  
-Create a class `Robot` that takes a `name` and `battery_level`.  
-Add a method `check_status` that prints:'
+Create a class `Robot` that takes a `name` and `battery_level`. Add a method `check_status` that prints: `"Robot [name] is at [level]%."`
+
