@@ -59,6 +59,7 @@ In this course, we use **ROS 2 Jazzy Jalisco** (released May 2024 for Ubuntu 24.
 * **🛠️ Colcon:** The build tool used to compile your workspace code into executables.
 
 ## 🚀 1.7 Applications to Modern Robotics
+![ROS Ecosystem Map](https://copilot.microsoft.com/th/id/BCO.00108e12-cb48-4b9c-8c1f-417d79625af5.png)
 Because ROS 2 is highly modular, the exact same architecture applies across different domains. Here are notable open-source projects:
 
 ### 🚗 Ground Robotics (UGVs & AMRs)
