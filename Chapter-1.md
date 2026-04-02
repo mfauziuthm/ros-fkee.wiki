@@ -58,7 +58,7 @@ In this course, we use **ROS 2 Jazzy Jalisco** (released May 2024 for Ubuntu 24.
 * **📦 Packages:** The fundamental modular unit of ROS 2. Instead of one giant script, a robot uses separate packages for different tasks.
 * **🛠️ Colcon:** The build tool used to compile your workspace code into executables.
 
-## 🚀 1.7 Applications to Modern Robotics
+## 🚀 1.7 Applications of ROS 2
 ![ROS 2 Applications in Modern Robotics](https://copilot.microsoft.com/th/id/BCO.39076235-d58a-462d-8d15-2e8963e5ea6e.png)
 
 > ROS 2 provides a unified framework for perception, navigation, and control across diverse environments.
