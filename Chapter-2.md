@@ -116,6 +116,18 @@ robot.greet()
 ```text
 Hello, I am robot TurtleBot!
 ```
+#### Practice Snippet Explanation
+The snippet above uses **Object-Oriented Programming (OOP)**. OOP is a programming paradigm that organizes code around **"Objects"** rather than just a top-down list of isolated variables and functions. It allows you to bundle related **properties** (data, like a robot's name) and **behaviors** (functions, like a robot greeting) into single, reusable entities. 
+
+Here is a breakdown of how these concepts are applied in the Python code:
+
+* **The Blueprint (`class Robot:`):** A `class` is essentially a template. It doesn't represent a specific, active robot yet; it just defines what a "Robot" *should* have and do.
+* **The Constructor (`def __init__(self, name):`):** This is a special built-in method in Python. The exact moment you create a new robot, this runs automatically to set up its default state (in this case, giving it a name).
+* **The `self` Keyword:** This is a crucial concept. It refers to the *specific instance* of the robot being created or interacting with the code. By typing `self.name = name`, you are taking the name provided by the user and attaching it to this specific robot's internal memory.
+* **The Method (`def greet(self):`):** A method is simply a function that belongs to a class. Because it takes `self` as its first parameter, it can easily access its own internal attributes (like `self.name`) to print the personalized greeting.
+* **The Object / Instance (`robot = Robot("TurtleBot")`):** This is where you actually build a tangible software entity from your blueprint. You call the class, pass in the name `"TurtleBot"`, and store the newly created entity in the `robot` variable.
+* **Execution (`robot.greet()`):** Finally, you ask the specific object you created to perform its built-in behavior. The object looks into its methods, finds `greet()`, and outputs the result to the terminal.
+
 ---
 
 ### 2.3 Fundamentals of C++
