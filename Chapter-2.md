@@ -275,17 +275,17 @@ While advanced simulators like NVIDIA Isaac Sim and Webots are valuable, in this
 
 ---
 
-## Practice Exercises
+### Practice Exercises
 
-### Exercise 1: Python OOP
-Create a class `Robot` that takes a `name` and `battery_level`. Add a method `check_status` that prints: `"Robot [name] is at [level]%."`
+**Exercise 1: CLI Proficiency**  
+Open a terminal and practice these essential tasks:  
+- Create a folder named `test_ws/src`.  
+- Create a file in `src` named `hello.py`.  
+- Use `chmod` to make it executable.  
+- Try to find where your ROS 2 global setup script is located using `ls /opt/ros/`.  
 
-### Exercise 2: CLI Proficiency
-Open a terminal and:
-1. Create a folder named `test_ws/src`.
-2. Create a file in `src` named `hello.py`.
-3. Use `chmod` to make it executable.
-4. Try to find where your ROS 2 global setup script is located using `ls /opt/ros/`.
+---
 
-### Exercise 3: Visualization Reflection
-If your robot is hitting a wall in Gazebo but you don't see any obstacle data in RViz, what does that tell you about your system? (Hint: Think about the difference between physics simulation and sensor visualization).
+**Exercise 2: Python and C++ OOP**  
+Create a class `Robot` that takes a `name` and `battery_level`.  
+Add a method `check_status` that prints:'
