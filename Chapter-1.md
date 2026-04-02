@@ -47,8 +47,9 @@ To understand how your code interacts with the hardware, visualize ROS 2 as a st
 3. **📚 RCL (ROS Client Library):** The translator providing standard programming commands (`rclpy` for Python, `rclcpp` for C++).
 4. **🤖 User Code:** The top layer where you work, containing your customized robotics applications.
 
+
 ![ROS 2 Architecture](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/ROS2%20Architecture.png)
-> Figure: ROS 2 Layered Architecture (adapted from [3] Francisco Martin Rico, 2023)*
+> Figure: ROS 2 Layered Architecture (adapted from [3] Francisco Martin Rico, 2023)
 
 ## 🧩 1.5 High-Level Core Concepts
 ROS operates as a computation graph—a peer-to-peer network of independent programs:
