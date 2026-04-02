@@ -48,9 +48,7 @@ To understand how your code interacts with the hardware, visualize ROS 2 as a st
 4. **🤖 User Code:** The top layer where you work, containing your customized robotics applications.
 
 ![ROS 2 Architecture](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/ROS2%20Architecture.png)
-*Figure: ROS 2 layered architecture[^1]*
-
-[^1]: Francisco Martín Rico. (2023). *A Concise Introduction to Robot Programming with ROS2*. CRC Press. Retrieved from [GitHub](https://github.com/fmrico/book_ros2)
+*Figure: ROS 2 layered architecture (adapted from Martín Rico [3])*
 
 ## 🧩 1.5 High-Level Core Concepts
 ROS operates as a computation graph—a peer-to-peer network of independent programs:
