@@ -80,7 +80,7 @@ rEFInd provides a clean, graphical menu to choose between Windows and Ubuntu on 
    * `sudo apt-add-repository ppa:rodsmith/refind`
    * `sudo apt update`
    * `sudo apt install refind`
-2. When the pink screen appears, highlight **Yes** and press Enter to install it to the ESP.
+2. When the pink screen appears, highlight **Yes** and press Enter to install it to the EFI System Partition (ESP).
 
 **Step 2: Installing ROS 2 Jazzy Jalisco 🐢**
 Open a new Terminal and carefully run these commands:
