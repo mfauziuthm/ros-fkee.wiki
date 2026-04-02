@@ -182,9 +182,72 @@ Version control is vital for managing modular ROS 2 packages and collaborating v
 ---
 
 ## 2.6 Simulators and Visualization Tools
-* **Gazebo**: A 3D physics simulator. It simulates gravity, friction, and collisions. Use it to test how your robot interacts with the world without breaking physical hardware.
-* **RViz**: A visualization tool. It shows what the robot "sees" (sensor data, TFs, laser scans). It does not simulate physics; it only displays existing data.
-* **rqt_graph**: A visual tool to see all running nodes and the topics connecting them.
+
+Simulation tools are essential in robotics education and research. They allow us to test algorithms, visualize robot behavior, and validate designs before deploying on real hardware. In ROS, simulators also provide a safe environment for debugging and experimentation.
+
+### Gazebo
+Gazebo is the traditional simulator for ROS. It provides:
+- Physics-based simulation (ODE, Bullet, DART engines).
+- Integration with ROS topics and services.
+- Support for multiple robot models and sensors.
+
+### RViz
+RViz is a visualization tool rather than a physics simulator. It is used to:
+- Visualize sensor data (e.g., LiDAR, camera feeds).
+- Display robot states, paths, and maps.
+- Debug navigation and SLAM algorithms.
+
+---
+
+### NVIDIA Isaac Sim
+Isaac Sim is a modern simulator built on **NVIDIA Omniverse**. It offers:
+- **High-fidelity physics and rendering** using GPU acceleration.
+- **ROS/ROS 2 integration** for publishing and subscribing to topics.
+- **Synthetic data generation** for training AI models (e.g., computer vision).
+- **Multi-robot simulation** with realistic environments.
+- Cloud and local deployment options.
+
+Use cases:
+- Training perception models with photorealistic datasets.
+- Testing collaborative robotics in complex industrial environments.
+- Exploring reinforcement learning in simulation before real-world deployment.
+
+---
+
+### Webots
+Webots is an open-source robotics simulator widely used in academia. It provides:
+- A large library of robot models (wheeled, legged, drones).
+- **Native ROS/ROS 2 support** for communication with simulated robots.
+- Realistic physics and sensor simulation.
+- Cross-platform compatibility (Windows, Linux, macOS).
+
+Use cases:
+- Educational projects and competitions.
+- Rapid prototyping of robot behaviors.
+- Testing algorithms for mobile robots and manipulators.
+
+---
+
+### Comparison Table
+
+| Simulator       | Key Features                                | Best Use Cases                          |
+|-----------------|---------------------------------------------|-----------------------------------------|
+| **Gazebo**      | Physics-based, ROS integration              | General robotics simulation, SLAM, navigation |
+| **RViz**        | Visualization of ROS data                   | Debugging, sensor visualization, mapping |
+| **Isaac Sim**   | GPU-accelerated, photorealistic rendering   | AI training, industrial robotics, multi-robot |
+| **Webots**      | Open-source, large robot library            | Education, competitions, prototyping     |
+
+---
+
+### Course Focus
+
+While there are many powerful simulators available (e.g., NVIDIA Isaac Sim, Webots), in this course we will concentrate on the **core ROS visualization and simulation tools**:
+
+- **Gazebo** → for physics-based simulation and testing robot models.  
+- **RViz** → for visualizing sensor data, robot states, and debugging navigation.  
+- **rqt_graph** → for understanding the flow of topics and nodes in a ROS system.
+
+✅ These three tools provide a solid foundation for learning ROS, ensuring students gain practical skills in simulation, visualization, and system debugging before exploring more advanced platforms.
 
 ---
 
