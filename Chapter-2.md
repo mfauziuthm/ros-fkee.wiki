@@ -241,13 +241,19 @@ Use cases:
 
 ### Course Focus
 
-While there are many powerful simulators available (e.g., NVIDIA Isaac Sim, Webots), in this course we will concentrate on the **core ROS visualization and simulation tools**:
+While advanced simulators like NVIDIA Isaac Sim and Webots are valuable, in this course we will concentrate on the **core ROS tools** that provide the most practical foundation:
 
 - **Gazebo** → for physics-based simulation and testing robot models.  
 - **RViz** → for visualizing sensor data, robot states, and debugging navigation.  
 - **rqt_graph** → for understanding the flow of topics and nodes in a ROS system.
 
-✅ These three tools provide a solid foundation for learning ROS, ensuring students gain practical skills in simulation, visualization, and system debugging before exploring more advanced platforms.
+✅ These three tools will be our main focus, ensuring students gain hands-on skills in simulation, visualization, and system debugging before exploring more advanced platforms.
+
+---
+
+![ROS Simulation Workflow](https://copilot.microsoft.com/th/id/BCO.568fc0cb-6ed6-41ac-98ea-d09d873d8005.png)
+
+*Diagram: ROS nodes publish topics that connect to Gazebo (simulation), RViz (visualization), and rqt_graph (node graph).*
 
 ---
 
