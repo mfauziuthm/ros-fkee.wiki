@@ -73,7 +73,28 @@ Utilizing the `Tab` key for auto-completion is highly recommended, as it speeds 
 
 ---
 
-## 2.2 Fundamentals of Python
+### 2.2 Fundamentals of Python
+
+#### Python Cheatsheet (Quick Reference)
+
+| Concept              | Syntax / Example                          | Description                                   |
+|----------------------|-------------------------------------------|-----------------------------------------------|
+| Print Output         | `print("Hello World")`                    | Displays text or values in the terminal.      |
+| Variables            | `x = 10`<br>`name = "Fauzi"`              | Store numbers, strings, or other data types.  |
+| Data Types           | `int`, `float`, `str`, `bool`, `list`, `dict` | Common built-in types in Python.             |
+| Lists                | `mylist = [1, 2, 3]`<br>`mylist.append(4)` | Ordered collection, supports indexing.        |
+| Dictionaries         | `info = {"name":"Fauzi","age":50}`<br>`info["name"]` | Key-value pairs for structured data. |
+| Conditional          | `if x > 5:\n    print("Big")`             | Executes code only if condition is true.      |
+| Loops                | `for i in range(5): print(i)`<br>`while x < 10: x += 1` | Repeat actions. |
+| Functions            | `def greet(name):\n    return "Hello " + name` | Encapsulate reusable logic.                  |
+| Classes (OOP)        | `class Robot:\n    def __init__(self, name):\n        self.name = name` | Define objects with attributes & methods. |
+| Input                | `user = input("Enter name: ")`            | Collect user input from terminal.             |
+| Comments             | `# This is a comment`                     | Notes ignored by Python interpreter.          |
+| Import Modules       | `import math`<br>`from datetime import date` | Bring in external libraries.                 |
+| File I/O             | `open("file.txt","w")`<br>`open("file.txt","r")` | Write to or read from files.                 |
+
+---
+
 Python 3 is the primary language for rapid prototyping in ROS 2. It is easier to start with and allows for faster development cycles.
 
 ### Core Concepts
