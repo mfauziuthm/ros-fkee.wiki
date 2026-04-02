@@ -112,6 +112,10 @@ class Robot:
 robot = Robot("TurtleBot")
 robot.greet()
 ```
+#### Practice Snippet Output (Python)
+```text
+Hello, I am robot TurtleBot!
+
 ---
 
 ### 2.3 Fundamentals of C++
@@ -183,6 +187,10 @@ int main() {
     return 0;
 }
 ```
+#### Practice Snippet Output (C++)
+```text
+Hello, I am robot TurtleBot!
+
 ---
 
 ## 2.5 Git and Workspace Management
