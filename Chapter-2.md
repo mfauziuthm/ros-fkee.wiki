@@ -249,11 +249,7 @@ While advanced simulators like NVIDIA Isaac Sim and Webots are valuable, in this
 
 ✅ These three tools will be our main focus, ensuring students gain hands-on skills in simulation, visualization, and system debugging before exploring more advanced platforms.
 
----
-
 ![ROS Simulation Workflow](https://copilot.microsoft.com/th/id/BCO.568fc0cb-6ed6-41ac-98ea-d09d873d8005.png)
-
-*Diagram: ROS nodes publish topics that connect to Gazebo (simulation), RViz (visualization), and rqt_graph (node graph).*
 
 ---
 
