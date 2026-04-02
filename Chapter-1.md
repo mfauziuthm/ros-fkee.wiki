@@ -49,10 +49,7 @@ To understand how your code interacts with the hardware, visualize ROS 2 as a st
 
 ![ROS 2 Architecture](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/ROS2%20Architecture.png)
 
-*Figure: ROS 2 layered architecture stack showing User Code, Client Libraries, Middleware, and OS layers.*
-
-📚 **Reference**:  
-Francisco Martín Rico. (2023). *A Concise Introduction to Robot Programming with ROS2*. CRC Press.  
+*Figure: ROS 2 layered architecture stack showing User Code, Client Libraries, Middleware, and OS layers.* Francisco Martín Rico. (2023). *A Concise Introduction to Robot Programming with ROS2*. CRC Press.  
 Retrieved from [Routledge](https://www.routledge.com/A-Concise-Introduction-to-Robot-Programming-with-ROS2/Martin-Rico/p/book/9781032202232)
 
 ## 🧩 1.5 High-Level Core Concepts
