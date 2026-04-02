@@ -45,7 +45,7 @@ Utilizing the `Tab` key for auto-completion is highly recommended, as it speeds 
 |                       | `gzip <file>` / `gunzip <file.gz>` | Compress / decompress file               |
 
 
-### Commonly Used CLI Examples used for ROS 2
+### Commonly Used CLI for ROS 2
 
 #### General Linux Operations
 * **Navigation & Creation**: Create and navigate workspaces.
