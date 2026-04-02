@@ -6,7 +6,7 @@ Historically, robotics software was written from scratch for every new robot. A 
 
 ![How Robotics Research Keeps Reinventing the Wheel](https://spectrum.ieee.org/media-library/how-robotics-research-keeps-reinventing-the-wheel.png?id=25584268)
 
-> This image humorously captures how researchers repeatedly built custom wheels, sensors, and software stacks—highlighting the need for a shared framework like ROS. 🔗 [Read the full article: The Origin Story of ROS, the Linux of Robotics – IEEE Spectrum](https://spectrum.ieee.org/the-origin-story-of-ros-the-linux-of-robotics)
+> This image humorously captures how researchers repeatedly built custom wheels, sensors, and software stacks—highlighting the need for a shared framework like ROS. 🔗 [Read the full article: The Origin Story of ROS, the Linux of Robotics](https://spectrum.ieee.org/the-origin-story-of-ros-the-linux-of-robotics)
 
 
 **The Software Bottleneck:** 
