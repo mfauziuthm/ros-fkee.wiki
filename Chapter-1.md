@@ -6,7 +6,8 @@ Historically, robotics software was written from scratch for every new robot. A 
 
 ![How Robotics Research Keeps Reinventing the Wheel](https://spectrum.ieee.org/media-library/how-robotics-research-keeps-reinventing-the-wheel.png?id=25584268)
 
-> This image humorously captures how researchers repeatedly built custom wheels, sensors, and software stacks—highlighting the need for a shared framework like ROS. 🔗 [Read the full article: The Origin Story of ROS, the Linux of Robotics](https://spectrum.ieee.org/the-origin-story-of-ros-the-linux-of-robotics)
+> Figure 1.1: How Robotics Research Keeps Reinventing the Wheel. 
+This image humorously captures how researchers repeatedly built custom wheels, sensors, and software stacks—highlighting the need for a shared framework like ROS. 🔗 [Read the full article: The Origin Story of ROS, the Linux of Robotics](https://spectrum.ieee.org/the-origin-story-of-ros-the-linux-of-robotics)
 
 
 **The Software Bottleneck:** 
@@ -49,7 +50,7 @@ To understand how your code interacts with the hardware, visualize ROS 2 as a st
 
 
 ![ROS 2 Architecture](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/ROS2%20Architecture.png)
-> Figure: ROS 2 Layered Architecture (adapted from [3] Francisco Martin Rico, 2023)
+> Figure 1.2: ROS 2 Layered Architecture (adapted from [3] Francisco Martin Rico, 2023)
 
 ## 🧩 1.5 High-Level Core Concepts
 ROS operates as a computation graph—a peer-to-peer network of independent programs:
@@ -70,7 +71,7 @@ In this course, we use **ROS 2 Jazzy Jalisco** (released May 2024 for Ubuntu 24.
 ## 🚀 1.7 Applications of ROS 2
 ![ROS 2 Applications in Modern Robotics](https://copilot.microsoft.com/th/id/BCO.39076235-d58a-462d-8d15-2e8963e5ea6e.png)
 
-> ROS 2 provides a unified framework for perception, navigation, and control across diverse environments.
+> Figure 1.3: ROS 2 enables integrated perception, navigation, and control for robotics in varied environments
 
 Because ROS 2 is highly modular, the exact same architecture applies across different domains. Here are notable open-source projects:
 
