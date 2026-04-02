@@ -35,6 +35,59 @@ Utilizing the `Tab` key for auto-completion is highly recommended, as it speeds 
 * `ros2 node list`: Displays all active nodes.
 * `ros2 topic echo <topic_name>`: Views live data on a topic.
 
+>Ubuntu CLI Cheatsheet
+### 📂 File & Directory Management
+- `pwd` → Show current directory
+- `ls` → List files
+- `ls -l` → Detailed list
+- `cd <dir>` → Change directory
+- `mkdir <dir>` → Create directory
+- `rmdir <dir>` → Remove empty directory
+- `rm <file>` → Delete file
+- `rm -r <dir>` → Delete directory recursively
+
+### 📄 File Operations
+- `cp <src> <dest>` → Copy file
+- `mv <src> <dest>` → Move/rename file
+- `cat <file>` → View file contents
+- `nano <file>` → Edit file in Nano
+- `touch <file>` → Create empty file
+
+### ⚙️ System Info & Management
+- `uname -a` → Show system info
+- `df -h` → Disk usage
+- `free -h` → Memory usage
+- `top` → Running processes
+- `htop` → Interactive process viewer (install first)
+
+### 🔍 Searching & Finding
+- `find <dir> -name <file>` → Search file
+- `grep <pattern> <file>` → Search text in file
+- `grep -r <pattern> <dir>` → Search recursively
+
+### 📦 Package Management (APT)
+- `sudo apt update` → Update package list
+- `sudo apt upgrade` → Upgrade packages
+- `sudo apt install <pkg>` → Install package
+- `sudo apt remove <pkg>` → Remove package
+
+### 🔑 Permissions
+- `chmod <mode> <file>` → Change file permissions
+- `chown <user>:<group> <file>` → Change ownership
+- `sudo <command>` → Run command as root
+
+### 🌐 Networking
+- `ping <host>` → Test connectivity
+- `ifconfig` → Show network interfaces
+- `curl <url>` → Fetch data from URL
+- `wget <url>` → Download file
+
+### 🗜️ Archiving & Compression
+- `tar -cvf archive.tar <files>` → Create tar archive
+- `tar -xvf archive.tar` → Extract tar archive
+- `gzip <file>` → Compress file
+- `gunzip <file.gz>` → Decompress file
+
 ---
 
 ## 2.2 Fundamentals of Python
