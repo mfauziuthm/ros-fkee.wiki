@@ -197,10 +197,26 @@ int main() {
     return 0;
 }
 ```
-#### Practice Snippet Output (C++)
-```text
-Hello, I am robot TurtleBot!
-```
+> Output: `Hello, I am robot TurtleBot!`
+
+##### Code Explanation
+
+Just like the Python example, this snippet relies on **Object-Oriented Programming (OOP)**, but it introduces some specific rules and structures unique to C++. Here is a breakdown of the key components:
+
+* **Libraries and Namespace (`#include ...`)**: 
+  In C++, we must explicitly include external libraries to use certain features. `<iostream>` allows us to output text to the terminal (using `cout`), and `<string>` lets us use text variables. The line `using namespace std;` is a shortcut that saves us from having to write `std::` before standard commands.
+* **Access Specifiers (`private:` and `public:`)**: 
+  C++ introduces strict data encapsulation. 
+  * `private:` means the `name` variable is protected and can only be modified or read directly from *inside* the class. 
+  * `public:` means the constructor and the `greet()` method can be called from *outside* the class.
+* **The Constructor (`Robot(string n)`)**: 
+  This is C++'s version of Python's `__init__` method. It is a special function with the exact same name as the class. It runs automatically when the object is created, taking the provided string `n` and assigning it to the hidden `name` attribute.
+* **The Main Function (`int main()`)**: 
+  Unlike Python, which can run scripts top-to-bottom, every C++ program must have a `main()` function. This is the designated starting point where execution begins.
+* **The Object / Instance (`Robot myRobot("TurtleBot");`)**: 
+  Inside `main()`, we actually build the software entity. We declare the type (`Robot`), name our variable (`myRobot`), and pass `"TurtleBot"` into the constructor.
+* **Execution (`myRobot.greet();`)**: 
+  Finally, we ask our specific `myRobot` instance to perform its behavior, printing the personalized greeting to the screen.
 ---
 
 ## 2.5 Git and Workspace Management
