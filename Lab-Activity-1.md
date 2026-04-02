@@ -49,8 +49,8 @@ Before altering your computer's hard drive, we must create a bootable installati
 In Ubuntu, we rely on the **Terminal** for software installation and system control. 
 * **Open Terminal:** Press `Ctrl` + `Alt` + `T`.
 * **Vocabulary:** 
-* `sudo`: "Superuser DO" (like Run as Administrator). When it asks for a password, your typing will be invisible for security. Just type it and hit Enter. 🔐
-* `apt`: Ubuntu's package manager for installing software.
+    * `sudo`: "Superuser DO" (like Run as Administrator). When it asks for a password, your typing will be invisible for security. Just type it and hit Enter. 🔐
+    * `apt`: Ubuntu's package manager for installing software.
 
 ---
 
