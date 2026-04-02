@@ -4,6 +4,15 @@
 **The Pre-ROS Era: Reinventing the Wheel:** 
 Historically, robotics software was written from scratch for every new robot. A team building a robotic arm would have to write their own hardware drivers, kinematic solvers, and communication protocols. This "reinventing the wheel" approach was expensive, slow, and severely limited collaboration.
 
+### Visual Insight: Reinventing the Wheel in Robotics
+
+To illustrate the fragmented state of robotics software before ROS, consider this comic from IEEE Spectrum:
+
+![How Robotics Research Keeps Reinventing the Wheel](https://spectrum.ieee.org/media-library/how-robotics-research-keeps-reinventing-the-wheel.png?id=25584268&width=600&quality=85)
+
+> This image humorously captures how researchers repeatedly built custom wheels, sensors, and software stacks—highlighting the need for a shared framework like ROS.
+
+
 **The Software Bottleneck:** 
 Modern robotics requires a standardized framework. Robots are no longer just mechanical systems; they are complex networks of sensors (LiDAR, cameras), actuators, and heavy computational algorithms (AI, SLAM) that need to talk to each other in real-time.
 
