@@ -112,11 +112,9 @@ class Robot:
 robot = Robot("TurtleBot")
 robot.greet()
 ```
-#### Practice Snippet Output (Python)
-```text
-Hello, I am robot TurtleBot!
-```
-#### Practice Snippet Explanation
+> Output: `Hello, I am robot TurtleBot!`
+
+##### Code Explanation
 The snippet above uses **Object-Oriented Programming (OOP)**. OOP is a programming paradigm that organizes code around **"Objects"** rather than just a top-down list of isolated variables and functions. It allows you to bundle related **properties** (data, like a robot's name) and **behaviors** (functions, like a robot greeting) into single, reusable entities. 
 
 Here is a breakdown of how these concepts are applied in the Python code:
