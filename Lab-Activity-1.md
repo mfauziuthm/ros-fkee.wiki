@@ -26,6 +26,24 @@ Before altering your computer's hard drive, we must create a bootable installati
 * Enter the amount of space to shrink in megabytes (e.g., `102400` for roughly 100GB). The suggestion is 64GB.
 * Click **Shrink**. You will now see a black bar labeled **Unallocated Space**. Leave it exactly like this! 
 
+### Additional Preparation: Disable BitLocker and Fast Startup
+
+Before proceeding with dual-boot installation, ensure these Windows features are disabled to avoid boot conflicts:
+
+**1. Disable BitLocker (if enabled):**
+- Open **Control Panel** → **System and Security** → **BitLocker Drive Encryption**  
+- Locate your system drive (usually C:)  
+- If BitLocker is turned on, click **Turn off BitLocker** and follow the prompts to decrypt the drive  
+  > *Note: Decryption may take time depending on drive size*
+
+**2. Disable Fast Startup:**
+- Open **Control Panel** → **Power Options** → **Choose what the power buttons do**  
+- Click **Change settings that are currently unavailable**  
+- Under **Shutdown settings**, uncheck **Turn on fast startup (recommended)**  
+- Click **Save changes**
+
+✅ These steps help ensure Ubuntu installs smoothly and prevent issues with disk access or bootloader conflicts.
+
 ---
 
 ## Part B: Booting and Installing Ubuntu
