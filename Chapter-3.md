@@ -58,13 +58,13 @@ While the open-source community maintains libraries for languages like Rust (rcl
 > 
 ![Client Libraries in ROS 2 Jazzy](https://copilot.microsoft.com/th/id/BCO.ca94dc07-4753-47cd-9003-d3b2c1954b0b.png)
 
-* Explanation
+> Explanation
 - **rclcpp (C++)** → High‑performance, strongly typed, real‑time capable.  
   Ideal for robotics applications on PCs or SBCs.  
 - **rclpy (Python)** → Easy to use, flexible scripting, rapid prototyping.  
   Ideal for education and research.  
 - **micro‑ROS** → Lightweight, real‑time, designed for microcontrollers (STM32, ESP32, etc.).  
-  Uses DDS‑XRCE middleware and supports RTOS or bare‑metal environments.
+  Uses DDS‑XRCE middleware and supports RTOS or bare‑metal environments.>
 ### Relevant Files and Configuration
 To use these client libraries in practice, you must declare them in your package's configuration files so the ROS 2 build system (colcon) knows to include them during compilation:
 
