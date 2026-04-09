@@ -11,7 +11,7 @@ In ROS 2, your robotics application lives inside a **workspace** (e.g., ros2_ws)
 ### Creating a Package: Python vs. C++
 Every node you create must live inside a package. To create a package, navigate to your src directory and run ros2 pkg create, specifying the build type (ament_python for Python or ament_cmake for C++).
 Here is a side-by-side comparison of how to create and structure both types of packages:
-|
+
 | **Feature** | **Python Package 🐍** | **C++ Package ⚙️** |
 | **Creation Command** | ros2 pkg create my_py_pkg --build-type ament_python --dependencies rclpy | ros2 pkg create my_cpp_pkg --build-type ament_cmake --dependencies rclcpp |
 | **Build System** | ament_python | ament_cmake |
