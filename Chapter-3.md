@@ -1,5 +1,5 @@
 # Basic Concepts
-**📚 Essential Companion Resource:**
+**Essential Companion Resource:**
 As you work through these fundamental concepts, it is highly recommended to bookmark and follow along with the Official ROS 2 Jazzy Tutorials Website. The official documentation provides up-to-date, step-by-step interactive guides specifically tailored for the **Jazzy Jalisco** distribution, ensuring your environment and commands are perfectly aligned.
 
 ## 3.1 File System
@@ -9,7 +9,7 @@ In ROS 2, your robotics application lives inside a **workspace** (e.g., ros2_ws)
  * **install/**: Holds the final built executables and setup scripts (like setup.bash). You must source this directory to make your newly built nodes accessible in your terminal. *(For Jazzy, you generally source /opt/ros/jazzy/setup.bash globally, and install/setup.bash for your local workspace).*
  * **log/**: Stores logging information from the build process, which is incredibly useful for debugging compilation errors.
 ### Creating a Package: Python vs. C++
-Every node you create must live inside a package. To create a package, navigate to your src directory and use the ros2 pkg create command, specifying the build type (ament_python for Python, ament_cmake for C++).
+Every node you create must live inside a package. To create a package, navigate to your src directory and run ros2 pkg create, specifying the build type (ament_python for Python or ament_cmake for C++).
 Here is a side-by-side comparison of how to create and structure both types of packages:
 |
 | **Feature** | **Python Package 🐍** | **C++ Package ⚙️** |
