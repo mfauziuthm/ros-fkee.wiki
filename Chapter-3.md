@@ -76,20 +76,19 @@ While the open-source community maintains libraries for languages like Rust (rcl
 
 Both `rclpy` (Python) and `rclcpp` (C++) provide APIs to build ROS 2 nodes, but they differ in syntax, performance, and usage.  
 Here’s a side‑by‑side comparison of their main components:
-
-| Component        | rclpy (Python)                                | rclcpp (C++)                                |
-|------------------|-----------------------------------------------|---------------------------------------------|
-| **Node**         | `class MyNode(Node)`                          | `class MyNode : public rclcpp::Node`        |
-| **Publisher**    | `self.create_publisher(MsgType, "topic", qos)`| `this->create_publisher<MsgType>("topic", qos)` |
-| **Subscriber**   | `self.create_subscription(MsgType, "topic", qos, callback)` | `this->create_subscription<MsgType>("topic", qos, callback)` |
-| **Service Client** | `self.create_client(SrvType, "service")`    | `this->create_client<SrvType>("service")`   |
-| **Service Server** | `self.create_service(SrvType, "service", callback)` | `this->create_service<SrvType>("service", callback)` |
-| **Timer**        | `self.create_timer(seconds, callback)`        | `this->create_wall_timer(interval, callback)` |
-| **Parameters**   | `self.get_parameter("param_name")`            | `this->get_parameter("param_name")`         |
-| **Logging**      | `self.get_logger().info("message")`           | `RCLCPP_INFO(this->get_logger(), "message")` |
-| **Initialization** | `rclpy.init(args=args)`                     | `rclcpp::init(argc, argv)`                  |
-| **Spin Loop**    | `rclpy.spin(node)`                            | `rclcpp::spin(node)`                        |
-| **Shutdown**     | `rclpy.shutdown()`                            | `rclcpp::shutdown()`                        |
+| Component        | rclpy (Python)                                | rclcpp (C++)                                | Description |
+|------------------|-----------------------------------------------|---------------------------------------------|-------------|
+| **Node**         | `class MyNode(Node)`                          | `class MyNode : public rclcpp::Node`        | Fundamental unit of computation in ROS 2. Provides access to publishers, subscribers, services, parameters, and logging. |
+| **Publisher**    | `self.create_publisher(MsgType, "topic", qos)`| `this->create_publisher<MsgType>("topic", qos)` | Sends messages to a topic so other nodes can subscribe and receive data. |
+| **Subscriber**   | `self.create_subscription(MsgType, "topic", qos, callback)` | `this->create_subscription<MsgType>("topic", qos, callback)` | Listens to a topic and triggers a callback when new messages arrive. |
+| **Service Client** | `self.create_client(SrvType, "service")`    | `this->create_client<SrvType>("service")`   | Sends requests to a service server and waits for responses. |
+| **Service Server** | `self.create_service(SrvType, "service", callback)` | `this->create_service<SrvType>("service", callback)` | Provides a service that handles incoming requests and sends back responses. |
+| **Timer**        | `self.create_timer(seconds, callback)`        | `this->create_wall_timer(interval, callback)` | Executes a callback periodically based on a defined time interval. |
+| **Parameters**   | `self.get_parameter("param_name")`            | `this->get_parameter("param_name")`         | Stores and retrieves runtime configuration values for nodes. |
+| **Logging**      | `self.get_logger().info("message")`           | `RCLCPP_INFO(this->get_logger(), "message")` | Outputs messages for debugging, monitoring, and system logs. |
+| **Initialization** | `rclpy.init(args=args)`                     | `rclcpp::init(argc, argv)`                  | Initializes the ROS 2 client library before creating nodes. |
+| **Spin Loop**    | `rclpy.spin(node)`                            | `rclcpp::spin(node)`                        | Keeps the node alive, processes events, and executes callbacks until shutdown. |
+| **Shutdown**     | `rclpy.shutdown()`                            | `rclcpp::shutdown()`                        | Cleans up resources and gracefully stops the ROS 2 system. |
 
 ### Relevant Files and Configuration
 To use these client libraries in practice, you must declare them in your package's configuration files so the ROS 2 build system (colcon) knows to include them during compilation:
