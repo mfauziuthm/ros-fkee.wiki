@@ -100,12 +100,67 @@ To use these client libraries in practice, you must declare them in your package
 
 ## 3.3 Nodes
 ### Concept Overview
-A node is a fundamental component of a robotic system that performs a specific task, such as sensor data processing, actuation, or communication. Unlike ROS 1, which required a central "master" node to coordinate everything, ROS 2 nodes communicate peer-to-peer over the DDS middleware.
-*For an interactive walkthrough on nodes, refer to the ROS 2 Jazzy Understanding Nodes Tutorial.*
-There are three main types of nodes in ROS 2:
- * **Standard Nodes**: These run as independent processes with their own memory space.
- * **Composable Nodes**: These allow multiple nodes to be loaded into a single process (a container), enabling highly efficient zero-copy communication by sharing memory.
- * **Lifecycle Nodes**: These are managed nodes with a strict state machine (Unconfigured, Inactive, Active, Finalized) that gives you precise control over their startup, execution, and shutdown phases.
+A node is a fundamental component of a robotic system that performs a specific task, such as sensor data processing, actuation, or communication. Unlike ROS 1, which required a central "master" node to coordinate everything, ROS 2 nodes communicate peer-to-peer over the DDS middleware. *For an interactive walkthrough on nodes, refer to the ROS 2 Jazzy Understanding Nodes Tutorial.* ROS 2 provides three main types of nodes, each designed for different use cases and system requirements.
+
+#### 1. Standard Nodes
+- **Definition:** Run as independent processes with their own memory space.  
+- **Characteristics:**
+  - Simple to create and manage.
+  - Each node is isolated — if one crashes, others remain unaffected.
+  - Communicate via topics, services, and actions using DDS middleware.
+- **Use Cases:**
+  - Sensor drivers (camera, LiDAR).
+  - Control nodes (navigation, path planning).
+  - Monitoring and logging nodes.
+- **Example:**  
+  A LiDAR node publishing point cloud data to `/scan`.
+
+#### 2. Composable Nodes
+- **Definition:** Allow multiple nodes to be loaded into a single process (called a container).  
+- **Characteristics:**
+  - Enable **zero‑copy communication** by sharing memory between nodes in the same process.
+  - Reduce overhead compared to running each node separately.
+  - Improve efficiency and lower latency.
+- **Use Cases:**
+  - Image processing pipelines (camera → filter → detector).
+  - Embedded systems with limited CPU/RAM.
+  - Applications requiring fast intra‑process communication.
+- **Example:**  
+  A container running both a camera driver and an image recognition node, sharing image data without copying.
+
+#### 3. Lifecycle Nodes
+- **Definition:** Managed nodes that follow a strict **state machine**.  
+- **States:**
+  - **Unconfigured** → Node created but not initialized.
+  - **Inactive** → Node initialized but not running.
+  - **Active** → Node fully running and processing callbacks.
+  - **Finalized** → Node shut down and cleaned up.
+- **Characteristics:**
+  - Provide precise control over startup, execution, and shutdown phases.
+  - Useful for deterministic and safety‑critical systems.
+  - Allow external managers (like launch systems) to control node lifecycle.
+- **Use Cases:**
+  - Industrial robots requiring safe initialization.
+  - Autonomous vehicles with strict startup/shutdown procedures.
+  - Hardware drivers that must be verified before activation.
+- **Example:**  
+  A robot arm controller node that only transitions to **Active** after hardware checks pass.
+
+#### ⚙️ Comparison Table
+
+| Node Type        | Runs As | Key Feature | Best Use Case |
+|------------------|---------|-------------|---------------|
+| **Standard**     | Independent process | Simple, isolated | General robotics nodes (sensors, control, monitoring) |
+| **Composable**   | Multiple nodes in one process | Zero‑copy communication | High‑efficiency pipelines, embedded systems |
+| **Lifecycle**    | Managed process with states | Controlled startup/shutdown | Safety‑critical or deterministic systems |
+
+#### 🔑 Key Takeaway
+- **Standard Nodes** → Default, simple, isolated.  
+- **Composable Nodes** → Efficient, memory‑sharing, great for pipelines.  
+- **Lifecycle Nodes** → Managed, state‑driven, ideal for safety‑critical robotics.  
+
+Together, these node types give ROS 2 developers flexibility: from quick prototyping with standard nodes, to high‑performance pipelines with composable nodes, to robust, state‑managed systems with lifecycle nodes.
+
 ### CLI Usage
 The ROS 2 Command Line Interface (CLI) provides powerful tools to start and introspect your nodes:
  * ros2 run <package_name> <executable_name>: Starts a specific node executable from a package.
