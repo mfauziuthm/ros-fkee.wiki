@@ -122,18 +122,18 @@ int main(int argc, char **argv)
     return 0;
 }
 ```
-### Example in Python: Creating `my_node_py`
+### Practice Example: Creating `my_node_py` in Python
 
 This practice shows how to create a minimal ROS 2 node in Python, from creating a package to running the node in **VS Code on WSL2**.
 
 #### Step 1 — Create the Package
 From your workspace `src` folder:
-```bash
+```
 ros2 pkg create --build-type ament_python my_node_py --dependencies rclpy
 ```
 ### Step 2 — Write the Node (Python)
 Create the file: `my_node_py/my_node_py/minimal_node.py`
-```python
+```
 import rclpy
 from rclpy.node import Node
 
@@ -153,10 +153,8 @@ if __name__ == '__main__':
     main()
 ```
 ### Step 3 — Update `setup.py`
-
 Open the file `my_node_py/setup.py` and add an entry point so ROS 2 can run the node:
-
-```python
+```
 entry_points={
     'console_scripts': [
         'minimal_node = my_node_py.minimal_node:main',
@@ -164,23 +162,21 @@ entry_points={
 },
 ```
 ### Step 4 — Build the Package
-
 From the **workspace root** (e.g., `~/ros2_ws`), run the build command:
-
-```bash
+```
 colcon build --packages-select my_node_py
 ```
 After building, you need to source the overlay so your environment knows about the new package:
-```bash
+```
 source install/setup.bash
 ```
 ### Step 5 — Run the Node
-
 After building and sourcing your workspace, you can run the node:
-
-```bash
+```
 ros2 run my_node_py minimal_node
 ```
+If everything is set up correctly, you should see output similar to:
+'[INFO] [my_node_py]: Hello from my_node_py!'
 
 ## 3.4 Topics
 ### Concept Overview: The Radio Analogy 📻
