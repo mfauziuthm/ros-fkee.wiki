@@ -5,6 +5,7 @@
 
 * [Chapter 1: Introduction to ROS](Chapter-1)
 * [Chapter 2: Foundation](Chapter-2)
+* [Chapter 3: Basic Concepts](Chapter-3)
 
 ---
 
