@@ -132,11 +132,11 @@ Without these imports, you cannot use `Node`, `get_logger()`, or other ROS 2 P
 Defines a custom class `MyNode` that inherits from `Node`.
 By inheriting, your class becomes a ROS 2 node and gains access to node features (logging, parameters, publishers, etc.).
 
-- Constructor `__init__` → Calls the base class constructor with the node name `"my_node_py"`.
+  * Constructor `__init__` → Calls the base class constructor with the node name `"my_node_py"`.
 
-- This sets the node’s identity in the ROS graph.
+  * This sets the node’s identity in the ROS graph.
 
-- Inside the constructor, `self.get_logger().info("Hello from my_node_py!")` logs a startup message.
+  * Inside the constructor, `self.get_logger().info("Hello from my_node_py!")` logs a startup message.
 
 * **```def main(args=None):
     rclpy.init(args=args)
@@ -145,11 +145,11 @@ By inheriting, your class becomes a ROS 2 node and gains access to node featur
     node.destroy_node()
     rclpy.shutdown()```**\
 The entry point of the program.
-- `rclpy.init(args=args)` → Initializes ROS 2.
-- `node = MyNode()` → Creates an instance of your node.
-- `rclpy.spin(node)` → Keeps the node alive, processing callbacks until shutdown.
-- `node.destroy_node()` → Cleans up the node instance.
-- `rclpy.shutdown()` → Cleans up ROS 2 resources before exiting.
+  * `rclpy.init(args=args)` → Initializes ROS 2.
+  * `node = MyNode()` → Creates an instance of your node.
+  * `rclpy.spin(node)` → Keeps the node alive, processing callbacks until shutdown.
+  * `node.destroy_node()` → Cleans up the node instance.
+  * `rclpy.shutdown()` → Cleans up ROS 2 resources before exiting.
 
 * **```if __name__ == '__main__':
     main()
