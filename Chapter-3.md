@@ -152,9 +152,8 @@ The entry point of the program.
   * `rclpy.shutdown()` → Cleans up ROS 2 resources before exiting.
 
 * **```if __name__ == '__main__':
-    main()
-```**\
-* Ensures that `main()` runs only when the script is executed directly (not imported as a module).
+    main()```**\
+  * Ensures that `main()` runs only when the script is executed directly (not imported as a module).
 
 #### Step 3 — Update `setup.py`
 Open the file `my_node_py/setup.py` and add an entry point so ROS 2 can run the node:
