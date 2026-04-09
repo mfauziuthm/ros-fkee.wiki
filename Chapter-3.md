@@ -146,7 +146,8 @@ if __name__ == '__main__':
 ##### Line‑by‑Line Explanation (Python)
 ```
 import rclpy
-from rclpy.node import Node```
+from rclpy.node import Node
+```
 > This imports the ROS 2 Python client library (`rclpy`). It provides all the core classes and functions you need to create nodes, log messages, handle publishers/subscribers, timers, etc. Without these imports, you cannot use `Node`, `get_logger()`, or other ROS 2 Python APIs.
 
 ```
@@ -180,7 +181,8 @@ def main(args=None):
 
 ```
 if __name__ == '__main__':
-    main()```
+    main()
+```
 > Ensures that `main()` runs only when the script is executed directly (not imported as a module).
 
 #### Step 3 — Update `setup.py`
