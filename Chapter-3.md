@@ -120,7 +120,7 @@ my_node_py/
  ├── setup.cfg           # Extra build settings (already generated)
  ├── resource/           # Resource index for ROS 2
  └── my_node_py/         # Source folder for your Python node files
-      └── minimal_node.py   # Your Python node implementation
+      └── minimal_node.py   # Your Python node will appear after step 2
 ```
 #### Step 2 — Write the Node (Python)
 Create the file: `my_node_py/my_node_py/minimal_node.py`
@@ -144,8 +144,10 @@ if __name__ == '__main__':
     main()
 ```
 ##### Line‑by‑Line Explanation (Python)
-* **```import rclpy
-from rclpy.node import Node```**\
+`
+import rclpy
+from rclpy.node import Node
+`
 This imports the ROS 2 Python client library (`rclpy`).
 It provides all the core classes and functions you need to create nodes, log messages, handle publishers/subscribers, timers, etc.
 Without these imports, you cannot use `Node`, `get_logger()`, or other ROS 2 Python APIs.
