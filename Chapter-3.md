@@ -7,18 +7,6 @@ The official documentation provides **up‑to‑date, step‑by‑step interacti
 
 ---
 
-### Further Reading
-
-Once you are comfortable with the fundamentals, explore these advanced Jazzy tutorials to deepen your understanding:
-
-- **[Launch Files](https://docs.ros.org/en/jazzy/Tutorials/Launch-Files.html)** – Automate the startup of multiple nodes and configurations.  
-- **[Lifecycle Nodes](https://docs.ros.org/en/jazzy/Tutorials/Lifecycle.html)** – Learn how to manage node states for robust systems.  
-- **[Quality of Service (QoS)](https://docs.ros.org/en/jazzy/Tutorials/Quality-of-Service.html)** – Control communication reliability and performance across publishers and subscribers.  
-- **[Parameters](https://docs.ros.org/en/jazzy/Tutorials/Parameters.html)** – Advanced parameter usage and dynamic updates.  
-- **[Actions](https://docs.ros.org/en/jazzy/Tutorials/Actions.html)** – Dive deeper into long‑running tasks with feedback and results.  
-
-These resources will help you transition from **basic package creation and communication** into **scalable, production‑ready ROS 2 systems**.
-
 ## 3.1 File System
 In ROS 2, your robotics application lives inside a **workspace** (e.g., ros2_ws). When you build this workspace, ROS 2 generates a specific folder structure to manage your code, executables, and logs:
  * **src/**: The core of your workspace. This is where you create your ROS 2 packages and write your source code.
@@ -238,3 +226,15 @@ To execute a launch file, use the ros2 launch command:
 ```
 ros2 launch <package_name> <launch_file_name>
 ```
+---
+### Further Reading
+
+Once you are comfortable with the fundamentals, explore these advanced Jazzy tutorials to deepen your understanding:
+
+- **[Launch Files](https://docs.ros.org/en/jazzy/Tutorials/Launch-Files.html)** – Automate the startup of multiple nodes and configurations.  
+- **[Lifecycle Nodes](https://docs.ros.org/en/jazzy/Tutorials/Lifecycle.html)** – Learn how to manage node states for robust systems.  
+- **[Quality of Service (QoS)](https://docs.ros.org/en/jazzy/Tutorials/Quality-of-Service.html)** – Control communication reliability and performance across publishers and subscribers.  
+- **[Parameters](https://docs.ros.org/en/jazzy/Tutorials/Parameters.html)** – Advanced parameter usage and dynamic updates.  
+- **[Actions](https://docs.ros.org/en/jazzy/Tutorials/Actions.html)** – Dive deeper into long‑running tasks with feedback and results.  
+
+These resources will help you transition from **basic package creation and communication** into **scalable, production‑ready ROS 2 systems**.
