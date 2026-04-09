@@ -7,12 +7,28 @@ The official documentation provides **up‑to‑date, step‑by‑step interacti
 
 ---
 
-## 3.1 File System
-In ROS 2, your robotics application lives inside a **workspace** (e.g., ros2_ws). When you build this workspace, ROS 2 generates a specific folder structure to manage your code, executables, and logs:
- * **src/**: The core of your workspace. This is where you create your ROS 2 packages and write your source code.
- * **build/**: Contains intermediate files used by the system during the compilation process.
- * **install/**: Holds the final built executables and setup scripts (like setup.bash). You must source this directory to make your newly built nodes accessible in your terminal. *(For Jazzy, you generally source /opt/ros/jazzy/setup.bash globally, and install/setup.bash for your local workspace).*
- * **log/**: Stores logging information from the build process, which is incredibly useful for debugging compilation errors.
+## 3.1 ROS 2 Workspace File System
+
+When you build a ROS 2 workspace, the system generates a structured set of folders to manage your code, executables, and logs.
+
+![ROS 2 Workspace Structure](https://copilot.microsoft.com/th/id/BCO.5ab6526f-1206-49cf-b1d3-7a99b2e5a1a6.png)
+
+### Explanation
+- **`src/`** → The core of your workspace.  
+  Contains your ROS 2 packages and source code.  
+
+- **`build/`** → Stores intermediate files used during compilation.  
+  Useful for debugging build processes.  
+
+- **`install/`** → Holds the final executables and setup scripts (e.g., `setup.bash`).  
+  You must source this directory to make your nodes accessible.  
+  For Jazzy, source `/opt/ros/jazzy/setup.bash` globally and `install/setup.bash` locally.  
+
+- **`log/`** → Contains logging information from builds.  
+  Essential for diagnosing compilation errors and tracking build progress.
+
+At the bottom of the figure, the command `source install/setup.bash` reminds you to activate your workspace environment before running nodes.
+
 ### Creating a Package: Python vs. C++
 Every node you create must live inside a package. To create a package, navigate to your src directory and run ros2 pkg create, specifying the build type (ament_python for Python or ament_cmake for C++).
 Here is a side-by-side comparison of how to create and structure both types of packages:
