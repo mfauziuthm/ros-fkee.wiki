@@ -162,10 +162,22 @@ A node is a fundamental component of a robotic system that performs a specific t
 Together, these node types give ROS 2 developers flexibility: from quick prototyping with standard nodes, to high‑performance pipelines with composable nodes, to robust, state‑managed systems with lifecycle nodes.
 
 ### CLI Usage
-The ROS 2 Command Line Interface (CLI) provides powerful tools to start and introspect your nodes:
- * ros2 run <package_name> <executable_name>: Starts a specific node executable from a package.
- * ros2 node list: Displays a list of all currently active nodes in your ROS 2 network.
- * ros2 node info <node_name>: Shows detailed information about a running node, including its active topics, services, and actions.
+
+The ROS 2 Command Line Interface (CLI) provides powerful tools to start and introspect your nodes:
+
+- `ros2 run <package_name> <executable_name>`  
+  Starts a specific node executable from a package.
+
+- `ros2 node list`  
+  Displays a list of all currently active nodes in your ROS 2 network.
+
+- `ros2 node info <node_name>`  
+  Shows detailed information about a running node, including its active topics, services, and actions.
+
+- `ros2 run rqt_graph rqt_graph`  
+  Launches the **rqt_graph** visualization tool, which displays the ROS 2 computation graph.  
+  You can see nodes as boxes, topics as circles, and arrows showing publisher/subscriber connections.  
+  This is especially useful for debugging and teaching, since it makes node interactions visible.
 ---
 ### Practice Example: Creating `my_node_py` in Python
 
