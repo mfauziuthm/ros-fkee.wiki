@@ -144,15 +144,18 @@ if __name__ == '__main__':
     main()
 ```
 ##### Line‑by‑Line Explanation (Python)
-`import rclpy`
-`from rclpy.node import Node`
- > This imports the ROS 2 Python client library (`rclpy`). It provides all the core classes and functions you need to create nodes, log messages, handle publishers/subscribers, timers, etc. Without these imports, you cannot use `Node`, `get_logger()`, or other ROS 2 Python APIs.
+```
+import rclpy
+from rclpy.node import Node```
+> This imports the ROS 2 Python client library (`rclpy`). It provides all the core classes and functions you need to create nodes, log messages, handle publishers/subscribers, timers, etc. Without these imports, you cannot use `Node`, `get_logger()`, or other ROS 2 Python APIs.
 
-`class MyNode(Node):`\
-`    def __init__(self):`\
-`        super().__init__('my_node_py')`\
-`        self.get_logger().info("Hello from my_node_py!")`\
- > Defines a custom class `MyNode` that inherits from `Node`. By inheriting from ROS 2, your class becomes a ROS 2 node and gains access to node features (logging, parameters, publishers, etc.).
+```
+class MyNode(Node):
+    def __init__(self):
+        super().__init__('my_node_py')
+        self.get_logger().info("Hello from my_node_py!")
+```
+> Defines a custom class `MyNode` that inherits from `Node`. By inheriting from ROS 2, your class becomes a ROS 2 node and gains access to node features (logging, parameters, publishers, etc.).
 
   * Constructor `__init__` → Calls the base class constructor with the node name `"my_node_py"`.
 
@@ -160,22 +163,25 @@ if __name__ == '__main__':
 
   * Inside the constructor, `self.get_logger().info("Hello from my_node_py!")` logs a startup message.
 
-`def main(args=None):`
-`    rclpy.init(args=args)`
-`    node = MyNode()`
-`    rclpy.spin(node)`
-`    node.destroy_node()`
-`    rclpy.shutdown()`
- > The entry point of the program.
+```
+def main(args=None):
+    rclpy.init(args=args)
+    node = MyNode()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
+```
+> The entry point of the program.
   * `rclpy.init(args=args)` → Initializes ROS 2.
   * `node = MyNode()` → Creates an instance of your node.
   * `rclpy.spin(node)` → Keeps the node alive, processing callbacks until shutdown.
   * `node.destroy_node()` → Cleans up the node instance.
   * `rclpy.shutdown()` → Cleans up ROS 2 resources before exiting.
 
-`if __name__ == '__main__':'
-'    main()`
- > Ensures that `main()` runs only when the script is executed directly (not imported as a module).
+```
+if __name__ == '__main__':
+    main()```
+> Ensures that `main()` runs only when the script is executed directly (not imported as a module).
 
 #### Step 3 — Update `setup.py`
 Open the file `my_node_py/setup.py` and add an entry point so ROS 2 can run the node:
