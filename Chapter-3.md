@@ -12,7 +12,7 @@ In ROS 2, your robotics application lives inside a **workspace** (e.g., ros2_ws)
 Every node you create must live inside a package. To create a package, navigate to your src directory and run ros2 pkg create, specifying the build type (ament_python for Python or ament_cmake for C++).
 Here is a side-by-side comparison of how to create and structure both types of packages:
 
-# ROS 2 Package Comparison
+## ROS 2 Package Comparison
 
 | Feature             | Python Package 🐍                                                                 | C++ Package ⚙️                                                                 |
 |---------------------|-----------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
@@ -34,9 +34,11 @@ While the open-source community maintains libraries for languages like Rust (rcl
 > 
 ### Relevant Files and Configuration
 To use these client libraries in practice, you must declare them in your package's configuration files so the ROS 2 build system (colcon) knows to include them during compilation:
-| **Language** | **File** | **Required Configuration** |
-| **Python & C++** | 📄 package.xml | You must add <depend>rclpy</depend> or <depend>rclcpp</depend> to define the package dependencies. |
-| **C++ Only** | 📄 CMakeLists.txt | You must include find_package(rclcpp REQUIRED) to locate the library during the build process, and link it using ament_target_dependencies(your_node rclcpp). |
+
+| **Language**   | **File**          | **Required Configuration**                                                                 |
+|----------------|-------------------|--------------------------------------------------------------------------------------------|
+| **Python & C++** | 📄 package.xml    | You must add `<depend>rclpy</depend>` or `<depend>rclcpp</depend>` to define the package dependencies. |
+| **C++ Only**     | 📄 CMakeLists.txt | You must include `find_package(rclcpp REQUIRED)` to locate the library during the build process, and link it using `ament_target_dependencies(your_node rclcpp)`. |
 ---
 ## 3.3 Nodes
 ### Concept Overview
