@@ -175,9 +175,7 @@ The ROS 2 Command Line Interface (CLI) provides powerful tools to start and in
   Shows detailed information about a running node, including its active topics, services, and actions.
 
 - `ros2 run rqt_graph rqt_graph`  
-  Launches the **rqt_graph** visualization tool, which displays the ROS 2 computation graph.  
-  You can see nodes as boxes, topics as circles, and arrows showing publisher/subscriber connections.  
-  This is especially useful for debugging and teaching, since it makes node interactions visible.
+  Launches the **rqt_graph** visualization tool, which shows the ROS 2 computation graph. This is particularly useful for debugging and teaching, as it makes node interactions visible.
 
 ![rqt_graph Visualization](https://copilot.microsoft.com/th/id/BCO.5c7b7f6b-fb49-469c-bfa2-7bd1af5e08d4.png)
 
@@ -187,11 +185,6 @@ The ROS 2 Command Line Interface (CLI) provides powerful tools to start and in
 - **Arrows (connections):**
   - **Node → Topic:** The node **publishes** data to that topic.
   - **Topic → Node:** The node **subscribes** to that topic.
-
-> Example Workflow
-1. `/my_node_py` publishes messages to the topic `/chatter`.
-2. `/listener_node` subscribes to `/chatter` to receive those messages.
-3. `rqt_graph` displays these relationships as boxes, circles, and arrows.
 ---
 ### Practice Example: Creating `my_node_py` in Python
 
