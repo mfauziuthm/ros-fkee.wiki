@@ -24,7 +24,7 @@ In this course, students are introduced to the Robot Operating System (ROS) and 
 By the end of this course, students will be able to:
 1. **CLO1:** Identify integration challenges, debug and test, and optimize parameters to ensure effective robotics application deployment. (PLO2-LOD2-C4) 2. **CLO2:** Propose an optimal solution in designing a robot using robot operating system based on the specifications given (PLO4-LOD4-C6) 
 3. **CLO3:** Develop practical competency in using robot operating system to design open-source or meta-operating system for robot application (PLO5-LOD5-P4) 
-4. **CLO4:** Demonstrate professional ethics in performing design work related to robot operating system (PLO8-LOD15-A3) ---
+4. **CLO4:** Demonstrate professional ethics in performing design work related to robot operating system (PLO8-LOD15-A3)
 
 ---
 
