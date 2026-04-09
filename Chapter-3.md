@@ -27,8 +27,27 @@ Here is a side-by-side comparison of how to create and structure both types of p
 | **Build Instructions** | `setup.py`: Contains instructions for building and installing your Python nodes. | `CMakeLists.txt`: Contains instructions for compiling your C++ nodes and creating executables/libraries. |
 | **Dependencies**     | `package.xml`: Required for all ROS 2 packages. Holds metadata and package dependencies. | `package.xml`: Required for all ROS 2 packages. Holds metadata and package dependencies. |
 
+## Overlay and Underlay Workspaces in ROS 2
+
+When working with ROS 2, it’s common to use multiple workspaces layered on top of each other. This allows you to build your own packages (overlay) while still using packages from another workspace (underlay).
+
+| **Concept** | **Description** |
+|-------------|-----------------|
+| **Underlay Workspace** | The base workspace that contains already built packages (e.g., `/opt/ros/jazzy`). You typically source this first so your environment knows about the core ROS 2 installation. |
+| **Overlay Workspace** | Your custom workspace (e.g., `~/ros2_ws`) where you develop and build your own packages. It sits "on top" of the underlay and can override or extend functionality. |
+| **Sourcing Order** | Always source the underlay first, then the overlay. Example: <br> `source /opt/ros/jazzy/setup.bash` <br> `source ~/ros2_ws/install/setup.bash` |
+| **Build Behavior** | When you run `colcon build` in the overlay, it uses packages from the underlay unless you provide replacements in your overlay. |
+| **Practical Example** | If you create a custom `turtlesim` package in your overlay, it will override the default `turtlesim` from the underlay when sourced. |
+
+### Why This Matters
+- **Modularity:** Keeps your custom packages separate from the system installation.  
+- **Reproducibility:** Students can experiment without breaking the base ROS 2 environment.  
+- **Flexibility:** Multiple overlays can be stacked for different projects.  
+
+For more details, see the **[ROS 2 Jazzy Tutorials on Workspaces](https://docs.ros.org/en/jazzy/Tutorials/Workspace/Creating-A-Workspace.html)**.
+
 ## 3.2 Client Libraries
-Client libraries provide the APIs that allow you to write ROS 2 nodes and implement concepts like topics, services, and actions without needing to interact directly with the complex underlying communication middleware (like DDS).
+Client libraries provide APIs that allow you to write ROS 2 nodes and implement concepts such as topics, services, and actions without needing to interact directly with the complex underlying communication middleware (such as DDS).
 ### The Core Architecture: rcl
 In ROS 2, all client libraries are built on top of a common, foundational C API called the **ROS Client Library (rcl)**. This structure means the core ROS 2 logic is implemented once in pure C, and other programming languages simply wrap around this rcl interface to access its features. This avoids the need to build client libraries from scratch for every language and ensures consistent behavior across your entire robotic system.
 ### The Primary Libraries: rclpy and rclcpp
