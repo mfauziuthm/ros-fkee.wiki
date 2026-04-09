@@ -122,6 +122,19 @@ int main(int argc, char **argv)
     return 0;
 }
 ```
+## 3.3 Nodes: Creating `my_node_py` in Python
+
+This practice shows how to create a minimal ROS 2 node in Python, from package creation to running the node inside **VS Code on WSL2**.
+
+---
+
+### Step 1 — Create the Package
+From your workspace `src` folder:
+```bash
+ros2 pkg create --build-type ament_python my_node_py --dependencies rclpy
+'''
+
+
 ## 3.4 Topics
 ### Concept Overview: The Radio Analogy 📻
 Topics are used for unidirectional, continuous data streams between nodes. To understand how they work, imagine a radio broadcasting system:
