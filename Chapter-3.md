@@ -134,6 +134,21 @@ ros2 run my_node_py minimal_node
 If everything is set up correctly, you should see output similar to: 
 > `[INFO] [my_node_py]: Hello from my_node_py!`
 
+### Practice Example: Creating `my_node_cpp` in C++
+This practice shows how to create a minimal ROS 2 node in C++, from creating a package to running the node in **VS Code on WSL2**.
+
+#### Step 1 — Create the Package
+From your workspace `src` folder:
+```
+ros2 pkg create --build-type ament_cmake my_node_cpp --dependencies rclcpp
+```
+This generates the package structure:
+my_node_cpp/
+ ├── CMakeLists.txt      # Build configuration file (edit to add executables)
+ ├── package.xml         # Package metadata and dependencies
+ └── src/                # Source folder for your C++ node files
+
+
 ## 3.4 Topics
 ### Concept Overview: The Radio Analogy 📻
 Topics are used for unidirectional, continuous data streams between nodes. To understand how they work, imagine a radio broadcasting system:
