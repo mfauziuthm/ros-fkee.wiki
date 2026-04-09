@@ -149,7 +149,54 @@ my_node_cpp/
  ├── package.xml         # Package metadata and dependencies
  └── src/                # Source folder for your C++ node files
 ```
+#### Step 2 — Write the Node (C++)
+Create the file: `my_node_cpp/src/minimal_node.cpp`
+```
+#include "rclcpp/rclcpp.hpp"
 
+class MyNode : public rclcpp::Node
+{
+public:
+    MyNode() : Node("my_node_cpp")
+    {
+        RCLCPP_INFO(this->get_logger(), "Hello from my_node_cpp!");
+    }
+};
+
+int main(int argc, char * argv[])
+{
+    rclcpp::init(argc, argv);
+    auto node = std::make_shared<MyNode>();
+    rclcpp::spin(node);
+    rclcpp::shutdown();
+    return 0;
+}
+```
+### Step 3 — Update `CMakeLists.txt`
+
+Open the file `my_node_cpp/CMakeLists.txt` and add the following lines to register your node:
+
+```
+add_executable(minimal_node src/minimal_node.cpp)
+ament_target_dependencies(minimal_node rclcpp)
+install(TARGETS minimal_node DESTINATION lib/${PROJECT_NAME})
+```
+### Step 4 — Build the Package
+From the **workspace root** (e.g., `~/ros2_ws`), run:
+```
+colcon build --packages-select my_node_cpp
+```
+After the build completes, source the overlay so your shell knows about the new package:
+```
+source install/setup.bash
+```
+### Step 5 — Run the Node
+After building and sourcing your workspace, you can run the node:
+```
+ros2 run my_node_cpp minimal_node
+```
+If everything is set up correctly, you should see output similar to:
+> `[INFO] [my_node_cpp]: Hello from my_node_cpp!`
 
 ## 3.4 Topics
 ### Concept Overview: The Radio Analogy 📻
