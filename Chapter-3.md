@@ -143,10 +143,12 @@ From your workspace `src` folder:
 ros2 pkg create --build-type ament_cmake my_node_cpp --dependencies rclcpp
 ```
 This generates the package structure:
+```plaintext
 my_node_cpp/
  ├── CMakeLists.txt      # Build configuration file (edit to add executables)
  ├── package.xml         # Package metadata and dependencies
  └── src/                # Source folder for your C++ node files
+```
 
 
 ## 3.4 Topics
