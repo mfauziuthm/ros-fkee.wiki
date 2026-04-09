@@ -87,6 +87,16 @@ From your workspace `src` folder:
 ```
 ros2 pkg create --build-type ament_python my_node_py --dependencies rclpy
 ```
+This generates the package structure:
+```
+my_node_py/
+ ├── package.xml         # Package metadata and dependencies
+ ├── setup.py            # Build configuration file (edit to add entry points)
+ ├── setup.cfg           # Extra build settings (already generated)
+ ├── resource/           # Resource index for ROS 2
+ └── my_node_py/         # Source folder for your Python node files
+      └── minimal_node.py   # Your Python node implementation
+```
 #### Step 2 — Write the Node (Python)
 Create the file: `my_node_py/my_node_py/minimal_node.py`
 ```
