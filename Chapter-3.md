@@ -39,7 +39,7 @@ To use these client libraries in practice, you must declare them in your package
 |----------------|-------------------|--------------------------------------------------------------------------------------------|
 | **Python & C++** | package.xml    | You must add `<depend>rclpy</depend>` or `<depend>rclcpp</depend>` to define the package dependencies. |
 | **C++ Only**     | CMakeLists.txt | You must include `find_package(rclcpp REQUIRED)` to locate the library during the build process, and link it using `ament_target_dependencies(your_node rclcpp)`. |
----
+
 ## 3.3 Nodes
 ### Concept Overview
 A node is a fundamental component of a robotic system that performs a specific task, such as sensor data processing, actuation, or communication. Unlike ROS 1, which required a central "master" node to coordinate everything, ROS 2 nodes communicate peer-to-peer over the DDS middleware.
