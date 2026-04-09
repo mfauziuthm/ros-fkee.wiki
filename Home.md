@@ -16,7 +16,9 @@ Welcome to the official course repository for the Robot Operating System at the 
 ---
 
 ## 📖 Course Synopsis
-In this course, students are introduced to the Robot Operating System (ROS) and learn its core concepts-nodes, topics, messages, and services for robotic communication. The course covers setting up a complete ROS-based system, integrating sensors (e.g., cameras, LiDAR, IMUs) and actuators (e.g., motors, servos). A major focus is autonomous navigation, where students build a navigation stack for perception, path planning, and autonomous execution. Both simulation and real-world testing are included to provide practical experience. ---
+In this course, students are introduced to the Robot Operating System (ROS) and learn its core concepts-nodes, topics, messages, and services for robotic communication. The course covers setting up a complete ROS-based system, integrating sensors (e.g., cameras, LiDAR, IMUs) and actuators (e.g., motors, servos). A major focus is autonomous navigation, where students build a navigation stack for perception, path planning, and autonomous execution. Both simulation and real-world testing are included to provide practical experience. 
+
+---
 
 ## 🎯 Course Learning Outcomes (CLO)
 By the end of this course, students will be able to:
