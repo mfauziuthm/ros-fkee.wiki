@@ -77,7 +77,7 @@ The ROS 2 Command Line Interface (CLI) provides powerful tools to start and intr
  * ros2 run <package_name> <executable_name>: Starts a specific node executable from a package.
  * ros2 node list: Displays a list of all currently active nodes in your ROS 2 network.
  * ros2 node info <node_name>: Shows detailed information about a running node, including its active topics, services, and actions.
-
+---
 ### Practice Example: Creating `my_node_py` in Python
 
 This practice shows how to create a minimal ROS 2 node in Python, from creating a package to running the node in **VS Code on WSL2**.
@@ -133,7 +133,7 @@ ros2 run my_node_py minimal_node
 ```
 If everything is set up correctly, you should see output similar to: 
 > `[INFO] [my_node_py]: Hello from my_node_py!`
-
+---
 ### Practice Example: Creating `my_node_cpp` in C++
 This practice shows how to create a minimal ROS 2 node in C++, from creating a package to running the node in **VS Code on WSL2**.
 
@@ -172,7 +172,7 @@ int main(int argc, char * argv[])
     return 0;
 }
 ```
-### Step 3 — Update `CMakeLists.txt`
+#### Step 3 — Update `CMakeLists.txt`
 
 Open the file `my_node_cpp/CMakeLists.txt` and add the following lines to register your node:
 
@@ -181,7 +181,7 @@ add_executable(minimal_node src/minimal_node.cpp)
 ament_target_dependencies(minimal_node rclcpp)
 install(TARGETS minimal_node DESTINATION lib/${PROJECT_NAME})
 ```
-### Step 4 — Build the Package
+#### Step 4 — Build the Package
 From the **workspace root** (e.g., `~/ros2_ws`), run:
 ```
 colcon build --packages-select my_node_cpp
@@ -190,13 +190,14 @@ After the build completes, source the overlay so your shell knows about the new 
 ```
 source install/setup.bash
 ```
-### Step 5 — Run the Node
+#### Step 5 — Run the Node
 After building and sourcing your workspace, you can run the node:
 ```
 ros2 run my_node_cpp minimal_node
 ```
 If everything is set up correctly, you should see output similar to:
 > `[INFO] [my_node_cpp]: Hello from my_node_cpp!`
+---
 
 ## 3.4 Topics
 ### Concept Overview: The Radio Analogy 📻
