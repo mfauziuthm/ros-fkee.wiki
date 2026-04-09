@@ -131,6 +131,56 @@ From your workspace `src` folder:
 ```bash
 ros2 pkg create --build-type ament_python my_node_py --dependencies rclpy
 ```
+### Step 2 — Write the Node (Python)
+Create the file: `my_node_py/my_node_py/minimal_node.py`
+```python
+import rclpy
+from rclpy.node import Node
+
+class MyNode(Node):
+    def __init__(self):
+        super().__init__('my_node_py')
+        self.get_logger().info("Hello from my_node_py!")
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = MyNode()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+### Step 3 — Update `setup.py`
+
+Open the file `my_node_py/setup.py` and add an entry point so ROS 2 can run the node:
+
+```python
+entry_points={
+    'console_scripts': [
+        'minimal_node = my_node_py.minimal_node:main',
+    ],
+},
+```
+### Step 4 — Build the Package
+
+From the **workspace root** (e.g., `~/ros2_ws`), run the build command:
+
+```bash
+colcon build --packages-select my_node_py
+```
+After building, you need to source the overlay so your environment knows about the new package:
+```bash
+source install/setup.bash
+```
+### Step 5 — Run the Node
+
+After building and sourcing your workspace, you can run the node:
+
+```bash
+ros2 run my_node_py minimal_node
+```
 
 ## 3.4 Topics
 ### Concept Overview: The Radio Analogy 📻
