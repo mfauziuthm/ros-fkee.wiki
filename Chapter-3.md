@@ -182,6 +182,36 @@ int main(int argc, char * argv[])
     return 0;
 }
 ```
+
+##### Line‑by‑Line Explanation
+* **`#include "rclcpp/rclcpp.hpp"`**\
+  This is the **header file for ROS 2 C++ client library (rclcpp)**.\
+  It provides all the core classes and functions you need to create nodes, log messages, handle publishers/subscribers, timers, etc.\
+  Without this include, you cannot use `rclcpp::Node`, `RCLCPP_INFO`, or other ROS 2 C++ APIs.
+
+* **`class MyNode : public rclcpp::Node`**\
+  Defines a custom class `MyNode` that inherits from `rclcpp::Node`.\
+  By inheriting, your class becomes a ROS 2 node and gains access to node features (logging, parameters, publishers, etc.).
+
+* **Constructor `MyNode() : Node("my_node_cpp")`**\
+  Calls the base class constructor with the node name `"my_node_cpp"`.\
+  This sets the node’s identity in the ROS graph.\
+  Inside the constructor, `RCLCPP_INFO(this->get_logger(), "Hello from my_node_cpp!");` logs a startup message.
+
+* **`int main(int argc, char * argv[])`**\
+  The entry point of the program.
+
+  * `rclcpp::init(argc, argv);` → Initializes ROS 2.
+  * `auto node = std::make_shared<MyNode>();` → Creates an instance of your node.
+  * `rclcpp::spin(node);` → Keeps the node alive, processing callbacks until shutdown.
+  * `rclcpp::shutdown();` → Cleans up ROS 2 resources before exiting.
+
+##### Why `#include "rclcpp/rclcpp.hpp"` is Important
+
+* It **unlocks all ROS 2 C++ functionality**.
+* Provides the `rclcpp::Node` class, logging macros (`RCLCPP_INFO`, `RCLCPP_WARN`, etc.), and lifecycle functions (`init`, `spin`, `shutdown`).
+* Without it, the compiler would not recognize any ROS 2 symbols, and your node could not be built.
+
 #### Step 3 — Update `CMakeLists.txt`
 
 Open the file `my_node_cpp/CMakeLists.txt` and add the following lines to register your node:
