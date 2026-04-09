@@ -77,51 +77,7 @@ The ROS 2 Command Line Interface (CLI) provides powerful tools to start and intr
  * ros2 run <package_name> <executable_name>: Starts a specific node executable from a package.
  * ros2 node list: Displays a list of all currently active nodes in your ROS 2 network.
  * ros2 node info <node_name>: Shows detailed information about a running node, including its active topics, services, and actions.
-### Programming Nodes: Python vs. C++
-The recommended approach for writing nodes in ROS 2 is using Object-Oriented Programming (OOP). By inheriting from the base Node class, you gain access to all ROS 2 functionalities (like logging, timers, and communication interfaces).
-**Python (rclpy)**
-```
-import rclpy
-from rclpy.node import Node
 
-class MyCustomNode(Node):
-    def __init__(self):
-        # Initialize the node with a specific name
-        super().__init__("my_node_name")
-        self.get_logger().info("Python Node Started!")
-
-def main(args=None):
-    rclpy.init(args=args)
-    node = MyCustomNode()
-    rclpy.spin(node) # Keeps the node alive to process callbacks
-    rclpy.shutdown()
-
-if __name__ == "__main__":
-    main()
-```
-**C++ (rclcpp)**
-```
-#include "rclcpp/rclcpp.hpp"
-
-class MyCustomNode : public rclcpp::Node 
-{
-public:
-    // Initialize the node with a specific name
-    MyCustomNode() : Node("my_node_name") 
-    {
-        RCLCPP_INFO(this->get_logger(), "C++ Node Started!");
-    }
-};
-
-int main(int argc, char **argv)
-{
-    rclcpp::init(argc, argv);
-    auto node = std::make_shared<MyCustomNode>();
-    rclcpp::spin(node); // Keeps the node alive to process callbacks
-    rclcpp::shutdown();
-    return 0;
-}
-```
 ### Practice Example: Creating `my_node_py` in Python
 
 This practice shows how to create a minimal ROS 2 node in Python, from creating a package to running the node in **VS Code on WSL2**.
@@ -131,7 +87,7 @@ From your workspace `src` folder:
 ```
 ros2 pkg create --build-type ament_python my_node_py --dependencies rclpy
 ```
-### Step 2 — Write the Node (Python)
+#### Step 2 — Write the Node (Python)
 Create the file: `my_node_py/my_node_py/minimal_node.py`
 ```
 import rclpy
@@ -152,7 +108,7 @@ def main(args=None):
 if __name__ == '__main__':
     main()
 ```
-### Step 3 — Update `setup.py`
+#### Step 3 — Update `setup.py`
 Open the file `my_node_py/setup.py` and add an entry point so ROS 2 can run the node:
 ```
 entry_points={
@@ -161,7 +117,7 @@ entry_points={
     ],
 },
 ```
-### Step 4 — Build the Package
+#### Step 4 — Build the Package
 From the **workspace root** (e.g., `~/ros2_ws`), run the build command:
 ```
 colcon build --packages-select my_node_py
@@ -170,13 +126,13 @@ After building, you need to source the overlay so your environment knows about t
 ```
 source install/setup.bash
 ```
-### Step 5 — Run the Node
+#### Step 5 — Run the Node
 After building and sourcing your workspace, you can run the node:
 ```
 ros2 run my_node_py minimal_node
 ```
 If everything is set up correctly, you should see output similar to:
-'[INFO] [my_node_py]: Hello from my_node_py!'
+`[INFO] [my_node_py]: Hello from my_node_py!`
 
 ## 3.4 Topics
 ### Concept Overview: The Radio Analogy 📻
