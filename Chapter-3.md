@@ -74,8 +74,6 @@ def main(args=None):
 
 if __name__ == "__main__":
     main()
-
-
 ```
 **C++ (rclcpp)**
 ```
@@ -99,8 +97,6 @@ int main(int argc, char **argv)
     rclcpp::shutdown();
     return 0;
 }
-
-
 ```
 ## 3.4 Topics
 ### Concept Overview: The Radio Analogy 📻
@@ -119,11 +115,15 @@ You can interact with and debug topics directly from your terminal using the ros
  * ros2 topic pub <topic_name> <msg_type> '<args>': Manually publishes data to a topic from the terminal.
 ### Programming Topics: Python vs. C++
 When writing your nodes, you will use the client libraries to create publishers and subscribers. Here is how you initialize them inside your node's constructor:
-| **Feature** | **Python (rclpy) 🐍** | **C++ (rclcpp) ⚙️** |
-| **Import / Include** | from std_msgs.msg import String | #include "std_msgs/msg/string.hpp" |
-| **Create Publisher** | self.pub = self.create_publisher(String, "topic_name", 10) | pub_ = this->create_publisher<std_msgs::msg::String>("topic_name", 10); |
-| **Publish Data** | msg = String()  msg.data = "Hello"  self.pub.publish(msg) | auto msg = std_msgs::msg::String();  msg.data = "Hello";  pub_->publish(msg); |
-| **Create Subscriber** | self.sub = self.create_subscription(String, "topic_name", self.callback, 10) | sub_ = this->create_subscription<std_msgs::msg::String>("topic_name", 10, std::bind(&MyNode::callback, this, _1)); |
+# ROS 2 Topics: Python vs C++
+
+| **Feature**          | **Python (rclpy) 🐍**                                                                 | **C++ (rclcpp) ⚙️**                                                                 |
+|-----------------------|---------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| **Import / Include**  | `from std_msgs.msg import String`                                                     | `#include "std_msgs/msg/string.hpp"`                                                |
+| **Create Publisher**  | `self.pub = self.create_publisher(String, "topic_name", 10)`                          | `pub_ = this->create_publisher<std_msgs::msg::String>("topic_name", 10);`           |
+| **Publish Data**      | `msg = String()` <br> `msg.data = "Hello"` <br> `self.pub.publish(msg)`               | `auto msg = std_msgs::msg::String();` <br> `msg.data = "Hello";` <br> `pub_->publish(msg);` |
+| **Create Subscriber** | `self.sub = self.create_subscription(String, "topic_name", self.callback, 10)`        | `sub_ = this->create_subscription<std_msgs::msg::String>("topic_name", 10, std::bind(&MyNode::callback, this, _1));` |
+
 > **💡 Note:** The 10 in the publisher/subscriber creation refers to the **Queue Size** (Quality of Service). It buffers messages if they are being published faster than they can be processed.
 > 
 ## 3.5 Services (Client/Server)
@@ -141,11 +141,15 @@ You can interact with services directly from your terminal using the ros2 servic
  * ros2 service call <service_name> <interface_name> "<request_in_json>": Acts as a client to send a request directly from the terminal and prints the response.
 ### Programming Services: Python vs. C++
 Here is how you implement service servers (to provide a service) and service clients (to call a service) inside your nodes:
-| **Feature** | **Python (rclpy) 🐍** | **C++ (rclcpp) ⚙️** |
-| **Create Server** | self.create_service(SrvType, "name", self.callback) | this->create_service<SrvType>("name", std::bind(&Node::cb, this, _1, _2)); |
-| **Server Callback** | Receives request and response. Modifies the response and returns it: return response. | Receives request and response pointers. Modifies response directly; returns void. |
-| **Create Client** | self.client = self.create_client(SrvType, "name") | client_ = this->create_client<SrvType>("name"); |
-| **Send Request** | self.client.call_async(request) | client_->async_send_request(request, std::bind(...)); |
+# ROS 2 Services: Python vs C++
+
+| **Feature**        | **Python (rclpy) 🐍**                                           | **C++ (rclcpp) ⚙️**                                                                 |
+|---------------------|----------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| **Create Server**   | `self.create_service(SrvType, "name", self.callback)`          | `this->create_service<SrvType>("name", std::bind(&Node::cb, this, _1, _2));`        |
+| **Server Callback** | Receives request and response. Modifies the response and returns it: `return response`. | Receives request and response pointers. Modifies response directly; returns `void`. |
+| **Create Client**   | `self.client = self.create_client(SrvType, "name")`            | `client_ = this->create_client<SrvType>("name");`                                   |
+| **Send Request**    | `self.client.call_async(request)`                              | `client_->async_send_request(request, std::bind(...));`                             |
+
 > **💡 Note:** When sending a request from a client, it is crucial to use asynchronous calls (call_async or async_send_request). If you block the execution to wait for a response synchronously, the node cannot spin, meaning it cannot process the incoming response, leading to a deadlock.
 > 
 ## 3.6 Actions
@@ -164,11 +168,15 @@ You can manage and monitor actions from the terminal just like topics and servic
  * ros2 action send_goal <action_name> <action_type> "<goal_in_json>": Sends a goal to an action server. Appending --feedback to this command will also print the live feedback to your terminal.
 ### Programming Actions: Python vs. C++
 Actions require importing specific action libraries (rclpy.action for Python and rclcpp_action for C++). Because of the feedback and cancel mechanisms, the code involves more callbacks than standard services.
-| **Feature** | **Python (rclpy) 🐍** | **C++ (rclcpp) ⚙️** |
-| **Action Server** | ActionServer(self, ActionType, 'name', execute_callback=...) | rclcpp_action::create_server<ActionType>(this, "name", goal_cb, cancel_cb, execute_cb); |
-| **Execution Callback** | Handles the long-running loop. Publishes feedback via goal_handle.publish_feedback(). Returns the result. | Handles the long-running loop. Publishes feedback via goal_handle->publish_feedback(). Sets the result with goal_handle->succeed(result). |
-| **Action Client** | ActionClient(self, ActionType, 'name') | rclcpp_action::create_client<ActionType>(this, "name"); |
-| **Send Goal** | client.send_goal_async(goal).add_done_callback(...) | client_->async_send_goal(goal, options); (where options binds the feedback and result callbacks) |
+# ROS 2 Actions: Python vs C++
+
+| **Feature**           | **Python (rclpy) 🐍**                                                                 | **C++ (rclcpp) ⚙️**                                                                 |
+|------------------------|---------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| **Action Server**      | `ActionServer(self, ActionType, 'name', execute_callback=...)`                        | `rclcpp_action::create_server(this, "name", goal_cb, cancel_cb, execute_cb);`        |
+| **Execution Callback** | Handles the long-running loop. Publishes feedback via `goal_handle.publish_feedback()`. Returns the result. | Handles the long-running loop. Publishes feedback via `goal_handle->publish_feedback()`. Sets the result with `goal_handle->succeed(result)`. |
+| **Action Client**      | `ActionClient(self, ActionType, 'name')`                                              | `rclcpp_action::create_client(this, "name");`                                       |
+| **Send Goal**          | `client.send_goal_async(goal).add_done_callback(...)`                                 | `client_->async_send_goal(goal, options);` *(where options bind the feedback and result callbacks)* |
+
 ## 3.7 Parameters
 ### Concept Overview: Making Nodes Dynamic 🎛️
 Parameters are configuration settings that can be provided to a node at runtime. Instead of hardcoding values (like a camera port, a publishing rate, or a robot's speed limit), parameters allow you to reuse the exact same code for different situations without recompiling.
@@ -182,9 +190,12 @@ You can query and modify parameters on the fly using the ros2 param tool:
  * ros2 param dump <node_name>: Exports the node's current parameters into a format ready to be saved as a YAML file.
 ### Programming Parameters: Python vs. C++
 To use a parameter, you must first declare it in the node's constructor (usually providing a default value, which implicitly sets its data type), and then retrieve its value.
-| **Feature** | **Python (rclpy) 🐍** | **C++ (rclcpp) ⚙️** |
-| **Declare Parameter** | self.declare_parameter("my_param", 2) | this->declare_parameter("my_param", 2); |
-| **Read Value** | val = self.get_parameter("my_param").value | int val = this->get_parameter("my_param").as_int(); |
+
+| **Feature**        | **Python (rclpy) 🐍**                          | **C++ (rclcpp) ⚙️**                                   |
+|---------------------|-----------------------------------------------|-------------------------------------------------------|
+| **Declare Parameter** | `self.declare_parameter("my_param", 2)`        | `this->declare_parameter("my_param", 2);`              |
+| **Read Value**       | `val = self.get_parameter("my_param").value`   | `int val = this->get_parameter("my_param").as_int();`  |
+
 ### Loading Parameters from YAML Files 📄
 Passing parameters one by one via the command line (e.g., ros2 run my_pkg my_node --ros-args -p my_param:=3) works for small tests, but real robots require hundreds of parameters. We manage this efficiently using **YAML files**.
 A typical YAML parameter file looks like this:
@@ -193,14 +204,10 @@ A typical YAML parameter file looks like this:
   ros__parameters:
     my_param: 3
     publish_period: 0.5
-
-
 ```
 You can load this file at runtime using the --params-file flag:
 ```
 ros2 run my_pkg my_node --ros-args --params-file ~/my_params.yaml
-
-
 ```
 ## 3.8 Launch
 ### Concept Overview: Starting Everything at Once 🚀
@@ -215,6 +222,4 @@ In ROS 2, launch files can be written in Python, XML, or YAML.
 To execute a launch file, use the ros2 launch command:
 ```
 ros2 launch <package_name> <launch_file_name>
-
-
 ```
