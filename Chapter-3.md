@@ -141,7 +141,6 @@ You can interact with services directly from your terminal using the ros2 servic
  * ros2 service call <service_name> <interface_name> "<request_in_json>": Acts as a client to send a request directly from the terminal and prints the response.
 ### Programming Services: Python vs. C++
 Here is how you implement service servers (to provide a service) and service clients (to call a service) inside your nodes:
-# ROS 2 Services: Python vs C++
 
 | **Feature**        | **Python (rclpy) 🐍**                                           | **C++ (rclcpp) ⚙️**                                                                 |
 |---------------------|----------------------------------------------------------------|-------------------------------------------------------------------------------------|
@@ -168,7 +167,6 @@ You can manage and monitor actions from the terminal just like topics and servic
  * ros2 action send_goal <action_name> <action_type> "<goal_in_json>": Sends a goal to an action server. Appending --feedback to this command will also print the live feedback to your terminal.
 ### Programming Actions: Python vs. C++
 Actions require importing specific action libraries (rclpy.action for Python and rclcpp_action for C++). Because of the feedback and cancel mechanisms, the code involves more callbacks than standard services.
-# ROS 2 Actions: Python vs C++
 
 | **Feature**           | **Python (rclpy) 🐍**                                                                 | **C++ (rclcpp) ⚙️**                                                                 |
 |------------------------|---------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
