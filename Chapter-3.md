@@ -131,7 +131,7 @@ After building and sourcing your workspace, you can run the node:
 ```
 ros2 run my_node_py minimal_node
 ```
-If everything is set up correctly, you should see output similar to:
+If everything is set up correctly, you should see output similar to: 
 `[INFO] [my_node_py]: Hello from my_node_py!`
 
 ## 3.4 Topics
