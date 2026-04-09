@@ -12,12 +12,16 @@ In ROS 2, your robotics application lives inside a **workspace** (e.g., ros2_ws)
 Every node you create must live inside a package. To create a package, navigate to your src directory and run ros2 pkg create, specifying the build type (ament_python for Python or ament_cmake for C++).
 Here is a side-by-side comparison of how to create and structure both types of packages:
 
-| **Feature** | **Python Package 🐍** | **C++ Package ⚙️** |
-| **Creation Command** | ros2 pkg create my_py_pkg --build-type ament_python --dependencies rclpy | ros2 pkg create my_cpp_pkg --build-type ament_cmake --dependencies rclcpp |
-| **Build System** | ament_python | ament_cmake |
-| **Folder Structure** | 📁 my_py_pkg/   ├── 📁 my_py_pkg/ *(Python scripts go here!)*   ├── 📁 resource/   ├── 📁 test/   ├── 📄 package.xml   ├── 📄 setup.cfg   └── 📄 setup.py | 📁 my_cpp_pkg/   ├── 📁 include/   ├── 📁 src/ *(.cpp files go here!)*   ├── 📄 CMakeLists.txt   └── 📄 package.xml |
-| **Build Instructions** | **setup.py**: Contains the instructions for building and installing your Python nodes. | **CMakeLists.txt**: Contains instructions for compiling your C++ nodes and creating executables/libraries. |
-| **Dependencies** | **package.xml**: Required for all ROS 2 packages. Holds metadata and package dependencies. | **package.xml**: Required for all ROS 2 packages. Holds metadata and package dependencies. |
+# ROS 2 Package Comparison
+
+| Feature             | Python Package 🐍                                                                 | C++ Package ⚙️                                                                 |
+|---------------------|-----------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| **Creation Command** | `ros2 pkg create my_py_pkg --build-type ament_python --dependencies rclpy`        | `ros2 pkg create my_cpp_pkg --build-type ament_cmake --dependencies rclcpp`    |
+| **Build System**     | `ament_python`                                                                   | `ament_cmake`                                                                  |
+| **Folder Structure** | 📁 my_py_pkg/ <br> ├── 📁 my_py_pkg/ *(Python scripts go here!)* <br> ├── 📁 resource/ <br> ├── 📁 test/ <br> ├── 📄 package.xml <br> ├── 📄 setup.cfg <br> └── 📄 setup.py | 📁 my_cpp_pkg/ <br> ├── 📁 include/ <br> ├── 📁 src/ *(.cpp files go here!)* <br> ├── 📄 CMakeLists.txt <br> └── 📄 package.xml |
+| **Build Instructions** | `setup.py`: Contains instructions for building and installing your Python nodes. | `CMakeLists.txt`: Contains instructions for compiling your C++ nodes and creating executables/libraries. |
+| **Dependencies**     | `package.xml`: Required for all ROS 2 packages. Holds metadata and package dependencies. | `package.xml`: Required for all ROS 2 packages. Holds metadata and package dependencies. |
+
 ## 3.2 Client Libraries
 Client libraries provide the APIs that allow you to write ROS 2 nodes and implement concepts like topics, services, and actions without needing to interact directly with the complex underlying communication middleware (like DDS).
 ### The Core Architecture: rcl
