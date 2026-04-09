@@ -118,6 +118,24 @@ def main(args=None):
 if __name__ == '__main__':
     main()
 ```
+##### Line‑by‑Line Explanation (Python)
+* `import rclpy
+from rclpy.node import Node`
+This imports the ROS 2 Python client library (rclpy).
+It provides all the core classes and functions you need to create nodes, log messages, handle publishers/subscribers, timers, etc.
+Without these imports, you cannot use Node, get_logger(), or other ROS 2 Python APIs.
+
+* `class MyNode(Node):
+    def __init__(self):
+        super().__init__('my_node_py')
+        self.get_logger().info("Hello from my_node_py!")`
+
+
+
+```python
+import rclpy
+from rclpy.node import Node
+
 #### Step 3 — Update `setup.py`
 Open the file `my_node_py/setup.py` and add an entry point so ROS 2 can run the node:
 ```
