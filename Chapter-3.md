@@ -1,16 +1,7 @@
 # Basic Concepts
 **📚 Essential Companion Resource:**
 As you work through these fundamental concepts, it is highly recommended to bookmark and follow along with the Official ROS 2 Jazzy Tutorials Website. The official documentation provides up-to-date, step-by-step interactive guides specifically tailored for the **Jazzy Jalisco** distribution, ensuring your environment and commands are perfectly aligned.
-## Table of Contents
- * 3.1 File System
- * 3.2 Client Libraries
- * 3.3 Nodes
- * 3.4 Topics
- * 3.5 Services (Client/Server)
- * 3.6 Actions
- * 3.7 Parameters
- * 3.8 Launch
- * 3.9 Transformations (TF)
+---
 ## 3.1 File System
 In ROS 2, your robotics application lives inside a **workspace** (e.g., ros2_ws). When you build this workspace, ROS 2 generates a specific folder structure to manage your code, executables, and logs:
  * **src/**: The core of your workspace. This is where you create your ROS 2 packages and write your source code.
@@ -42,6 +33,7 @@ To use these client libraries in practice, you must declare them in your package
 | **Language** | **File** | **Required Configuration** |
 | **Python & C++** | 📄 package.xml | You must add <depend>rclpy</depend> or <depend>rclcpp</depend> to define the package dependencies. |
 | **C++ Only** | 📄 CMakeLists.txt | You must include find_package(rclcpp REQUIRED) to locate the library during the build process, and link it using ament_target_dependencies(your_node rclcpp). |
+---
 ## 3.3 Nodes
 ### Concept Overview
 A node is a fundamental component of a robotic system that performs a specific task, such as sensor data processing, actuation, or communication. Unlike ROS 1, which required a central "master" node to coordinate everything, ROS 2 nodes communicate peer-to-peer over the DDS middleware.
