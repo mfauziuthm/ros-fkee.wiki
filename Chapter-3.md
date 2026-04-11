@@ -364,13 +364,14 @@ int main(int argc, char * argv[])
 
 #### Step 3 — Update `CMakeLists.txt`
 
-Open the file `my_node_cpp/CMakeLists.txt` and add the following lines to register your node:
+Open `my_node_cpp/CMakeLists.txt` and add:
 
+```cmake
+add_executable(minimal_node src/minimal_node.cpp)        # Build executable from source
+ament_target_dependencies(minimal_node rclcpp)          # Link against ROS 2 C++ library
+install(TARGETS minimal_node DESTINATION lib/${PROJECT_NAME})  # Install for ros2 run
 ```
-add_executable(minimal_node src/minimal_node.cpp)
-ament_target_dependencies(minimal_node rclcpp)
-install(TARGETS minimal_node DESTINATION lib/${PROJECT_NAME})
-```
+
 #### Step 4 — Build the Package
 From the **workspace root** (e.g., `~/ros2_ws`), run:
 ```
