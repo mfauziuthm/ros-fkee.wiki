@@ -397,7 +397,7 @@ Topics are used for unidirectional, continuous data streams between nodes. To un
  * **The Topic (Frequency):** The named channel over which the data is sent.
  * **The Message / Interface (Signal Type):** Both the transmitter and receiver must agree on the data type (e.g., they both must use an FM signal, not AM).
 Topics are **anonymous** and **many-to-many**. A publisher doesn't know who is listening, and a subscriber doesn't know who is sending the data. You can have multiple publishers and multiple subscribers on the exact same topic.
-*Reference: ROS 2 Jazzy Understanding Topics Tutorial*
+
 ### CLI Usage
 You can interact with and debug topics directly from your terminal using the ros2 topic command:
  * ros2 topic list: Lists all currently active topics.
@@ -406,7 +406,6 @@ You can interact with and debug topics directly from your terminal using the ros
  * ros2 topic pub <topic_name> <msg_type> '<args>': Manually publishes data to a topic from the terminal.
 ### Programming Topics: Python vs. C++
 When writing your nodes, you will use the client libraries to create publishers and subscribers. Here is how you initialize them inside your node's constructor:
-# ROS 2 Topics: Python vs C++
 
 | **Feature**          | **Python (rclpy) 🐍**                                                                 | **C++ (rclcpp) ⚙️**                                                                 |
 |-----------------------|---------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
@@ -416,7 +415,7 @@ When writing your nodes, you will use the client libraries to create publishers 
 | **Create Subscriber** | `self.sub = self.create_subscription(String, "topic_name", self.callback, 10)`        | `sub_ = this->create_subscription<std_msgs::msg::String>("topic_name", 10, std::bind(&MyNode::callback, this, _1));` |
 
 > **💡 Note:** The 10 in the publisher/subscriber creation refers to the **Queue Size** (Quality of Service). It buffers messages if they are being published faster than they can be processed.
-> 
+
 ## 3.5 Services (Client/Server)
 ### Concept Overview: The Weather Service Analogy ☁️
 While topics are great for continuous data streams, they aren't ideal for quick, on-demand tasks. This is where **Services** come in, using a call-and-response model.
