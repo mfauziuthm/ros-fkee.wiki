@@ -577,14 +577,15 @@ def main(args=None):
 if __name__ == '__main__':
     main()
 ```
-> Code Description
-Node Setup: Initializes a node named robot_driver.
+This example demonstrates how a node generates and broadcasts data continuously. It acts as the "brain" commanding the robot's motors.
+
+- Node Setup: Initializes a node named robot_driver.
 
 - Publisher Creation: Uses self.create_publisher() to establish a connection to the cmd_vel topic. It specifies that it will be sending Twist messages and sets a queue size of 10 to manage network traffic.
 
 - Timer Loop: Uses self.create_timer(0.5, ...) to create an infinite loop that triggers the move_robot function every 0.5 seconds (a 2 Hz publishing rate).
 
-- Sending Data: Inside the timer function, it creates an empty Twist message, assigns a forward speed (0.5 m/s) and a turning speed (0.2 rad/s), and broadcasts it to the network using self.publisher_.publish(msg). 
+- Sending Data: Inside the timer function, it creates an empty Twist message, assigns a forward speed (0.5 m/s) and a turning speed (0.2 rad/s), and broadcasts it to the network using self.publisher_.publish(msg).
 
 #### 2. Subscribing to IMU Data (`/imu/data`) - C++ ⚙️
 The `Imu` message contains complex sensor data. Here, we subscribe to read the acceleration and velocity values.
@@ -617,6 +618,15 @@ int main(int argc, char * argv[]) {
     return 0;
 }
 ```
+This example demonstrates how a node passively listens for incoming data. It acts as a monitor reading hardware sensor values.
+
+- Node Setup: Initializes a node named imu_listener.
+
+- Subscriber Creation: Uses this->create_subscription() to tune into the imu/data topic. It expects Imu messages and establishes a queue size of 10 to safely buffer incoming messages if they arrive too quickly.
+
+- Event-Driven Callback: Unlike the publisher, this node does not use a timer. Instead, it binds an imu_callback function directly to the subscriber. This function only executes when a new message arrives.
+
+- Processing Data: When a message is received, the callback function automatically extracts the relevant physics data (X-axis linear acceleration and Z-axis angular velocity) from the payload and prints it to the terminal screen using RCLCPP_INFO.
 
 ## 3.6 Services (Client/Server)
 ### Concept Overview: The Weather Service Analogy ☁️
