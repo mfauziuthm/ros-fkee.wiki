@@ -492,12 +492,6 @@ Vector3  angular
 
 This immediately tells you that to control the robot, you need to access the `linear` and `angular` components, which each contain `x`, `y`, and `z` floating-point fields.
 
-Here is a concise, polished version of **3.5 Topics** for your lecture notes, directly summarizing the core concepts from the official ROS 2 Jazzy documentation while retaining your practical examples. 
-
-You can copy and paste this directly into your GitHub Wiki:
-
-***
-
 ## 3.5 Topics 📻
 
 ### Concept Overview: The ROS 2 Data Bus
