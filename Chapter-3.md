@@ -760,10 +760,111 @@ In mobile robotics, services are used for state changes or discrete calculations
 ### Applied Examples 🏗️
 
 #### 1. The Service Interface: `std_srvs/srv/Empty` ✉️
-Many robot services use the "Empty" type. As the name suggests, it contains no data in the request and no data in the response. It acts like a simple "ping" to trigger an event.
+Many robot services use the "Empty" type. As the name suggests, it contains no data in the request or the response. It acts like a simple "ping" to trigger an event.
 
 ```
 ---
+```
+
+#### 2. The Service Server (Python) 🐍
+This node "hosts" the service. When called, it sets its internal coordinate variables back to zero.
+
+```
+import rclpy
+from rclpy.node import Node
+from std_srvs.srv import Empty
+
+class OdomResetServer(Node):
+    def __init__(self):
+        super().__init__('odom_reset_server')
+        # Create service: SrvType, 'service_name', callback_function
+        self.srv = self.create_service(Empty, 'reset_odom', self.reset_callback)
+        self.get_logger().info("Odometry Reset Server is ready.")
+
+    def reset_callback(self, request, response):
+        # Logic to reset internal variables would go here
+        self.get_logger().info('Resetting Odometry to (0,0)...')
+        return response # Return the empty response to acknowledge completion
+
+def main():
+    rclpy.init()
+    rclpy.spin(OdomResetServer())
+    rclpy.shutdown()
+```
+
+#### 3. The Service Client (Python) 🐍
+This node sends the "request" to trigger the reset. Note the use of wait_for_service() to ensure the server is actually running before we try to call it.
+
+```
+import rclpy
+from rclpy.node import Node
+from std_srvs.srv import Empty
+
+class OdomResetClient(Node):
+    def __init__(self):
+        super().__init__('odom_reset_client')
+        self.client = self.create_client(Empty, 'reset_odom')
+        
+        # Wait until the server is available
+        while not self.client.wait_for_service(timeout_sec=1.0):
+            self.get_logger().info('Service not available, waiting...')
+        
+        self.req = Empty.Request()
+
+    def send_request(self):
+        # Send the request asynchronously
+        self.future = self.client.call_async(self.req)
+        self.get_logger().info('Request sent to reset odometry.')
+
+def main():
+    rclpy.init()
+    client_node = OdomResetClient()
+    client_node.send_request()
+    
+    # Wait for the result
+    while rclpy.ok():
+        rclpy.spin_once(client_node)
+        if client_node.future.done():
+            client_node.get_logger().info('Service call successful!')
+            break
+    rclpy.shutdown()
+```
+3. The Service Client (Python) 🐍
+This node sends the "request" to trigger the reset. Note the use of wait_for_service() to ensure the server is actually running before we try to call it.
+
+Python
+import rclpy
+from rclpy.node import Node
+from std_srvs.srv import Empty
+
+class OdomResetClient(Node):
+    def __init__(self):
+        super().__init__('odom_reset_client')
+        self.client = self.create_client(Empty, 'reset_odom')
+        
+        # Wait until the server is available
+        while not self.client.wait_for_service(timeout_sec=1.0):
+            self.get_logger().info('Service not available, waiting...')
+        
+        self.req = Empty.Request()
+
+    def send_request(self):
+        # Send the request asynchronously
+        self.future = self.client.call_async(self.req)
+        self.get_logger().info('Request sent to reset odometry.')
+
+def main():
+    rclpy.init()
+    client_node = OdomResetClient()
+    client_node.send_request()
+    
+    # Wait for the result
+    while rclpy.ok():
+        rclpy.spin_once(client_node)
+        if client_node.future.done():
+            client_node.get_logger().info('Service call successful!')
+            break
+    rclpy.shutdown()
 ```
 
 ## 3.7 Actions
