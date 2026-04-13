@@ -630,8 +630,6 @@ This example demonstrates how a node passively listens for incoming data. It act
 
 ### Practice Example: Room Temperature Monitor 🌡️
 
-To see the Publisher-Subscriber relationship in action on your WSL2 setup, let's build a simulated temperature sensor and a display monitor.
-
 #### 1. The Publisher (`temp_sensor.py`)
 This node acts as a physical thermometer. It generates a decimal number using the `Float32` message type and publishes it to the `room_temperature` topic.
 
@@ -694,7 +692,7 @@ if __name__ == '__main__':
     main()
 ```
 
-#### 🛠️ How to Test in WSL2 & Visualize with `rqt_graph`
+#### 🛠️ Test & Visualize 
 1. **Terminal 1:** Build your workspace and run the sensor node: `ros2 run my_node_py temp_sensor`
 2. **Terminal 2:** Source your workspace and run the display node: `ros2 run my_node_py temp_display`
 3. **Terminal 3:** Open the visualizer to see the data flow: `rqt_graph`
@@ -704,6 +702,8 @@ You will see a visual representation of your network where:
 * The left oval (Publisher) is **`/temp_sensor`**
 * The middle rectangle/arrow (Topic) is **`/room_temperature`**
 * The right oval (Subscriber) is **`/temp_display`**
+
+---
 
 ## 3.6 Services (Client/Server)
 ### Concept Overview: The Weather Service Analogy ☁️
