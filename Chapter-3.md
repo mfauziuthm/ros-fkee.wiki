@@ -495,14 +495,14 @@ This immediately tells you that to control the robot, you need to access the `li
 ## 3.5 Topics 📻
 
 ### Concept Overview: The ROS 2 Data Bus
-According to the official ROS 2 Jazzy documentation, **Topics** are a vital element of the ROS graph that act as a **bus** for nodes to exchange messages. They are one of the primary ways data is moved between different parts of a robotic system.
+**Topics** are a vital element of the ROS graph that act as a **bus** for nodes to exchange messages. They are one of the primary ways data is moved between different parts of a robotic system.
 
 Topics operate on an anonymous **Publish/Subscribe** mechanism:
 * **Publishers:** Nodes that generate data and send it to a topic.
 * **Subscribers:** Nodes that need data and listen to a topic.
-* **Decoupled:** Publishers and subscribers do not know about each other's existence. They only know the name of the topic.
+* **Decoupled:** Publishers and subscribers do not know about each other's existence. They only know the topic's name.
 * **Many-to-Many:** A topic can have zero, one, or several publishers, and simultaneously have zero, one, or several subscribers.
-* **Type-Safe:** Every topic is strictly tied to a single **Message Type** (Interface). Nodes can only communicate if they use the exact same message type.
+* **Type-Safe:** Every topic is strictly tied to a single **Message Type** (Interface). Nodes can communicate only if they use the same message type.
 
 ---
 
