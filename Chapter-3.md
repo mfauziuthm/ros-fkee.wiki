@@ -697,9 +697,9 @@ if __name__ == '__main__':
 #### 🛠️ How to Test in WSL2 & Visualize with `rqt_graph`
 1. **Terminal 1:** Build your workspace and run the sensor node: `ros2 run my_node_py temp_sensor`
 2. **Terminal 2:** Source your workspace and run the display node: `ros2 run my_node_py temp_display`
-3. **Terminal 3:** Open the visualizer to see the data flow: `rqt_graph` *(Note: Ensure your WSL2 environment is configured with WSLg or an X-Server like VcXsrv).*
+3. **Terminal 3:** Open the visualizer to see the data flow: `rqt_graph`
 
-**What you will see in `rqt_graph`:**
+> **What you will see in `rqt_graph`:**
 You will see a visual representation of your network where:
 * The left oval (Publisher) is **`/temp_sensor`**
 * The middle rectangle/arrow (Topic) is **`/room_temperature`**
