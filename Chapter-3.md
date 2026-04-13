@@ -628,6 +628,83 @@ This example demonstrates how a node passively listens for incoming data. It act
 
 - Processing Data: When a message is received, the callback function automatically extracts the relevant physics data (X-axis linear acceleration and Z-axis angular velocity) from the payload and prints it to the terminal screen using RCLCPP_INFO.
 
+### WSL2 Practice: Room Temperature Monitor 🌡️
+
+To see the Publisher-Subscriber relationship in action on your WSL2 setup, let's build a simulated temperature sensor and a display monitor.
+
+#### 1. The Publisher (`temp_sensor.py`)
+This node acts as a physical thermometer. It generates a decimal number using the `Float32` message type and publishes it to the `room_temperature` topic.
+
+```
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import Float32
+
+class TempSensor(Node):
+    def __init__(self):
+        super().__init__('temp_sensor')
+        self.publisher_ = self.create_publisher(Float32, 'room_temperature', 10)
+        self.timer = self.create_timer(1.0, self.timer_callback)
+        self.current_temp = 24.5  # Starting at 24.5 °C
+
+    def timer_callback(self):
+        msg = Float32()
+        msg.data = self.current_temp
+        self.publisher_.publish(msg)
+        self.get_logger().info(f'Broadcasting Temp: {msg.data:.1f} °C')
+        
+        # Simulate the room getting slightly warmer
+        self.current_temp += 0.1 
+
+def main(args=None):
+    rclpy.init(args=args)
+    rclpy.spin(TempSensor())
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+#### 2. The Subscriber (temp_display.py)
+This node acts as a digital thermostat on the wall. It listens to the room_temperature topic and prints the data to the screen.
+
+```
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import Float32
+
+class TempDisplay(Node):
+    def __init__(self):
+        super().__init__('temp_display')
+        self.subscription = self.create_subscription(
+            Float32,
+            'room_temperature',
+            self.listener_callback,
+            10)
+
+    def listener_callback(self, msg):
+        self.get_logger().info(f'Display Update: The room is currently {msg.data:.1f} °C')
+
+def main(args=None):
+    rclpy.init(args=args)
+    rclpy.spin(TempDisplay())
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+#### 🛠️ How to Test in WSL2 & Visualize with `rqt_graph`
+1. **Terminal 1:** Build your workspace and run the sensor node: `ros2 run my_node_py temp_sensor`
+2. **Terminal 2:** Source your workspace and run the display node: `ros2 run my_node_py temp_display`
+3. **Terminal 3:** Open the visualizer to see the data flow: `rqt_graph` *(Note: Ensure your WSL2 environment is configured with WSLg or an X-Server like VcXsrv).*
+
+**What you will see in `rqt_graph`:**
+You will see a visual representation of your network where:
+* The left oval (Publisher) is **`/temp_sensor`**
+* The middle rectangle/arrow (Topic) is **`/room_temperature`**
+* The right oval (Subscriber) is **`/temp_display`**
+
 ## 3.6 Services (Client/Server)
 ### Concept Overview: The Weather Service Analogy ☁️
 While topics are great for continuous data streams, they aren't ideal for quick, on-demand tasks. This is where **Services** come in, using a call-and-response model.
