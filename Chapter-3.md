@@ -830,29 +830,112 @@ def main():
     rclpy.shutdown()
 ```
 
-## 3.7 Actions
-### Concept Overview: The Long-Running Task ⏳
-While services are great for quick computations, they fall short when a task takes a long time to complete (e.g., a robot navigating to a distant room or downloading a large file). If you used a service for this, the client would be stuck waiting blindly with no idea of the progress, and no way to cancel the operation.
-**Actions** solve this by introducing a more complex, non-blocking client-server relationship composed of three main parts:
- * **Goal:** The client sends a request to initiate the task (e.g., "Move to coordinate X, Y").
- * **Feedback:** The server sends continuous updates while executing the task (e.g., "Current distance to target: 2 meters").
- * **Result:** The final outcome sent by the server once the task is successfully completed, aborted, or canceled.
-Because actions are designed for long-running tasks, they also feature a **Cancel Mechanism**, allowing the client to request a stop mid-execution. Under the hood, actions actually combine the previous two concepts: the Goal and Cancel mechanisms operate using *Services*, while the Feedback operates using *Topics*.
-*Reference: ROS 2 Jazzy Understanding Actions Tutorial*
-### CLI Usage
-You can manage and monitor actions from the terminal just like topics and services:
- * ros2 action list: Lists all currently active actions.
- * ros2 action info <action_name> -t: Shows the servers and clients associated with an action, along with the interface type.
- * ros2 action send_goal <action_name> <action_type> "<goal_in_json>": Sends a goal to an action server. Appending --feedback to this command will also print the live feedback to your terminal.
-### Programming Actions: Python vs. C++
-Actions require importing specific action libraries (rclpy.action for Python and rclcpp_action for C++). Because of the feedback and cancel mechanisms, the code involves more callbacks than standard services.
+## 3.7 Actions 🎬
 
-| **Feature**           | **Python (rclpy) 🐍**                                                                 | **C++ (rclcpp) ⚙️**                                                                 |
-|------------------------|---------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| **Action Server**      | `ActionServer(self, ActionType, 'name', execute_callback=...)`                        | `rclcpp_action::create_server(this, "name", goal_cb, cancel_cb, execute_cb);`        |
-| **Execution Callback** | Handles the long-running loop. Publishes feedback via `goal_handle.publish_feedback()`. Returns the result. | Handles the long-running loop. Publishes feedback via `goal_handle->publish_feedback()`. Sets the result with `goal_handle->succeed(result)`. |
-| **Action Client**      | `ActionClient(self, ActionType, 'name')`                                              | `rclcpp_action::create_client(this, "name");`                                       |
-| **Send Goal**          | `client.send_goal_async(goal).add_done_callback(...)`                                 | `client_->async_send_goal(goal, options);` *(where options bind the feedback and result callbacks)* |
+### Concept Overview: Managing Long-Running Tasks
+We know that **Topics** are for continuous data streams (like sensor readings) and **Services** are for quick tasks (like resetting a variable). But what if a task takes a long time, like a robot driving across a room? If we used a Service, the system would freeze while waiting for the robot to arrive!
+
+This is where **Actions** come in. Actions are designed for long-running, preemptable tasks. They are built on top of Topics and Services and use a **Client-Server** model.
+
+An Action consists of three distinct parts:
+1. **Goal:** The client sends a request to start a task (e.g., "Drive to the kitchen").
+2. **Feedback:** The server sends continuous updates while the task is running (e.g., "I am 50% there... 75% there...").
+3. **Result:** The server sends a final message when the task is complete (e.g., "Arrived successfully").
+
+**Key Characteristics:**
+* **Asynchronous:** The client can do other work while the server processes the goal.
+* **Cancelable:** The client can abort the goal midway through if needed, or the server can preempt it.
+
+### Action Interfaces (`.action`) ✉️
+Action definitions use `.action` files. They contain three sections separated by three dashes (`---`), representing the Goal, Result, and Feedback in that exact order.
+
+### CLI Usage: Interacting with Actions 💻
+You can send goals and monitor feedback directly from the terminal.
+
+| Command | Description |
+| :--- | :--- |
+| `ros2 action list` | Lists all currently active action servers. |
+| `ros2 action info <action_name>` | Shows the `.action` interface type and the number of active clients/servers. |
+| `ros2 action send_goal <action_name> <type> "<goal>"` | Sends a goal from the terminal. Add `--feedback` to see the live updates as the action runs. |
+
+### Application in Differential Mobile Robots 🤖
+Actions are heavily used in the **Nav2** (Navigation) stack for autonomous movement.
+
+| Standard Action Name | Interface Type | Typical Purpose |
+| :--- | :--- | :--- |
+| `/navigate_to_pose` | `nav2_msgs/action/NavigateToPose` | Sends a target X/Y coordinate for the robot to drive to autonomously. |
+| `/spin` | `nav2_msgs/action/Spin` | Commands the robot to rotate in place by a certain angle. |
+
+### Applied Example 🏗️
+
+#### 1. The Action Interface: `DriveDistance.action`
+Imagine we create a custom action to drive a specific distance.
+
+```text
+# Goal: Distance to drive in meters
+float32 distance
+---
+# Result: Total distance actually traveled
+float32 total_traveled
+---
+# Feedback: Current distance covered so far
+float32 distance_covered
+```
+#### 2. The Action Client (Python) 🐍
+Here is a simplified example of how a client sends a goal and sets up callbacks to listen for both the continuous feedback and the final result.
+
+```
+import rclpy
+from rclpy.node import Node
+from rclpy.action import ActionClient
+from my_custom_interfaces.action import DriveDistance
+
+class DriveClient(Node):
+    def __init__(self):
+        super().__init__('drive_client')
+        self._action_client = ActionClient(self, DriveDistance, 'drive_distance')
+
+    def send_goal(self, distance):
+        self.get_logger().info('Waiting for action server...')
+        self._action_client.wait_for_server()
+
+        goal_msg = DriveDistance.Goal()
+        goal_msg.distance = distance
+
+        self.get_logger().info(f'Sending goal: Drive {distance} meters')
+        # Send the goal and specify the feedback callback
+        self._send_goal_future = self._action_client.send_goal_async(
+            goal_msg, feedback_callback=self.feedback_callback)
+        self._send_goal_future.add_done_callback(self.goal_response_callback)
+
+    def feedback_callback(self, feedback_msg):
+        # This triggers every time the server sends a progress update
+        feedback = feedback_msg.feedback
+        self.get_logger().info(f'Feedback: Covered {feedback.distance_covered:.2f} m')
+
+    def goal_response_callback(self, future):
+        goal_handle = future.result()
+        if not goal_handle.accepted:
+            self.get_logger().info('Goal was rejected by server.')
+            return
+        self.get_logger().info('Goal accepted, waiting for result...')
+        self._get_result_future = goal_handle.get_result_async()
+        self._get_result_future.add_done_callback(self.get_result_callback)
+
+    def get_result_callback(self, future):
+        result = future.result().result
+        self.get_logger().info(f'Result: Finished! Total traveled: {result.total_traveled:.2f} m')
+        rclpy.shutdown()
+
+def main(args=None):
+    rclpy.init(args=args)
+    action_client = DriveClient()
+    action_client.send_goal(2.5) # Tell the robot to drive 2.5 meters
+    rclpy.spin(action_client)
+
+if __name__ == '__main__':
+    main()
+```
 
 ## 3.8 Parameters
 ### Concept Overview: Making Nodes Dynamic 🎛️
