@@ -705,31 +705,67 @@ You will see a visual representation of your network where:
 
 ---
 
-## 3.6 Services (Client/Server)
-### Concept Overview: The Weather Service Analogy ☁️
-While topics are great for continuous data streams, they aren't ideal for quick, on-demand tasks. This is where **Services** come in, using a call-and-response model.
-Imagine querying an online weather service:
- * **The Client:** Your computer sends a **Request** (e.g., your current location).
- * **The Server:** The weather application processes your location and sends back a **Response** (e.g., the current temperature).
-Unlike topics, a service can have **multiple clients**, but only **one server** can exist for a specific service name. The interface for a service is divided into two parts (request and response), separated by three dashes (---) in its definition file.
-*Reference: ROS 2 Jazzy Understanding Services Tutorial*
-### CLI Usage
-You can interact with services directly from your terminal using the ros2 service command:
- * ros2 service list: Lists all currently active services in the network.
- * ros2 service type <service_name>: Shows the interface type used by the service.
- * ros2 service call <service_name> <interface_name> "<request_in_json>": Acts as a client to send a request directly from the terminal and prints the response.
-### Programming Services: Python vs. C++
-Here is how you implement service servers (to provide a service) and service clients (to call a service) inside your nodes:
+## 3.6 Services (Client/Server) 🛎️
 
-| **Feature**        | **Python (rclpy) 🐍**                                           | **C++ (rclcpp) ⚙️**                                                                 |
-|---------------------|----------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| **Create Server**   | `self.create_service(SrvType, "name", self.callback)`          | `this->create_service<SrvType>("name", std::bind(&Node::cb, this, _1, _2));`        |
-| **Server Callback** | Receives request and response. Modifies the response and returns it: `return response`. | Receives request and response pointers. Modifies response directly; returns `void`. |
-| **Create Client**   | `self.client = self.create_client(SrvType, "name")`            | `client_ = this->create_client<SrvType>("name");`                                   |
-| **Send Request**    | `self.client.call_async(request)`                              | `client_->async_send_request(request, std::bind(...));`                             |
+### Concept Overview: The Call-and-Response Model
+While Topics are designed for continuous data streams (like a radio broadcast), they are not ideal when you need a specific, one-time task completed. This is where **Services** come in. 
 
-> **💡 Note:** When sending a request from a client, it is crucial to use asynchronous calls (call_async or async_send_request). If you block the execution to wait for a response synchronously, the node cannot spin, meaning it cannot process the incoming response, leading to a deadlock.
-> 
+Services use a **Call-and-Response** model based on a **Client-Server** architecture:
+* **The Client:** A node that sends a **Request** for a task to be performed and waits for the result.
+* **The Server:** A node that receives the request, executes the task, and sends back a **Response**.
+
+**Key Characteristics of Services:**
+* **On-Demand:** Data is only exchanged when specifically requested by a client.
+* **Synchronous/Asynchronous:** The client typically pauses (or waits asynchronously) until the server finishes the task and replies.
+* **One Server, Many Clients:** A service name can only have **one** server providing it, but multiple clients can call that service. 
+
+### Service Interfaces (`.srv`) ✉️
+Just like Topics use `.msg` files, Services use `.srv` files to define their data structure. A service interface is uniquely divided into two parts separated by three dashes (`---`). 
+* The top half defines the variables sent in the **Request**.
+* The bottom half defines the variables sent in the **Response**.
+
+### CLI Usage: Interacting with Services 💻
+You can call services directly from your terminal, which is extremely useful for triggering robot behaviors manually.
+
+| Command | Description |
+| :--- | :--- |
+| `ros2 service list` | Lists all currently active services in the ROS 2 network. |
+| `ros2 service type <service_name>` | Shows the `.srv` interface type used by a specific service. |
+| `ros2 service find <type_name>` | Finds all services currently running that use a specific interface type. |
+| `ros2 service call <service_name> <type> "<request>"` | Acts as a client, sending a manual request to the server and printing the response. |
+
+### Programming Services: Python vs. C++ 🐍⚙️
+When writing nodes, you must implement the server or client logic using your respective client library. 
+
+**Creating a Service Server:**
+* **Python:** `self.create_service(SrvType, 'service_name', self.server_callback)`
+* **C++:** `this->create_service<SrvType>("service_name", std::bind(&Node::server_callback, this, std::placeholders::_1, std::placeholders::_2));`
+
+**Creating a Service Client:**
+* **Python:** `self.create_client(SrvType, 'service_name')`
+* **C++:** `this->create_client<SrvType>("service_name");`
+
+> **⚠️ Crucial Warning for Clients:** When sending a request from a client in your code, you should generally use **asynchronous** calls (`call_async` or `async_send_request`). If you block the node's execution to wait for a response synchronously, the node cannot process incoming network traffic, which can lead to a system deadlock.
+
+### Application in Differential Mobile Robots 🤖
+In mobile robotics, services are used for state changes or discrete calculations rather than continuous movement. 
+
+| Standard Service Name | Interface Type | Typical Purpose |
+| :--- | :--- | :--- |
+| `/reset_odom` | `std_srvs/srv/Empty` | Resets the robot's calculated odometry back to zero (X:0, Y:0). |
+| `/set_led` | `std_srvs/srv/SetBool` | Sends a True/False request to turn a hardware warning LED on or off. |
+| `/get_map` | `nav_msgs/srv/GetMap` | Requests the current map generated by the SLAM node. |
+| `/set_parameters` | `rcl_interfaces/srv/SetParameters` | A built-in service on every node to dynamically change its settings. |
+
+### Applied Examples 🏗️
+
+#### 1. The Service Interface: `std_srvs/srv/Empty` ✉️
+Many robot services use the "Empty" type. As the name suggests, it contains no data in the request and no data in the response. It acts like a simple "ping" to trigger an event.
+
+```
+---
+```
+
 ## 3.7 Actions
 ### Concept Overview: The Long-Running Task ⏳
 While services are great for quick computations, they fall short when a task takes a long time to complete (e.g., a robot navigating to a distant room or downloading a large file). If you used a service for this, the client would be stuck waiting blindly with no idea of the progress, and no way to cancel the operation.
