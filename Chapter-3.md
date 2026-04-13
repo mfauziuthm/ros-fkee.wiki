@@ -393,102 +393,228 @@ If everything is set up correctly, you should see output similar to:
 ## 3.4 Interfaces ✉️
 
 ### Concept Overview: The Language of ROS 2
-Nodes need a way to understand each other.  
-If a **camera node** outputs an image, the **object‑detection node** must know exactly how that image data is formatted.  
 
-In ROS 2, applications typically communicate through **interfaces** of three types:
-- **Topics** → continuous data streams (publish/subscribe).
-- **Services** → request/response interactions.
-- **Actions** → long‑running goals with feedback.
+Nodes need a way to understand each other. If a camera node outputs an image, the object-detection node needs to know exactly how that image data is formatted. 
 
-To ensure nodes written in different programming languages (Python, C++, etc.) can understand the same data, ROS 2 uses a simplified description language called the **Interface Definition Language (IDL)**.  
-➡️ The IDL describes data structures in simple text files, and ROS 2 tools automatically generate the required source code for your chosen language.
+In ROS 2, applications typically communicate through interfaces of one of three types: **topics**, **services**, or **actions**. To ensure that nodes written in different programming languages (like Python and C++) can understand the same data, ROS 2 uses a simplified description language called the **Interface Definition Language (IDL)**. 
+
+
+
+The IDL describes the data structures in simple text files. ROS 2 tools then use these files to automatically generate the required source code for whatever programming language you are using.
 
 ---
 
 ### Types of Interface Files
-According to the ROS 2 documentation, there are three supported interface file types:
 
-- **Messages (`.msg`)**  
-  Simple text files that describe the fields of a ROS message.  
-  Primarily used for **Topics** to send data on the network where no response is expected.
+According to the official ROS 2 documentation, there are three supported interface file types:
 
-- **Services (`.srv`)**  
-  Files that describe a service.  
-  Composed of two parts: **request** and **response**.  
-  Both parts function as message declarations.
-
-- **Actions (`.action`)**  
-  Files that describe actions (used for long‑running tasks).  
-  Composed of three parts: **goal**, **result**, and **feedback**.  
-  Each part is a message declaration itself.
+1. **Messages (`.msg`)**: Simple text files that describe the fields of a ROS message. They are primarily used for **Topics** to send data on the network where no response is expected.
+2. **Services (`.srv`)**: Files that describe a service. They are composed of two parts: a *request* and a *response*. Both parts function as message declarations, separated by `---`.
+3. **Actions (`.action`)**: Files that describe actions (used for long-running tasks). They are composed of three parts: a *goal*, a *result*, and *feedback*, each separated by `---`. Each part is a message declaration itself.
 
 ---
 
 ### The Anatomy of a Message (`.msg`)
-When you look inside a `.msg` file, the data structure is defined using **Fields** and **Constants**.
 
-1. **Fields**  
-   Each field represents a piece of data and consists of a type and a name.  
-   **Syntax:** `fieldtype fieldname`  
-   **Example:**  
-   ```
-   int32 my_int
-   ```
-2. Field Types
-A **field type** determines what kind of data is being stored inside a message.
+When you look inside an interface file (like a `.msg`), the data structure is defined using **Fields** and **Constants**.
 
-- **Built‑in types**  
-  Standard data variables such as:  
-  `int8`, `int32`, `float64`, `bool`, `string`
+#### 1. Fields
+Each field represents a piece of data and consists of a **type** and a **name**, separated by a space.
+* **Syntax:** `fieldtype fieldname`
+* **Example:** `int32 my_int`
 
-- **Nested messages**  
-  You can embed other complex message definitions inside your message.  
-  Example: using `geometry_msgs/Point` inside a larger message.
+#### 2. Field Types
+A field type determines what kind of data is being stored. They can be:
+* **Built-in types:** Standard data variables such as `int8`, `int32`, `float64`, `bool`, and `string`.
+* **Nested messages:** You can use other complex message definitions inside your message (e.g., using `geometry_msgs/Point` inside a larger message).
 
-3. Field Names
-ROS 2 enforces strict naming conventions for fields:
-- Must be **lowercase alphanumeric characters** separated by underscores.  
-- Must **start with an alphabetical character**.  
-- Cannot contain **two consecutive underscores**.  
+#### 3. Field Names
+ROS 2 enforces strict naming conventions for fields. Field names must be **lowercase alphanumeric characters** separated by underscores (e.g., `sensor_reading`). They must start with an alphabetical character and cannot contain two consecutive underscores.
 
-✅ Example: `sensor_reading`  
-❌ Invalid: `SensorReading`, `sensor__reading`
+#### 4. Default Values
+You can define a default value for a field. If a publisher doesn't explicitly set this field, it will automatically send the default value.
+* **Syntax:** `fieldtype fieldname fielddefaultvalue`
+* **Example:** `string full_name "John Doe"`
+* **Example:** `uint8 x 42`
 
-4. Default Values
-You can define a **default value** for a field.  
-If a publisher doesn’t explicitly set this field, the default value will be sent automatically.
+#### 5. Constants
+A constant is similar to a field with a default value, except that **its value can never be changed programmatically**. Constants are defined using an equal sign (`=`).
+* **Syntax:** `constanttype CONSTANT_NAME=constantvalue`
+* **Example:** `int32 MAX_SPEED=100`
 
-**Syntax:**  
-```plaintext
-fieldtype fieldname fielddefaultvalue
+---
 
-## 3.5 Topics
-### Concept Overview: The Radio Analogy 📻
-Topics are used for unidirectional, continuous data streams between nodes. To understand how they work, imagine a radio broadcasting system:
- * **The Publisher (Radio Transmitter):** Sends out data on a specific frequency (e.g., 98.7 FM).
- * **The Subscriber (Radio Receiver):** Tunes into that specific frequency (98.7 FM) to listen to the broadcast.
- * **The Topic (Frequency):** The named channel over which the data is sent.
- * **The Message / Interface (Signal Type):** Both the transmitter and receiver must agree on the data type (e.g., they both must use an FM signal, not AM).
-Topics are **anonymous** and **many-to-many**. A publisher doesn't know who is listening, and a subscriber doesn't know who is sending the data. You can have multiple publishers and multiple subscribers on the exact same topic.
+### Standard Interface Packages
 
-### CLI Usage
-You can interact with and debug topics directly from your terminal using the ros2 topic command:
- * ros2 topic list: Lists all currently active topics.
- * ros2 topic info <topic_name>: Shows the message type and the number of publishers/subscribers.
- * ros2 topic echo <topic_name>: Prints the data being published to the topic in real-time.
- * ros2 topic pub <topic_name> <msg_type> '<args>': Manually publishes data to a topic from the terminal.
-### Programming Topics: Python vs. C++
-When writing your nodes, you will use the client libraries to create publishers and subscribers. Here is how you initialize them inside your node's constructor:
+To ensure different robots and software packages can talk to each other without needing custom code every time, ROS 2 provides several standardized interface packages:
 
-| **Feature**          | **Python (rclpy) 🐍**                                                                 | **C++ (rclcpp) ⚙️**                                                                 |
-|-----------------------|---------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| **Import / Include**  | `from std_msgs.msg import String`                                                     | `#include "std_msgs/msg/string.hpp"`                                                |
-| **Create Publisher**  | `self.pub = self.create_publisher(String, "topic_name", 10)`                          | `pub_ = this->create_publisher<std_msgs::msg::String>("topic_name", 10);`           |
-| **Publish Data**      | `msg = String()` <br> `msg.data = "Hello"` <br> `self.pub.publish(msg)`               | `auto msg = std_msgs::msg::String();` <br> `msg.data = "Hello";` <br> `pub_->publish(msg);` |
-| **Create Subscriber** | `self.sub = self.create_subscription(String, "topic_name", self.callback, 10)`        | `sub_ = this->create_subscription<std_msgs::msg::String>("topic_name", 10, std::bind(&MyNode::callback, this, _1));` |
+| Message Package | Common Data Types | Typical Use Case |
+| :--- | :--- | :--- |
+| **`std_msgs`** | `String`, `Int32`, `Float32`, `Bool` | Basic, simple data types (mostly used for testing or very simple sensors). |
+| **`geometry_msgs`** | `Twist`, `Pose`, `Point`, `Vector3` | Mathematical representations of physical points, velocities, and orientations in 3D space. |
+| **`sensor_msgs`** | `LaserScan`, `Imu`, `Image`, `BatteryState` | Standardized formats for common robotic hardware and sensors. |
+| **`nav_msgs`** | `Odometry`, `Path`, `OccupancyGrid` | Data specifically used for robot mapping, localization, and navigation. |
 
-> **💡 Note:** The 10 in the publisher/subscriber creation refers to the **Queue Size** (Quality of Service). It buffers messages if they are being published faster than they can be processed.
+---
+
+### CLI Usage: Inspecting Interfaces 💻
+
+You don't have to guess what variables are inside these messages! You can use the ROS 2 Command Line Interface (CLI) to see the exact structure of any interface type directly from your terminal.
+
+**Commands:**
+
+* `ros2 interface list`: Lists all available interfaces (`.msg`, `.srv`, and `.action`) installed in your workspace.
+* `ros2 interface package <package_name>`: Lists all interfaces defined within a specific package.
+* `ros2 interface show <interface_name>`: Displays the exact structure and fields of a specific interface.
+
+**Example Application:**
+
+If you want to know what variables to fill out to make a robot move, you can inspect the standard movement message by running:
+
+```bash
+ros2 interface show geometry_msgs/msg/Twist
+```
+
+Your terminal will output the exact IDL structure defined in the `.msg` file:
+
+```text
+# This expresses velocity in free space broken into its linear and angular parts.
+
+Vector3  linear
+	float64 x
+	float64 y
+	float64 z
+Vector3  angular
+	float64 x
+	float64 y
+	float64 z
+```
+
+This immediately tells you that to control the robot, you need to access the `linear` and `angular` components, which each contain `x`, `y`, and `z` floating-point fields.
+
+Here is a concise, polished version of **3.5 Topics** for your lecture notes, directly summarizing the core concepts from the official ROS 2 Jazzy documentation while retaining your practical examples. 
+
+You can copy and paste this directly into your GitHub Wiki:
+
+***
+
+## 3.5 Topics 📻
+
+### Concept Overview: The ROS 2 Data Bus
+According to the official ROS 2 Jazzy documentation, **Topics** are a vital element of the ROS graph that act as a **bus** for nodes to exchange messages. They are one of the primary ways data is moved between different parts of a robotic system.
+
+Topics operate on an anonymous **Publish/Subscribe** mechanism:
+* **Publishers:** Nodes that generate data and send it to a topic.
+* **Subscribers:** Nodes that need data and listen to a topic.
+* **Decoupled:** Publishers and subscribers do not know about each other's existence. They only know the name of the topic.
+* **Many-to-Many:** A topic can have zero, one, or several publishers, and simultaneously have zero, one, or several subscribers.
+* **Type-Safe:** Every topic is strictly tied to a single **Message Type** (Interface). Nodes can only communicate if they use the exact same message type.
+
+---
+
+### CLI Usage: Investigating Topics 💻
+The ROS 2 Command Line Interface allows you to inspect the data bus without writing any code. 
+
+| Command | Description |
+| :--- | :--- |
+| `ros2 topic list` | Lists all currently active topics. (Add `-t` to see message types). |
+| `ros2 topic info <topic>` | Shows the message type and the exact number of active publishers and subscribers. |
+| `ros2 topic echo <topic>` | Prints the live data being published to the topic directly in your terminal. |
+| `ros2 topic pub <topic> <type> "<args>"` | Manually publishes data to a topic. (Add `--rate 1` for continuous publishing at 1 Hz). |
+| `ros2 topic hz <topic>` | Calculates the publishing rate (in Hertz) of the data stream. |
+| `ros2 topic bw <topic>` | Displays the bandwidth (network traffic) consumed by the topic. |
+
+---
+
+### Programming Topics: Python vs. C++ 🐍⚙️
+When writing nodes, you implement topics using your chosen client library. The `queue_size` dictates how many unread messages to buffer before dropping old ones (Quality of Service).
+
+**Creating a Publisher (Queue Size = 10):**
+* **Python:** `self.create_publisher(MessageType, 'topic_name', 10)`
+* **C++:** `this->create_publisher<MessageType>("topic_name", 10);`
+
+**Creating a Subscriber (Queue Size = 10):**
+* **Python:** `self.create_subscription(MessageType, 'topic_name', self.callback_function, 10)`
+* **C++:** `this->create_subscription<MessageType>("topic_name", 10, std::bind(&Node::callback_function, this, _1));`
+
+---
+
+### Application in Differential Mobile Robots 🤖
+When controlling a physical robot, ROS 2 relies on standardized topics to ensure hardware drivers and navigation software communicate seamlessly.
+
+| Robot Component | Standard Topic | Message Type | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Motor Control** | `/cmd_vel` | `geometry_msgs/msg/Twist` | Sends linear and angular velocity commands to drive. |
+| **Odometry** | `/odom` | `nav_msgs/msg/Odometry` | Estimates the robot's physical position and velocity. |
+| **Lidar (Laser)** | `/scan` | `sensor_msgs/msg/LaserScan` | Provides 2D distance measurements for obstacle avoidance. |
+| **IMU** | `/imu/data` | `sensor_msgs/msg/Imu` | Reports orientation, angular velocity, and acceleration. |
+| **Battery** | `/battery_state`| `sensor_msgs/msg/BatteryState`| Reports voltage, current, and charge percentage. |
+
+---
+
+### Practice Examples 🏗️
+
+#### 1. Publishing Motor Commands (`/cmd_vel`) - Python 🐍
+The `Twist` message dictates movement. We primarily use `linear.x` (forward/backward) and `angular.z` (turning left/right).
+
+```python
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import Twist
+
+class RobotDriver(Node):
+    def __init__(self):
+        super().__init__('robot_driver')
+        self.publisher_ = self.create_publisher(Twist, 'cmd_vel', 10)
+        self.timer = self.create_timer(0.5, self.move_robot)
+
+    def move_robot(self):
+        msg = Twist()
+        msg.linear.x = 0.5  # Move forward at 0.5 m/s
+        msg.angular.z = 0.2 # Turn left at 0.2 rad/s
+        self.publisher_.publish(msg)
+        self.get_logger().info(f'Driving -> linear: {msg.linear.x}, angular: {msg.angular.z}')
+
+def main(args=None):
+    rclpy.init(args=args)
+    rclpy.spin(RobotDriver())
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+#### 2. Subscribing to IMU Data (`/imu/data`) - C++ ⚙️
+The `Imu` message contains complex sensor data. Here, we subscribe to read the acceleration and velocity values.
+
+```cpp
+#include "rclcpp/rclcpp.hpp"
+#include "sensor_msgs/msg/imu.hpp"
+
+using std::placeholders::_1;
+
+class ImuListener : public rclcpp::Node {
+public:
+    ImuListener() : Node("imu_listener") {
+        subscription_ = this->create_subscription<sensor_msgs::msg::Imu>(
+            "imu/data", 10, std::bind(&ImuListener::imu_callback, this, _1));
+    }
+
+private:
+    void imu_callback(const sensor_msgs::msg::Imu & msg) const {
+        RCLCPP_INFO(this->get_logger(), "Linear Accel X: %.2f", msg.linear_acceleration.x);
+        RCLCPP_INFO(this->get_logger(), "Angular Vel Z: %.2f", msg.angular_velocity.z);
+    }
+    rclcpp::Subscription<sensor_msgs::msg::Imu>::SharedPtr subscription_;
+};
+
+int main(int argc, char * argv[]) {
+    rclcpp::init(argc, argv);
+    rclcpp::spin(std::make_shared<ImuListener>());
+    rclcpp::shutdown();
+    return 0;
+}
+```
 
 ## 3.6 Services (Client/Server)
 ### Concept Overview: The Weather Service Analogy ☁️
