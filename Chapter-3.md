@@ -937,38 +937,97 @@ if __name__ == '__main__':
     main()
 ```
 
-## 3.8 Parameters
-### Concept Overview: Making Nodes Dynamic 🎛️
-Parameters are configuration settings that can be provided to a node at runtime. Instead of hardcoding values (like a camera port, a publishing rate, or a robot's speed limit), parameters allow you to reuse the exact same code for different situations without recompiling.
-A parameter is defined by a **name** and a **data type** (e.g., booleans, integers, floats, strings, and arrays). Parameter values are specific to the node; if the node is terminated, its parameter values are destroyed with it.
-*Reference: ROS 2 Jazzy Understanding Parameters Tutorial*
-### CLI Usage
-You can query and modify parameters on the fly using the ros2 param tool:
- * ros2 param list: Lists all parameters for currently running nodes.
- * ros2 param get <node_name> <param_name>: Gets the current value of a parameter.
- * ros2 param set <node_name> <param_name> <value>: Dynamically changes a parameter's value while the node is running.
- * ros2 param dump <node_name>: Exports the node's current parameters into a format ready to be saved as a YAML file.
-### Programming Parameters: Python vs. C++
-To use a parameter, you must first declare it in the node's constructor (usually providing a default value, which implicitly sets its data type), and then retrieve its value.
+## 3.8 Parameters 🎛️
 
-| **Feature**        | **Python (rclpy) 🐍**                          | **C++ (rclcpp) ⚙️**                                   |
-|---------------------|-----------------------------------------------|-------------------------------------------------------|
-| **Declare Parameter** | `self.declare_parameter("my_param", 2)`        | `this->declare_parameter("my_param", 2);`              |
-| **Read Value**       | `val = self.get_parameter("my_param").value`   | `int val = this->get_parameter("my_param").as_int();`  |
+### Concept Overview: Making Nodes Dynamic
+In ROS 2, **Parameters** are configuration settings tied to individual nodes. Instead of hard-coding values into your source code (like a camera's frame rate or a robot's maximum speed), you define them as parameters. 
 
-### Loading Parameters from YAML Files 📄
-Passing parameters one by one via the command line (e.g., ros2 run my_pkg my_node --ros-args -p my_param:=3) works for small tests, but real robots require hundreds of parameters. We manage this efficiently using **YAML files**.
-A typical YAML parameter file looks like this:
+This allows you to change how a node behaves at runtime or during launch without ever needing to recompile your code. 
+
+**Key Characteristics:**
+* **Node-Specific:** Every parameter belongs to a specific node in the network. 
+* **Data Types:** Parameters support standard types including booleans, integers, floats, strings, byte arrays, and lists of these types.
+* **Dynamic:** They can be queried and modified on the fly while the node is actively running.
+
+### CLI Usage: Tuning on the Fly 💻
+The ROS 2 CLI is incredibly powerful for parameters, allowing you to tune a live robot directly from the terminal.
+
+| Command | Description |
+| :--- | :--- |
+| `ros2 param list` | Lists all parameters belonging to all currently running nodes. |
+| `ros2 param get <node_name> <parameter_name>` | Displays the current value of a specific parameter. |
+| `ros2 param set <node_name> <parameter_name> <value>` | Changes a parameter's value instantly while the node is running. |
+| `ros2 param dump <node_name>` | Saves all of a node's current parameter values into a YAML file for future use. |
+| `ros2 param load <node_name> <file_name>.yaml` | Loads saved parameter values from a YAML file into a running node. |
+
+### Programming Parameters: Python vs. C++ 🐍⚙️
+To use a parameter in your code, you must first **declare** it (which registers its name and assigns a default value) and then **get** it to read its current state.
+
+**Declaring a Parameter:**
+* **Python:** `self.declare_parameter('my_param', 'default_value')`
+* **C++:** `this->declare_parameter<std::string>("my_param", "default_value");`
+
+**Getting a Parameter's Value:**
+* **Python:** `my_variable = self.get_parameter('my_param').value`
+* **C++:** `std::string my_variable = this->get_parameter("my_param").as_string();`
+
+### Application in Differential Mobile Robots 🤖
+Parameters are essential for configuring hardware drivers and tuning navigation algorithms without altering the core logic.
+
+| Robot Component / Node | Typical Parameter | Example Value | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Motor Controller** | `max_linear_speed` | `0.5` (m/s) | Sets a hard safety limit on how fast the robot can drive forward. |
+| **Lidar Driver** | `serial_port` | `"/dev/ttyUSB0"` | Specifies which USB port the physical sensor is plugged into. |
+| **Navigation (Nav2)** | `robot_radius` | `0.2` (meters) | Tells the path planner the physical footprint of the robot to avoid collisions. |
+| **Camera Node** | `frames_per_second` | `30` | Adjusts the publishing rate of the video stream. |
+
+### Applied Example 🏗️
+
+#### The Parameterized Node (Python) 🐍
+Here is an example of a node that controls a robot's speed limit. Instead of hard-coding `0.5` m/s, we expose it as a parameter so we can tune it on the fly.
+
+```python
+import rclpy
+from rclpy.node import Node
+
+class SpeedController(Node):
+    def __init__(self):
+        super().__init__('speed_controller')
+        
+        # 1. Declare the parameter with a name and a default value
+        self.declare_parameter('max_speed', 0.5)
+        
+        # Create a timer to constantly check and use the parameter
+        self.timer = self.create_timer(2.0, self.timer_callback)
+
+    def timer_callback(self):
+        # 2. Get the current value of the parameter
+        current_max_speed = self.get_parameter('max_speed').value
+        
+        # In a real robot, this is where you would enforce the speed limit
+        self.get_logger().info(f'The robot speed limit is currently set to: {current_max_speed} m/s')
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = SpeedController()
+    rclpy.spin(node)
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
 ```
-/my_node_name:
-  ros__parameters:
-    my_param: 3
-    publish_period: 0.5
+#### 🛠️ How to Test Parameter Tuning
+Run this node in your terminal: ros2 run my_node_py speed_controller
+
+You will see it print 0.5 m/s every two seconds.
+
+Open a second terminal and run the following command to change the speed limit:
+
 ```
-You can load this file at runtime using the --params-file flag:
+ros2 param set /speed_controller max_speed 1.2
 ```
-ros2 run my_pkg my_node --ros-args --params-file ~/my_params.yaml
-```
+Look back at your first terminal—the node will have instantly updated and started printing 1.2 m/s without you ever having to restart the code!
+
 ## 3.9 Launch
 ### Concept Overview: Starting Everything at Once 🚀
 As your ROS 2 application grows, opening a new terminal to start every single node and manually passing parameters becomes impossible. **Launch files** solve this problem by allowing you to start multiple nodes, configure parameters, remap topics, and organize namespaces all from a single file and a single command.
