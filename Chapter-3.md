@@ -551,7 +551,7 @@ When controlling a physical robot, ROS 2 relies on standardized topics to ensure
 #### 1. Publishing Motor Commands (`/cmd_vel`) - Python 🐍
 The `Twist` message dictates movement. We primarily use `linear.x` (forward/backward) and `angular.z` (turning left/right).
 
-```python
+```
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
@@ -577,11 +577,11 @@ def main(args=None):
 if __name__ == '__main__':
     main()
 ```
-This example demonstrates how a node generates and broadcasts data continuously. It acts as the "brain" commanding the robot's motors.
+This example demonstrates how a node continuously generates and broadcasts data. It acts as the "brain" commanding the robot's motors.
 
 - Node Setup: Initializes a node named robot_driver.
 
-- Publisher Creation: Uses self.create_publisher() to establish a connection to the cmd_vel topic. It specifies that it will be sending Twist messages and sets a queue size of 10 to manage network traffic.
+- Publisher Creation: Uses self.create_publisher() to establish a connection to the cmd_vel topic. It specifies that it will send Twist messages and sets the queue size to 10 to manage network traffic.
 
 - Timer Loop: Uses self.create_timer(0.5, ...) to create an infinite loop that triggers the move_robot function every 0.5 seconds (a 2 Hz publishing rate).
 
@@ -590,7 +590,7 @@ This example demonstrates how a node generates and broadcasts data continuously.
 #### 2. Subscribing to IMU Data (`/imu/data`) - C++ ⚙️
 The `Imu` message contains complex sensor data. Here, we subscribe to read the acceleration and velocity values.
 
-```cpp
+```
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/imu.hpp"
 
@@ -832,7 +832,7 @@ def main():
 3. The Service Client (Python) 🐍
 This node sends the "request" to trigger the reset. Note the use of wait_for_service() to ensure the server is actually running before we try to call it.
 
-Python
+```
 import rclpy
 from rclpy.node import Node
 from std_srvs.srv import Empty
