@@ -577,6 +577,14 @@ def main(args=None):
 if __name__ == '__main__':
     main()
 ```
+> Code Description
+Node Setup: Initializes a node named robot_driver.
+
+- Publisher Creation: Uses self.create_publisher() to establish a connection to the cmd_vel topic. It specifies that it will be sending Twist messages and sets a queue size of 10 to manage network traffic.
+
+- Timer Loop: Uses self.create_timer(0.5, ...) to create an infinite loop that triggers the move_robot function every 0.5 seconds (a 2 Hz publishing rate).
+
+- Sending Data: Inside the timer function, it creates an empty Twist message, assigns a forward speed (0.5 m/s) and a turning speed (0.2 rad/s), and broadcasts it to the network using self.publisher_.publish(msg). 
 
 #### 2. Subscribing to IMU Data (`/imu/data`) - C++ ⚙️
 The `Imu` message contains complex sensor data. Here, we subscribe to read the acceleration and velocity values.
