@@ -546,7 +546,7 @@ When controlling a physical robot, ROS 2 relies on standardized topics to ensure
 
 ---
 
-### Practice Examples 🏗️
+### Robot Topic Examples 🏗️
 
 #### 1. Publishing Motor Commands (`/cmd_vel`) - Python 🐍
 The `Twist` message dictates movement. We primarily use `linear.x` (forward/backward) and `angular.z` (turning left/right).
@@ -628,7 +628,7 @@ This example demonstrates how a node passively listens for incoming data. It act
 
 - Processing Data: When a message is received, the callback function automatically extracts the relevant physics data (X-axis linear acceleration and Z-axis angular velocity) from the payload and prints it to the terminal screen using RCLCPP_INFO.
 
-### WSL2 Practice: Room Temperature Monitor 🌡️
+### Practice Example: Room Temperature Monitor 🌡️
 
 To see the Publisher-Subscriber relationship in action on your WSL2 setup, let's build a simulated temperature sensor and a display monitor.
 
