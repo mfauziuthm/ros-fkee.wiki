@@ -829,43 +829,6 @@ def main():
             break
     rclpy.shutdown()
 ```
-3. The Service Client (Python) 🐍
-This node sends the "request" to trigger the reset. Note the use of wait_for_service() to ensure the server is actually running before we try to call it.
-
-```
-import rclpy
-from rclpy.node import Node
-from std_srvs.srv import Empty
-
-class OdomResetClient(Node):
-    def __init__(self):
-        super().__init__('odom_reset_client')
-        self.client = self.create_client(Empty, 'reset_odom')
-        
-        # Wait until the server is available
-        while not self.client.wait_for_service(timeout_sec=1.0):
-            self.get_logger().info('Service not available, waiting...')
-        
-        self.req = Empty.Request()
-
-    def send_request(self):
-        # Send the request asynchronously
-        self.future = self.client.call_async(self.req)
-        self.get_logger().info('Request sent to reset odometry.')
-
-def main():
-    rclpy.init()
-    client_node = OdomResetClient()
-    client_node.send_request()
-    
-    # Wait for the result
-    while rclpy.ok():
-        rclpy.spin_once(client_node)
-        if client_node.future.done():
-            client_node.get_logger().info('Service call successful!')
-            break
-    rclpy.shutdown()
-```
 
 ## 3.7 Actions
 ### Concept Overview: The Long-Running Task ⏳
