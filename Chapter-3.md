@@ -435,8 +435,35 @@ When you look inside a `.msg` file, the data structure is defined using **Fields
    ```
    int32 my_int
    ```
+2. Field Types
+A **field type** determines what kind of data is being stored inside a message.
 
-## 3.4 Topics
+- **Built‑in types**  
+  Standard data variables such as:  
+  `int8`, `int32`, `float64`, `bool`, `string`
+
+- **Nested messages**  
+  You can embed other complex message definitions inside your message.  
+  Example: using `geometry_msgs/Point` inside a larger message.
+
+3. Field Names
+ROS 2 enforces strict naming conventions for fields:
+- Must be **lowercase alphanumeric characters** separated by underscores.  
+- Must **start with an alphabetical character**.  
+- Cannot contain **two consecutive underscores**.  
+
+✅ Example: `sensor_reading`  
+❌ Invalid: `SensorReading`, `sensor__reading`
+
+4. Default Values
+You can define a **default value** for a field.  
+If a publisher doesn’t explicitly set this field, the default value will be sent automatically.
+
+**Syntax:**  
+```plaintext
+fieldtype fieldname fielddefaultvalue
+
+## 3.5 Topics
 ### Concept Overview: The Radio Analogy 📻
 Topics are used for unidirectional, continuous data streams between nodes. To understand how they work, imagine a radio broadcasting system:
  * **The Publisher (Radio Transmitter):** Sends out data on a specific frequency (e.g., 98.7 FM).
@@ -463,7 +490,7 @@ When writing your nodes, you will use the client libraries to create publishers 
 
 > **💡 Note:** The 10 in the publisher/subscriber creation refers to the **Queue Size** (Quality of Service). It buffers messages if they are being published faster than they can be processed.
 
-## 3.5 Services (Client/Server)
+## 3.6 Services (Client/Server)
 ### Concept Overview: The Weather Service Analogy ☁️
 While topics are great for continuous data streams, they aren't ideal for quick, on-demand tasks. This is where **Services** come in, using a call-and-response model.
 Imagine querying an online weather service:
@@ -488,7 +515,7 @@ Here is how you implement service servers (to provide a service) and service cli
 
 > **💡 Note:** When sending a request from a client, it is crucial to use asynchronous calls (call_async or async_send_request). If you block the execution to wait for a response synchronously, the node cannot spin, meaning it cannot process the incoming response, leading to a deadlock.
 > 
-## 3.6 Actions
+## 3.7 Actions
 ### Concept Overview: The Long-Running Task ⏳
 While services are great for quick computations, they fall short when a task takes a long time to complete (e.g., a robot navigating to a distant room or downloading a large file). If you used a service for this, the client would be stuck waiting blindly with no idea of the progress, and no way to cancel the operation.
 **Actions** solve this by introducing a more complex, non-blocking client-server relationship composed of three main parts:
@@ -512,7 +539,7 @@ Actions require importing specific action libraries (rclpy.action for Python and
 | **Action Client**      | `ActionClient(self, ActionType, 'name')`                                              | `rclcpp_action::create_client(this, "name");`                                       |
 | **Send Goal**          | `client.send_goal_async(goal).add_done_callback(...)`                                 | `client_->async_send_goal(goal, options);` *(where options bind the feedback and result callbacks)* |
 
-## 3.7 Parameters
+## 3.8 Parameters
 ### Concept Overview: Making Nodes Dynamic 🎛️
 Parameters are configuration settings that can be provided to a node at runtime. Instead of hardcoding values (like a camera port, a publishing rate, or a robot's speed limit), parameters allow you to reuse the exact same code for different situations without recompiling.
 A parameter is defined by a **name** and a **data type** (e.g., booleans, integers, floats, strings, and arrays). Parameter values are specific to the node; if the node is terminated, its parameter values are destroyed with it.
@@ -544,7 +571,7 @@ You can load this file at runtime using the --params-file flag:
 ```
 ros2 run my_pkg my_node --ros-args --params-file ~/my_params.yaml
 ```
-## 3.8 Launch
+## 3.9 Launch
 ### Concept Overview: Starting Everything at Once 🚀
 As your ROS 2 application grows, opening a new terminal to start every single node and manually passing parameters becomes impossible. **Launch files** solve this problem by allowing you to start multiple nodes, configure parameters, remap topics, and organize namespaces all from a single file and a single command.
 In ROS 2, launch files can be written in Python, XML, or YAML.
