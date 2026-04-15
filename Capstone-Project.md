@@ -42,9 +42,9 @@ In this capstone project, your group will operate as a complete robotics enginee
 ---
 ## 🛠️ Project Outline & Unit Responsibilities
 
-### ⚙️ Unit 1: Base Controller & Power (3 Students – Groups 1 & 5)
+### ⚙️ Unit 1: Base Controller & Power System (3 Students – Groups 1 & 5)
 **Focus:** Durian ESP32, Motor Control, Encoders, Battery Monitoring  
-**Hardware:** Wire DC motors and encoders to Durian ESP32. Ensure proper power and battery monitoring.  
+**Hardware:** Wire DC motors and encoders to the Durian ESP32. Ensure proper power and battery monitoring.  
 **Firmware (micro‑ROS):** Clone and adapt `linorobot2_hardware` firmware for Durian ESP32.  
 
 **Tasks:**
@@ -55,9 +55,9 @@ In this capstone project, your group will operate as a complete robotics enginee
 
 ---
 
-### 👁️ Unit 2: Perception (2 Students – Groups 2 & 6)
-**Focus:** YDLidar Integration and 2D Scanning  
-**Hardware:** Mount YDLidar to chassis for unobstructed field of view. Connect to host PC.  
+### 👁️ Unit 2: Perception & LiDAR Integration(2 Students – Groups 3 & 7)
+**Focus:** Lidar Integration and 2D Scanning  
+**Hardware:** Mount Lidar to the chassis for an unobstructed field of view. Connect to the host PC.  
 **Software:**  
 - Install and configure `ydlidar_ros2_driver`.  
 - Modify Linorobot2 launch files to integrate this driver.  
@@ -65,9 +65,9 @@ In this capstone project, your group will operate as a complete robotics enginee
 
 ---
 
-### 🧭 Unit 3: State Estimation (2 Students – Groups 3 & 7)
+### 🧭 Unit 3: State Estimation & Sensor Fusion (2 Students – Groups 2 & 6)
 **Focus:** MPU6050 IMU or M5StickCPlus IMU, Sensor Fusion  
-**Hardware:** Wire IMU to ESP32 I2C pins or create IMU Node. Mount at robot’s center of rotation.  
+**Hardware:** Wire IMU to ESP32 I2C pins or create IMU Node. Mount the robot’s center of rotation.  
 **Firmware & Software:**  
 - Adapt ESP32 micro‑ROS firmware to publish `/imu`.  
 - Configure `robot_localization` EKF in Linorobot2 workspace.  
