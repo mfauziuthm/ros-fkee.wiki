@@ -9,11 +9,37 @@
 
 ---
 
+## 📌 What is the Capstone Project?
+A capstone project for a Robot Operating System (ROS) course is a culminating, hands-on engineering challenge in which you apply the entire ROS framework to build a functioning, semi-autonomous or autonomous robotic system.
+
+Instead of writing isolated scripts or completing step-by-step tutorials, a ROS capstone requires you to design an entire system architecture from scratch. You will act as a full-stack robotics software engineer, integrating sensors, actuators, and logic to solve a specific physical or simulated problem.
+
+---
 ## 🎯 Project Synopsis
 In this capstone project, your group will operate as a complete robotics engineering team to build a physical 2‑wheeled differential drive mobile robot. You will leverage the open‑source **[Linorobot2](https://github.com/linorobot/linorobot2)** framework, adapting its software and micro‑ROS firmware to work with custom hardware: the **Durian ESP32 microcontroller**, a **LiDAR**, and an **IMU**. The team is divided into four specialized units. Success requires not only individual unit excellence but also seamless communication to integrate all components into a robot capable of autonomous **Nav2 navigation**.
 
 ![Cartoon Schematic of Capstone Project Robot](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/cartoon%20of%20capstone%20project%20robot.jpg)
 
+---
+## 🌟 Benefits of the Capstone Project
+- **Practical Application of Skills**  
+  Students apply theoretical knowledge (ROS 2, micro‑ROS, Nav2, SLAM, sensor fusion) in a real-world robotics system.  
+
+- **Teamwork & Collaboration**  
+  Each Unit specializes in a subsystem, but overall success depends on seamless integration — mirroring industry practice.  
+
+- **System-Level Thinking**  
+  Students learn how subsystems interact and how failures in one affect the entire robot.  
+
+- **Professional Preparation**  
+  Builds confidence in handling hardware, firmware, and simulation tools, preparing students for research or industry roles.  
+
+- **Ethics & Integrity**  
+  Reinforces safe hardware practices and proper attribution of open-source resources, aligning with professional standards.  
+
+- **Innovation & Creativity**  
+  Encourages adaptation of existing frameworks (Linorobot2, micro‑ROS) to custom hardware, fostering engineering creativity.  
+---
 ## 🛠️ Project Outline & Unit Responsibilities
 
 ### ⚙️ Unit 1: Base Controller & Power (3 Students – Groups 1 & 5)
