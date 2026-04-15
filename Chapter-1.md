@@ -77,7 +77,7 @@ Because ROS 2 is highly modular, the exact same architecture applies across diff
 
 ### 🚗 Ground Robotics (UGVs & AMRs)
 1. **[Nav2](https://github.com/ros-planning/navigation2):** The core ROS 2 navigation framework.
-2. **[Autoware](https://autoware.org/):** Open-source autonomous driving software.
+2. **[Nova Carter](https://robots.ros.org/nova-carter/):** Nova Carter Autonomous Robotics Development Platform, Powered by NVIDIA.
 3. **[OpenMower](https://github.com/ClemensElflein/OpenMower):** An RTK GPS robotic lawnmower.
 4. **[Linorobot2](https://github.com/linorobot/linorobot2):** DIY 2WD/4WD/Mecanum robot suite.
 5. **[TurtleBot 4](https://clearpathrobotics.com/turtlebot-4/):** Official ROS 2 educational reference platform.
