@@ -83,7 +83,7 @@ Because ROS 2 is highly modular, the exact same architecture applies across diff
 5. **[TurtleBot 4](https://clearpathrobotics.com/turtlebot-4/):** Official ROS 2 educational reference platform.
 6. **[Open-RMF](https://github.com/open-rmf/rmf):** Multi-robot fleet management.
 7. **[Husarion ROSbot XL](https://husarion.com/manuals/rosbot-xl/):** Native ROS 2 R&D platform.
-8. **[AgileX LIMO](https://www.agilex.ai/products/limo):** Multi-modal steerable robot.
+8. **[AgileX LIMO](https://global.agilex.ai/products/limo-pro):** Multi-modal steerable robot.
 9. **[TIAGo Base](https://pal-robotics.com/robots/tiago-base/):** Indoor industrial logistics.
 10. **[Clearpath Jackal](https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/):** Rugged outdoor research UGV.
 
