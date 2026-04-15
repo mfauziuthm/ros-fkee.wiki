@@ -12,5 +12,6 @@
 ## 💻 2. Lab Activity
 
 * [Lab Activity 1: The Robotics Workstation Foundation](Lab-Activity-1)
+* [Lab Activity 2: ROS 2 Core Communication (Publish/Subscribe)](Lab-Activity-2)
 
 
