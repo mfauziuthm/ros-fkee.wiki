@@ -10,7 +10,7 @@
 ---
 
 ## 🎯 Project Synopsis
-In this capstone project, your group will operate as a complete robotics engineering team to build a physical 2‑wheeled differential drive mobile robot. You will leverage the open‑source **Linorobot2** framework, adapting its software and micro‑ROS firmware to work with custom hardware: the **Durian ESP32 microcontroller**, a **LiDAR**, and an **IMU**. The team is divided into four specialized units. Success requires not only individual unit excellence but also seamless communication to integrate all components into a robot capable of autonomous **Nav2 navigation**.
+In this capstone project, your group will operate as a complete robotics engineering team to build a physical 2‑wheeled differential drive mobile robot. You will leverage the open‑source **[Linorobot2](https://github.com/linorobot/linorobot2)** framework, adapting its software and micro‑ROS firmware to work with custom hardware: the **Durian ESP32 microcontroller**, a **LiDAR**, and an **IMU**. The team is divided into four specialized units. Success requires not only individual unit excellence but also seamless communication to integrate all components into a robot capable of autonomous **Nav2 navigation**.
 
 ![Cartoon Schematic of Capstone Project Robot](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/cartoon%20of%20capstone%20project%20robot.jpg)
 
