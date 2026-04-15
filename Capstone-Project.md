@@ -1,17 +1,3 @@
-<!-- 📌 Floating Menu -->
-<div style="position:fixed; top:100px; right:20px; width:220px; background:#f9f9f9; border:1px solid #ccc; padding:12px; border-radius:8px; box-shadow:2px 2px 6px rgba(0,0,0,0.2); font-size:14px;">
-
-  <h3 style="margin-top:0; text-align:center;">📂 Menu</h3>
-  <ul style="list-style:none; padding-left:0; line-height:1.6;">
-    <li><a href="#introduction">📖 Introduction / Pengenalan</a></li>
-    <li><a href="#lecture-notes">📚 Lecture Notes / Nota Kuliah</a></li>
-    <li><a href="#lab-activities">💻 Lab Activities / Aktiviti Makmal</a></li>
-    <li><a href="#capstone-project">🎓 Capstone Project / Projek Akhir</a></li>
-    <li><a href="#linorobot2">🤖 Linorobot2 Link</a></li>
-  </ul>
-</div>
-
-
 # Group Project Instruction
 
 ## Project Title
