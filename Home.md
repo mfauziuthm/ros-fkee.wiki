@@ -34,8 +34,7 @@ This course does not have a final exam. The continuous assessment is distributed
 * **Quiz:** 10% 
 * **Test:** 15% 
 * **Lab Activity:** 50% 
-* **Project:** 25% 
-
+* **[Project](Capstone-Project):** 25% 
 ---
 
 ## 📚 1. Lecture Notes
