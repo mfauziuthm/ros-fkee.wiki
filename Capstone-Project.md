@@ -12,7 +12,7 @@
 ## 🎯 Project Synopsis
 In this capstone project, your group will operate as a complete robotics engineering team to build a physical 2‑wheeled differential drive mobile robot. You will leverage the open‑source **Linorobot2** framework, adapting its software and micro‑ROS firmware to work with custom hardware: the **Durian ESP32 microcontroller**, a **LiDAR**, and an **IMU**. The team is divided into four specialized units. Success requires not only individual unit excellence but also seamless communication to integrate all components into a robot capable of autonomous **Nav2 navigation**.
 
-![Cartoon Schematic – Durian ESP32 + YDLIDAR X2 + IMU Unit 3](https://copilot.microsoft.com/th/id/BCO.877c62c8-81d0-4e33-b998-eeb4ddd3a063.png)
+![Cartoon Schematic – Durian ESP32 + YDLIDAR X2 + IMU Unit 3](https://gemini.google.com/a7cee853-428c-444d-9bda-46b77efb6e5f)
 
 ## 🛠️ Project Outline & Unit Responsibilities
 
@@ -60,7 +60,7 @@ In this capstone project, your group will operate as a complete robotics enginee
 ---
 
 ## 🤝 Integration Phase
-Final weeks must be spent together:  
+Final phase, must be spent together:  
 - Unit 4 cannot tune Nav2 if Unit 1’s motors are jittery.  
 - Unit 3 cannot fuse data if Unit 2’s LiDAR is misaligned.  
 **Grading depends on unified robot performance.**
