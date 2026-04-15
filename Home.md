@@ -16,14 +16,14 @@ Welcome to the official course repository for the Robot Operating System at the 
 ---
 
 ## 📖 Course Synopsis
-In this course, students are introduced to the Robot Operating System (ROS) and learn its core concepts-nodes, topics, messages, and services for robotic communication. The course covers setting up a complete ROS-based system, integrating sensors (e.g., cameras, LiDAR, IMUs) and actuators (e.g., motors, servos). A major focus is autonomous navigation, where students build a navigation stack for perception, path planning, and autonomous execution. Both simulation and real-world testing are included to provide practical experience. 
+In this course, students are introduced to the Robot Operating System (ROS) and learn its core concepts-nodes, topics, messages, and services for robotic communication. The course covers setting up a complete ROS-based system, integrating sensors (e.g., LiDAR, IMUs) and actuators (e.g., motors, servos). A major focus is autonomous navigation, where students build a navigation stack for perception, path planning, and autonomous execution. Both simulation and real-world testing are included to provide practical experience. 
 
 ---
 
 ## 🎯 Course Learning Outcomes (CLO)
 By the end of this course, students will be able to:
-1. **CLO1:** Identify integration challenges, debug and test, and optimize parameters to ensure effective robotics application deployment. (PLO2-LOD2-C4) 2. **CLO2:** Propose an optimal solution in designing a robot using robot operating system based on the specifications given (PLO4-LOD4-C6) 
-3. **CLO3:** Develop practical competency in using robot operating system to design open-source or meta-operating system for robot application (PLO5-LOD5-P4) 
+1. **CLO1:** Identify integration challenges, debug and test, and optimize parameters to ensure effective robotics application deployment. (PLO2-LOD2-C4) 2. **CLO2:** Propose an optimal solution in designing a robot using the Robot Operating System based on the specifications given (PLO4-LOD4-C6) 
+3. **CLO3:** Develop practical competency in using the Robot Operating System to design an open-source or meta-operating system for robot applications (PLO5-LOD5-P4) 
 4. **CLO4:** Demonstrate professional ethics in performing design work related to robot operating system (PLO8-LOD15-A3)
 
 ---
