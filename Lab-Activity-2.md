@@ -8,26 +8,8 @@ To develop practical competency in creating ROS 2 packages and establishing one�
 ### 🛠️ Part A: Psychomotor Tasks (5 Marks)
 **Instructor Observation:** Students must successfully demonstrate the working system to the instructor to receive full marks.
 
-1. **Workspace Setup**
-   - Navigate to `ros2_ws/src`.
-   - Create a new Python (or C++) package named `lab2_communication` with dependencies `rclpy` (or `rclcpp`) and `std_msgs`.
-
-2. **Publisher Node**
-   - Implement a node named `sonar_sensor` that simulates an ultrasonic distance sensor.
-   - Publish a decreasing float value (starting at 5.0 m, decreasing by 0.1) to the topic `/obstacle_distance` at **2 Hz**.
-
-3. **Subscriber Node**
-   - Implement a node named `collision_monitor` subscribing to `/obstacle_distance`.
-   - Print the received distance to the terminal.
-   - If the distance < 1.0 m, display: **“WARNING: Collision Imminent!”**
-
-4. **Build and Source**
-   - Modify `setup.py` (or `CMakeLists.txt`) to register both executables.
-   - Build the package using `colcon build` and source with `source install/setup.bash`.
-
-5. **Execution**
-   - Run `sonar_sensor` in one terminal.
-   - Run `collision_monitor` in another terminal.
+Steps 1–5 instructions will be disclosed in the **UTHM‑Author platform** during the lab session.  
+Students must follow the platform guidance to complete the tasks.
 
 6. **CLI Verification**
    - Verify raw data stream:
@@ -43,7 +25,7 @@ To develop practical competency in creating ROS 2 packages and establishing one�
 ---
 
 ### 🧠 Part B: Cognitive Assessment (3 Marks)
-**Student must log in to UTHM‑Author to get the instructions and submit the lab report there.**
+**Student must log in to UTHM‑Author to get the instruction and submit the lab report there.**
 
 ---
 
