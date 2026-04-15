@@ -43,7 +43,7 @@ To develop practical competency in creating ROS 2 packages and establishing one�
 ---
 
 ### 🧠 Part B: Cognitive Assessment (3 Marks)
-**Student must log in to UTHM‑Author to get the instruction and submit the lab report there.**
+**Student must log in to UTHM‑Author to get the instructions and submit the lab report there.**
 
 ---
 
@@ -55,5 +55,6 @@ To develop practical competency in creating ROS 2 packages and establishing one�
 ---
 
 ### 📘 Reference Diagram
-*(To be displayed below the activity on your wiki page)*  
-**Sonar Sensor Node (Publisher)** → **/obstacle_distance (Topic)** → **Collision Monitor Node (Subscriber)**
+**Sonar Sensor Node (Publisher)** → **/obstacle_distance (Topic)** → **Collision Monitor Node (Subscriber)**  
+
+![ROS2 Communication Flow](https://copilot.microsoft.com/th/id/BCO.2ce66e74-30e4-44b6-bfe4-856830890274.png)
