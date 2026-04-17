@@ -3,7 +3,7 @@
 # **Autonomous Navigation Module with Robotics Development Platform**
 > This Segway Nova Carter P1 was purchased by the Faculty of Electrical and Electronic Engineering (FKEE), Universiti Tun Hussein Onn Malaysia (UTHM). It is permanently located at the Industrial Robotics Lab, Block G1. The robot was officially delivered and commissioned on the 20th of April 2026.
 
-## **1\. Introduction** 
+## **1. Introduction** 
 The Segway Nova Carter P1 is a state-of-the-art Autonomous System designed for robotics research and application development.
 
 * **The Brain:** Powered by the NVIDIA Jetson AGX Orin, it processes massive amounts of AI and sensor data in real-time.  
@@ -11,7 +11,7 @@ The Segway Nova Carter P1 is a state-of-the-art Autonomous System designed for r
 * **The Software:** Fully integrated with ROS 2 (Robot Operating System), making it ready out of the box for mapping and navigation.  
 * **The Muscle:** Built on a reliable Segway mobility base with **TWO (2) Wheeled Drive** motors, capable of carrying up to a 50kg payload.
 
-## **2\. Hardware Overview**
+## **2. Hardware Overview**
 
 | Component | Quantity | Function/Purpose | Why It's Important |
 | :---- | :---: | :---- | :---- |
@@ -23,20 +23,20 @@ The Segway Nova Carter P1 is a state-of-the-art Autonomous System designed for r
 | **Drive Motors** | 2 | Differential drive setup. | Provides smooth locomotion and precise wheel odometry. |
 | **Rear I/O Panel** | 1 | Physical connection hub (Ethernet, DP, USB). | Allows developers to connect laptops/monitors for debugging. |
 
-## **3\. Critical Safety Protocols** 
+## **3. Critical Safety Protocols** 
 
 * **Emergency Stop (E-Stop):** Pressing any of the red E-Stop buttons instantly cuts power to the drive motors. **Always keep an E-Stop within reach or assign a dedicated safety spotter during testing.** Twist the button clockwise to reset it.  
 * **Pinch Points:** Keep hands, loose clothing, and cables clear of the wheels and the rotating 3D LiDAR.  
 * **Lifting:** Only lift from the designated chassis handling points using proper team-lifting techniques. Never lift the robot by its sensor masts or camera mounts.
 
-## **4\. Hardware Setup & Initialization** 
+## **4. Hardware Setup & Initialization** 
 
 1. **Connect:** Connect an external monitor via DisplayPort and a mouse/keyboard via USB to the Rear I/O Panel. Alternatively, use SSH over the network once configured.  
 2. **Power On:** Ensure all E-Stops are released (twisted up). Press and hold the main power button. Wait 60-90 seconds for the Jetson's internal boot to complete.  
-3. **LED Status Indicator:** \* *Solid Green:* System booted and ready.  
+3. **LED Status Indicator:** * *Solid Green:* System booted and ready.  
    * *Flashing Red:* E-Stop engaged or critical system fault.
 
-## **5\. Prerequisite for AI: Docker Setup**
+## **5. Prerequisite for AI: Docker Setup**
 
 NVIDIA Isaac ROS relies on Docker containers to run complex AI models cleanly. Before running any AI nodes, verify your container environment is ready.
 
@@ -44,15 +44,15 @@ NVIDIA Isaac ROS relies on Docker containers to run complex AI models cleanly. B
 
 Open a terminal and check that both Docker and the NVIDIA Container Toolkit are installed:
 ```
-docker \--version  
-nvidia-container-cli \-V
+docker --version  
+nvidia-container-cli -V
 ```
 
 **Step 2: Configure User Permissions**
 
 Add your current user to the `docker` group so you don't need root (`sudo`) privileges for every command:
 ```
-sudo usermod \-aG docker $USER  
+sudo usermod -aG docker $USER  
 newgrp docker
 ```
 
@@ -60,10 +60,10 @@ newgrp docker
 
 Run a basic NVIDIA container to ensure the GPU is accessible from within Docker:
 ```
-docker run \--rm \--runtime=nvidia nvcr.io/nvidia/l4t-base:r35.3.1 echo "NVIDIA Container Runtime is working\!"
+docker run --rm --runtime=nvidia nvcr.io/nvidia/l4t-base:r35.3.1 echo "NVIDIA Container Runtime is working!"
 ```
 
-## **6\. Visualizing 3D LiDAR Data (First Test)**
+## **6. Visualizing 3D LiDAR Data (First Test)**
 
 Verify the robot's "eyes" are working by visualizing the 3D LiDAR data. Open a terminal and run:
 1. Source the ROS 2 environment  
@@ -78,19 +78,19 @@ ros2 topic list
 ```
 rviz2
 ```
-*In RViz2, change the **Fixed Frame** to `base\_link` in the left panel. Click **Add** \-\> **By topic**, and select your PointCloud2 topic (e.g., `/points\_raw`) to see the live 3D scan.*
+*In RViz2, change the **Fixed Frame** to `base_link` in the left panel. Click **Add** -> **By topic**, and select your PointCloud2 topic (e.g., `/points_raw`) to see the live 3D scan.*
 
-## **7\. Building a Map (2D SLAM)**
+## **7. Building a Map (2D SLAM)**
 
 Create a map of the department for the robot to navigate. You will need three separate terminal windows (remember to run `source /opt/ros/humble/setup.bash` in each).
 
 1. In **Terminal 1**: Launch the SLAM node  
 ```
-ros2 launch slam\_toolbox online\_async\_launch.py
+ros2 launch slam_toolbox online_async_launch.py
 ```
 2. In **Terminal 2**: Run the teleoperation node to drive the robot manually  
 ```
-ros2 run teleop\_twist\_keyboard teleop\_twist\_keyboard  
+ros2 run teleop_twist_keyboard teleop_twist_keyboard  
 ```
 > ⚠️ **Safety Operation Notice**  
 > Drive slowly, close the loop (start/stop in the same place), and beware of glass walls.  
@@ -102,15 +102,15 @@ ros2 run teleop\_twist\_keyboard teleop\_twist\_keyboard
 
 3. In **Terminal 3**: Once mapping is complete, save the map files  
 ```
-ros2 run nav2\_map\_server map\_saver\_cli \-f department\_map
+ros2 run nav2_map_server map_saver_cli -f department_map
 ```
 
-## **8\. Autonomous Navigation (Nav2)**
+## **8. Autonomous Navigation (Nav2)**
 
 Use the saved map to let the robot drive autonomously while avoiding dynamic obstacles. Launch the Nav2 stack with your new map:  
 
 ```
-ros2 launch nav2\_bringup bringup\_launch.py use\_sim\_time:=false map:=department\_map.yaml
+ros2 launch nav2_bringup bringup_launch.py use_sim_time:=false map:=department_map.yaml
 ```
 
 Open RViz2. Use the **2D Pose Estimate** tool in the top toolbar to tell the robot where it is starting on the map. Then use the **Nav2 Goal** tool to select a destination and watch it drive, as shown in Figure 1.
@@ -119,7 +119,7 @@ Open RViz2. Use the **2D Pose Estimate** tool in the top toolbar to tell the rob
 *Figure 1: Steps for Autonomous Navigation with Nav2.*
 
 
-## **9\. Maintenance and Charging**
+## **9. Maintenance and Charging**
 
 To keep the Nova Carter P1 operating at peak performance for your research, regular maintenance and proper battery management are required.
 
@@ -140,7 +140,7 @@ As a highly complex sensor platform, the physical hardware requires standard upk
 * **E-Stop Verification:** Before every major test session, physically press and reset every E-Stop button to verify the mechanical switches are engaging correctly, and the front LED indicator successfully flashes red.  
 * **Software Updates:** Periodically check the NVIDIA Isaac ROS and Segway repositories for driver updates and firmware patches for the Jetson AGX Orin.
 
-## **10\. References & Resources** 
+## **10. References & Resources** 
 
 For official documentation, deep dives into the software architecture, and helpful visual guides, please refer to the following resources:
 
