@@ -103,11 +103,15 @@ Use the saved map to let the robot drive autonomously while avoiding dynamic obs
 ros2 launch nav2\_bringup bringup\_launch.py use\_sim\_time:=false map:=department\_map.yaml
 ```
 
-*Open RViz2. Use the **2D Pose Estimate** tool in the top toolbar to tell the robot where it is starting on the map. Then, use the **Nav2 Goal** tool to click a destination and watch it drive\!*
+Open RViz2. Use the **2D Pose Estimate** tool in the top toolbar to tell the robot where it is starting on the map. Then, use the **Nav2 Goal** tool to click a destination and watch it drive as shown in Figure 1.
+
+![Figure 1: Steps for Autonomous Navigation with Nav2](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/Nav2-Nova%20Carter.png)
+*Figure 1: Steps for Autonomous Navigation with Nav2.*
+
 
 ## **9\. Maintenance and Charging**
 
-To keep the Nova Carter P1 operating at peak performance for your department's research, regular maintenance and proper battery management are required.
+To keep the Nova Carter P1 operating at peak performance for your research, regular maintenance and proper battery management are required.
 
 ### **🔌 Charging Protocols**
 
