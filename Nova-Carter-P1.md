@@ -1,4 +1,4 @@
-# **Nova Carter P1**
+# **Autonomous Robotics Development Platform**
 
 ## **1\. Introduction to the Nova Carter P1** 
 
