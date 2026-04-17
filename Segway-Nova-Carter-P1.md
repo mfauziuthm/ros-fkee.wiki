@@ -9,7 +9,7 @@ The Segway Nova Carter P1 is a state-of-the-art Autonomous Mobile Robot (AMR) de
 * **The Brain:** Powered by the NVIDIA Jetson AGX Orin, it processes massive amounts of AI and sensor data in real-time.  
 * **The Senses:**Equipped with a 360-degree sensor suite that includes 3D LiDAR, 2D LiDAR, stereo cameras, and fisheye cameras. 
 * **The Software:** Fully integrated with ROS 2 (Robot Operating System), making it ready out of the box for mapping and navigation.  
-* **The Muscle:** Built on a reliable Segway mobility base with **2** drive motors, capable of carrying up to a 50kg payload.
+* **The Muscle:** Built on a reliable Segway mobility base with **TWO (2) Wheeled Drive** motors, capable of carrying up to a 50kg payload.
 
 ## **2\. Hardware Overview**
 
