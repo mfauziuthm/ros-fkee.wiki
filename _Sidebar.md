@@ -1,4 +1,4 @@
-## BEE41603 ROS @ FKEE-UTHM
+## **BEE41603 ROS @ FKEE-UTHM**
 ### [🏠 Course Home](Home)
 ---
 ### 📚 1. Lecture Notes
@@ -13,6 +13,6 @@
 ### 🚀 3. Group Project
 * [Capstone Project: Design and Development of a 2‑Wheeled Differential Drive Robot](Capstone-Project)
 ---
-### 4. Robot for Teaching
+### 4. Teaching Tool
 * [Robot 1: Segway Nova Carter P1](Segway-Nova-Carter-P1)
 ---
