@@ -1,23 +1,18 @@
 ## BEE41603 ROS @ FKEE-UTHM
 ### [🏠 Course Home](Home)
-
+---
 ### 📚 1. Lecture Notes
-
 * [Chapter 1: Introduction to ROS](Chapter-1)
 * [Chapter 2: Foundation](Chapter-2)
 * [Chapter 3: Basic Concepts](Chapter-3)
-
 ---
-
 ### 💻 2. Lab Activity
-
 * [Lab Activity 1: The Robotics Workstation Foundation](Lab-Activity-1)
 * [Lab Activity 2: ROS 2 Core Communication (Publish/Subscribe)](Lab-Activity-2)
-
 ---
 ### 🚀 3. Group Project
 * [Capstone Project: Design and Development of a 2‑Wheeled Differential Drive Robot](Capstone-Project)
-
 ---
 ### 4. Robot for Teaching
 * [Robot 1: Segway Nova Carter P1](Segway-Nova-Carter-P1)
+---
