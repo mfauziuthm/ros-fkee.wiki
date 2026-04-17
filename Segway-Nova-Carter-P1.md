@@ -66,14 +66,16 @@ docker run \--rm \--runtime=nvidia nvcr.io/nvidia/l4t-base:r35.3.1 echo "NVIDIA 
 ## **6\. Visualizing 3D LiDAR Data (First Test)**
 
 Verify the robot's "eyes" are working by visualizing the 3D LiDAR data. Open a terminal and run:
+1. Source the ROS 2 environment  
 ```
-\# Source the ROS 2 environment  
 source /opt/ros/humble/setup.bash
-
-\# Verify the LiDAR topic is active  
+```
+2. Verify the LiDAR topic is active  
+```
 ros2 topic list
-
-\# Launch the visualization tool  
+```
+3. Launch the visualization tool  
+```
 rviz2
 ```
 *In RViz2, change the **Fixed Frame** to `base\_link` in the left panel. Click **Add** \-\> **By topic**, and select your PointCloud2 topic (e.g., `/points\_raw`) to see the live 3D scan.*
@@ -82,28 +84,30 @@ rviz2
 
 Create a map of the department for the robot to navigate. You will need three separate terminal windows (remember to run `source /opt/ros/humble/setup.bash` in each).
 
+1. In **Terminal 1**: Launch the SLAM node  
 ```
-\# Terminal 1: Launch the SLAM node  
 ros2 launch slam\_toolbox online\_async\_launch.py
-
-\# Terminal 2: Run the teleoperation node to drive the robot manually  
+```
+2. In **Terminal 2**: Run the teleoperation node to drive the robot manually  
+```
 ros2 run teleop\_twist\_keyboard teleop\_twist\_keyboard  
-\# Drive slowly, close the loop (start/stop in the same place), and beware of glass walls.
+```
+> ⚠️ **Caution:** Drive slowly, close the loop (start/stop in the same place), and beware of glass walls.
 
-\# Terminal 3: Once mapping is complete, save the map files  
+3. In **Terminal 3**: Once mapping is complete, save the map files  
+```
 ros2 run nav2\_map\_server map\_saver\_cli \-f department\_map
 ```
 
 ## **8\. Autonomous Navigation (Nav2)**
 
-Use the saved map to let the robot drive autonomously while avoiding dynamic obstacles.
+Use the saved map to let the robot drive autonomously while avoiding dynamic obstacles. Launch the Nav2 stack with your new map:  
 
 ```
-\# Launch the Nav2 stack with your new map  
 ros2 launch nav2\_bringup bringup\_launch.py use\_sim\_time:=false map:=department\_map.yaml
 ```
 
-Open RViz2. Use the **2D Pose Estimate** tool in the top toolbar to tell the robot where it is starting on the map. Then, use the **Nav2 Goal** tool to click a destination and watch it drive as shown in Figure 1.
+Open RViz2. Use the **2D Pose Estimate** tool in the top toolbar to tell the robot where it is starting on the map. Then use the **Nav2 Goal** tool to select a destination and watch it drive, as shown in Figure 1.
 
 ![Figure 1: Steps for Autonomous Navigation with Nav2](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/Nav2-Nova%20Carter.png)
 *Figure 1: Steps for Autonomous Navigation with Nav2.*
