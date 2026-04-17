@@ -105,40 +105,7 @@ ros2 launch nav2\_bringup bringup\_launch.py use\_sim\_time:=false map:=departme
 
 *Open RViz2. Use the **2D Pose Estimate** tool in the top toolbar to tell the robot where it is starting on the map. Then, use the **Nav2 Goal** tool to click a destination and watch it drive\!*
 
-## **9\. Research Extension: Spatial & Semantic SLAM** 
-
-Moving beyond 2D mapping, researchers can use the Jetson Orin to combine 3D LiDAR data with AI-driven camera segmentation (Semantic SLAM). This allows the robot to understand *what* objects are, not just *where* they are.
-
-**Step 1: Launch Base Sensors**
-
-Ensure the camera and LiDAR drivers are publishing data.
-
-```
-ros2 launch nova\_carter\_bringup sensors.launch.py
-```
-
-**Step 2: Launch AI Segmentation (NVIDIA Isaac ROS)**
-
-Use hardware-accelerated AI to segment the camera feed (identifying chairs, people, boxes).
-
-```
-ros2 launch isaac\_ros\_unet unet\_trtexec.launch.py
-```
-
-**Step 3: Launch 3D Semantic Mapping (RTAB-Map)**
-
-Fuse the segmented images with the 3D LiDAR point cloud to build a colorful, AI-labeled 3D map.
-
-```
-ros2 launch rtabmap\_launch rtabmap.launch.py \\  
-    rtabmap\_args:="--delete\_db\_on\_start" \\  
-    depth\_topic:=/camera/depth/image\_rect\_raw \\  
-    rgb\_topic:=/unet/segmented\_image \\  
-    odom\_topic:=/odom \\  
-    visual\_odometry:=false
-```
-
-## **10\. Maintenance and Charging**
+## **9\. Maintenance and Charging**
 
 To keep the Nova Carter P1 operating at peak performance for your department's research, regular maintenance and proper battery management are required.
 
@@ -159,7 +126,7 @@ As a highly complex sensor platform, the physical hardware requires standard upk
 * **E-Stop Verification:** Before every major test session, physically press and reset every E-Stop button to verify the mechanical switches are engaging correctly, and the front LED indicator successfully flashes red.  
 * **Software Updates:** Periodically check the NVIDIA Isaac ROS and Segway repositories for driver updates and firmware patches for the Jetson AGX Orin.
 
-## **11\. References & Resources** 
+## **10\. References & Resources** 
 
 For official documentation, deep dives into the software architecture, and helpful visual guides, please refer to the following resources:
 
