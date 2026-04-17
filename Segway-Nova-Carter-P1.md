@@ -1,7 +1,7 @@
 ![Nova Carter P1 at FKEE UTHM](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/Nova%20Carter%20at%20FKEE.png)
 
 # **Autonomous Robotics Development Platform**
-> This Segway Nova Carter P1 was purchased by the Faculty of Electrical and Electronic Engineering (FKEE) and Universiti Tun Hussein Onn Malaysia (UTHM). It is permanently located at the Industrial Robotics Lab, Block G1. The robot was officially delivered and commissioned on the 20th of April 2026.
+> This Segway Nova Carter P1 was purchased by the Faculty of Electrical and Electronic Engineering (FKEE), Universiti Tun Hussein Onn Malaysia (UTHM). It is permanently located at the Industrial Robotics Lab, Block G1. The robot was officially delivered and commissioned on the 20th of April 2026.
 
 ## **1\. Introduction** 
 The Segway Nova Carter P1 is a state-of-the-art Autonomous Mobile Robot (AMR) designed for robotics research and application development.
