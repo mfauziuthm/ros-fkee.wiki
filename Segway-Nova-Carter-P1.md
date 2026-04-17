@@ -92,7 +92,13 @@ ros2 launch slam\_toolbox online\_async\_launch.py
 ```
 ros2 run teleop\_twist\_keyboard teleop\_twist\_keyboard  
 ```
-> ⚠️ **Caution:** Drive slowly, close the loop (start/stop in the same place), and beware of glass walls.
+> ⚠️ **Safety Operation Notice**  
+> Drive slowly, close the loop (start/stop in the same place), and beware of glass walls.  
+> * Glass walls are often invisible to LiDAR sensors because laser beams pass through them.  
+> * Cameras may also misinterpret reflections or glare, leading to navigation errors.  
+> * This can cause the robot to collide with the glass, risking damage to both the robot and the facility.  
+> * Always supervise autonomous runs in areas with transparent or reflective surfaces.
+
 
 3. In **Terminal 3**: Once mapping is complete, save the map files  
 ```
