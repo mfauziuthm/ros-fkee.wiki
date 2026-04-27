@@ -47,6 +47,7 @@ This course does not have a final exam. The continuous assessment is distributed
 ## 💻 2. Lab Activity
 * [Lab Activity 1: The Robotics Workstation Foundation (Dual-Boot & micro-ROS Setup)](Lab-Activity-1)
 * [Lab Activity 2: ROS 2 Core Communication (Publish/Subscribe)](Lab-Activity-2)
+* [Lab Activity 3: Advanced Communication (Services)](Lab-Activity-3)
 
 ---
 
