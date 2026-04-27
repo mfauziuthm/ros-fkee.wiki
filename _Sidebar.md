@@ -9,6 +9,7 @@
 ### 💻 2. Lab Activity
 * [Lab Activity 1: The Robotics Workstation Foundation](Lab-Activity-1)
 * [Lab Activity 2: ROS 2 Core Communication (Publish/Subscribe)](Lab-Activity-2)
+* [Lab Activity 3: Advanced Communication (Services)](Lab-Activity-3)
 ---
 ### 🚀 3. Group Project
 * [Capstone Project: Design and Development of a 2‑Wheeled Differential Drive Robot](Capstone-Project)
