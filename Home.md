@@ -41,6 +41,7 @@ This course does not have a final exam. The continuous assessment is distributed
 * [Chapter 1: Introduction to ROS](Chapter-1)
 * [Chapter 2: Foundation](Chapter-2)
 * [Chapter 3: Basic Concepts](Chapter-3)
+* [Chapter 4: TF and Simulation](Chapter-4)
 
 ---
 
