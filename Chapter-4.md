@@ -1,4 +1,4 @@
-# Robot Modeling, Transformations, and Simulation in ROS 2
+# Transformations and Simulation in ROS 2
 
 ---
 
