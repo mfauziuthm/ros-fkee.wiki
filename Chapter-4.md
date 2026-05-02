@@ -20,7 +20,18 @@ In robotics, a robot consists of multiple physical parts (e.g., chassis, wheels,
 > - **Static transform (`/tf_static`)** → for components that never move relative to each other (e.g., camera fixed to chassis).  
 > - **Dynamic transform (`/tf`)** → for moving parts (e.g., spinning wheel, robot moving relative to map).  
 
----
+### 🖼️ Figure: Coordinate Axes and Rotations
+
+Robots use a **3D coordinate system** to define positions (`xyz`) and orientations (`rpy`).
+
+![XYZ and RPY schematic](https://copilot.microsoft.com/th/id/BCO.53953188-ec7c-4735-9ed1-658922d7fa65.png)
+
+**Figure Caption:**  
+*XYZ axes represent translation — X (forward/backward), Y (left/right), Z (up/down).  
+RPY rotations represent orientation — Roll (tilt around X), Pitch (tilt around Y), Yaw (rotation around Z).  
+Together, they define how each robot component is positioned and oriented in 3D space.*
+
+
 
 ## 4.2 Unified Robot Description Format (URDF)
 
