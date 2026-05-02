@@ -5,6 +5,7 @@
 * [Chapter 1: Introduction to ROS](Chapter-1)
 * [Chapter 2: Foundation](Chapter-2)
 * [Chapter 3: Basic Concepts](Chapter-3)
+* [Chapter 4: TF and Simulation](Chapter-4)
 ---
 ### 💻 2. Lab Activity
 * [Lab Activity 1: The Robotics Workstation Foundation](Lab-Activity-1)
