@@ -116,33 +116,38 @@ Writing raw URDF can be repetitive and difficult to maintain. **Xacro** is a mac
 <xacro:wheel prefix="right" y_offset="-0.175"/>
 ```
 
-## 4.3 Simulation in Gazebo
+## 4.3 Simulation in Gazebo (Harmonic)
 
-**Gazebo** is a robust 3D physics simulator used extensively in robotics.  
-It calculates **gravity, friction, collisions, and sensor data** (like simulated LiDAR points or camera images) in real time.
+**Gazebo Harmonic** is the latest generation of the Gazebo simulator, offering improved physics, rendering, and ROS 2 integration.  
+It calculates **gravity, friction, collisions, and sensor data** (LiDAR, cameras, IMU) in real time.
 
 ---
 
-### 🔹 Bridging ROS 2 and Gazebo
+### 🔹 Bridging ROS 2 and Gazebo Harmonic
 
-To make your URDF robot move in Gazebo, you must bridge the ROS 2 network with the Gazebo simulation environment.
+To make your URDF/Xacro robot move in Gazebo Harmonic, you must bridge the ROS 2 network with the simulator.
 
 - **Spawning the Robot**  
-  - Use the `spawn_entity.py` node from the `gazebo_ros` package.  
-  - This node takes your URDF/Xacro file and injects the robot model into the Gazebo world.  
+  - Use the `create` node from the `ros_gz_sim` package.  
+  - This node takes your URDF/Xacro description and injects the robot model into the Gazebo world.
 
 - **Robot State Publisher**  
-  - A crucial ROS 2 node that reads the URDF.  
-  - Publishes **static transforms** to the TF tree, ensuring all links are correctly represented.  
+  - Reads the URDF and publishes **static transforms** to the TF tree.  
+  - Ensures all links are correctly represented in ROS 2.
 
 - **Gazebo Plugins**  
-  - XML tags added to the URDF that load specific Gazebo C++ libraries.  
+  - XML tags in the URDF load specific Gazebo C++ libraries.  
   - These plugins bridge Gazebo physics to ROS topics.  
-  - Example: A laser plugin uses Gazebo’s ray‑casting to generate data and publishes it as `sensor_msgs/LaserScan` in ROS 2.  
+  - Example: A laser plugin uses Gazebo’s ray‑casting to generate data and publishes it as `sensor_msgs/LaserScan`.
+
+---
 
 ### 🔹 Workflow Summary
 1. **Define robot model** in URDF/Xacro.  
-2. **Spawn robot** into Gazebo using `spawn_entity.py`.  
+2. **Launch Gazebo Harmonic** with an empty world:  
+   ```bash
+   gz sim empty.sdf
+   ```
 3. **Robot State Publisher** ensures transforms are published.  
 4. **Gazebo plugins** connect simulated sensors/actuators to ROS 2 topics.  
 5. **ROS 2 nodes** (e.g., teleop, SLAM, navigation) interact with the simulated robot just like with a physical robot.  
