@@ -402,7 +402,7 @@ It includes physics properties, joints, and Gazebo plugins so the robot can be s
 ### TF Tree Diagram
 
 ```mermaid
-graph TD
+    graph TD
     FOOTPRINT["base_footprint"]
     BASE["base_link"]
     LEFT["left_wheel"]
@@ -417,7 +417,6 @@ graph TD
     BASE --> LASER
 ```
 This diagram shows the hierarchy of frames:
-
 - `base_footprint` is the ground‑level reference frame.  
 - `base_link` is the chassis.  
 - Wheels, caster, and laser sensor are all children of `base_link`.
