@@ -361,10 +361,58 @@ This robot description code defines a complete two‑wheel differential drive ro
 - **cylinder_inertia**: calculates mass and inertia for cylindrical parts.  
 - Automates physics properties instead of manually entering values.
 
+
+> Why Inertia Is Important
+Inertia is the tendency of a body to resist changes in motion.  
+For simulation, each link must include:
+- **Mass** → how heavy the component is.  
+- **Moment of inertia** → how the mass is distributed relative to rotation axes.  
+
+Without inertia, Gazebo would treat links as massless shells, leading to unrealistic physics (e.g., wheels spinning without resistance or a chassis floating unnaturally).
+
+
+> Box Inertia Formula
+For rectangular components (like the chassis):
+
+$I_{xx} = \frac{m}{12}(h^2 + d^2), \quad$
+$I_{yy} = \frac{m}{12}(w^2 + d^2), \quad$
+$I_{zz} = \frac{m}{12}(w^2 + h^2)$
+
+- `m` = mass  
+- `w` = width  
+- `h` = height  
+- `d` = depth  
+
+> Cylinder Inertia Formula
+For cylindrical components (like wheels or sensors):
+
+$I_{xx} = I_{yy} = \frac{m}{12}(3r^2 + h^2), \quad$
+$I_{zz} = \frac{m}{2}r^2$
+- `m` = mass  
+- `r` = radius  
+- `h` = height/length  
+
+> Worked Examples
+
+* **Chassis (box inertia):**  
+  Mass = 5.0 kg, Width = 0.4 m, Height = 0.3 m, Depth = 0.1 m  
+  Results:  
+  - $I_{xx} = 0.0417 \, \text{kg·m}^2$  
+  - $I_{yy} = 0.0708 \, \text{kg·m}^2$  
+  - $I_{zz} = 0.1042 \, \text{kg·m}^2$
+
+* **Wheel (cylinder inertia):**  
+  Mass = 1.0 kg, Radius = 0.1 m, Height = 0.05 m  
+  Results:  
+  - $I_{xx} = I_{yy} = 0.00271 \, \text{kg·m}^2$ 
+  - $I_{zz} = 0.005 \, \text{kg·m}^2$
+
+---
+
 #### 3. Base Links
 - **base_footprint**: ground reference frame.  
 - **base_link**: main chassis, modeled as a blue box with collision geometry.  
-- **base_joint**: fixed joint connecting footprint to chassis.
+- **base_joint**: fixed joint connecting the footprint to the chassis.
 
 #### 4. Drive Wheels 🚗
 - A `wheel` macro defines geometry, collision, inertia, and a continuous joint.  
