@@ -20,7 +20,7 @@ In robotics, a robot consists of multiple physical parts (e.g., chassis, wheels,
 > - **Static transform (`/tf_static`)** → for components that never move relative to each other (e.g., camera fixed to chassis).  
 > - **Dynamic transform (`/tf`)** → for moving parts (e.g., spinning wheel, robot moving relative to map).  
 
-### 🧭 ROS Coordinate Frame Conventions ([REP 103](https://www.ros.org/reps/rep-0103.html]))
+### 🧭 ROS Coordinate Frame Conventions ([REP 103](https://www.ros.org/reps/rep-0103.html))
 
 ROS 2 adopts **SI units** and a **right‑handed coordinate system** for all frames.  
 These conventions ensure consistency across TF trees, URDF models, and Gazebo simulations.
