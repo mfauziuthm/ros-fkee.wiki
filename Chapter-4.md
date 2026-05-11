@@ -433,7 +433,7 @@ source install/setup.bash
 ```
 ---
 
-## 🚀 Part 3: Running the Simulation (The 5-Terminal Workflow)
+## 🚀 Part 3: Running the Simulation 
 
 Open 5 separate terminals. **Always run `source ~/ros2_ws/install/setup.bash` in any new terminal** before running these commands.
 
