@@ -392,6 +392,8 @@ $I_{zz} = \frac{m}{2}r^2$
 - `r` = radius  
 - `h` = height/length  
 
+![Robot Inertia Coordinate Frames](https://copilot.microsoft.com/th/id/BCO.13ab8ccd-dee4-44a5-8a35-b2550ab4f974.png)
+
 > Worked Examples
 
 * **Chassis (box inertia):**  
