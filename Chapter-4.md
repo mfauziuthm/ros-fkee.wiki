@@ -20,17 +20,31 @@ In robotics, a robot consists of multiple physical parts (e.g., chassis, wheels,
 > - **Static transform (`/tf_static`)** → for components that never move relative to each other (e.g., camera fixed to chassis).  
 > - **Dynamic transform (`/tf`)** → for moving parts (e.g., spinning wheel, robot moving relative to map).  
 
-### 🖼️ Figure: Coordinate Axes and Rotations
+### 🧭 ROS Coordinate Frame Conventions ([REP 103](https://www.ros.org/reps/rep-0103.html]))
 
-Robots use a **3D coordinate system** to define positions (`xyz`) and orientations (`rpy`).
+ROS 2 adopts **SI units** and a **right‑handed coordinate system** for all frames.  
+These conventions ensure consistency across TF trees, URDF models, and Gazebo simulations.
 
-![XYZ and RPY schematic](https://copilot.microsoft.com/th/id/BCO.53953188-ec7c-4735-9ed1-658922d7fa65.png)
+| Frame Type       | Axis Orientation                  | Typical Use             | Notes                          |
+|------------------|-----------------------------------|-------------------------|--------------------------------|
+| **Body‑fixed**   | **X → forward**, **Y → left**, **Z → up** | Mobile robots, manipulators | Standard ROS 2 convention for physical bodies |
+| **Geographic (ENU)** | **X → east**, **Y → north**, **Z → up** | Mapping, localization   | Used for short‑range Cartesian coordinates |
+| **Optical frames** | **Z → forward**, **X → right**, **Y → down** | Cameras, depth sensors | Marked with `_optical` suffix |
+| **NED frames**   | **X → north**, **Y → east**, **Z → down** | Aerial, marine systems  | Marked with `_ned` suffix |
 
-**Figure Caption:**  
-*XYZ axes represent translation — X (forward/backward), Y (left/right), Z (up/down).  
-RPY rotations represent orientation — Roll (tilt around X), Pitch (tilt around Y), Yaw (rotation around Z).  
-Together, they define how each robot component is positioned and oriented in 3D space.*
+#### 🔄 Rotation Representation
+- **Roll** → rotation about X  
+- **Pitch** → rotation about Y  
+- **Yaw** → rotation about Z  
 
+Yaw increases **counter‑clockwise** when viewed from above; in ENU, zero yaw points **east**.
+
+#### 📐 Units and Chirality
+- All measurements use **SI units** (meters, kilograms, seconds, radians).  
+- All coordinate systems are **right‑handed** — curl fingers from X to Y, thumb points along Z (up).  
+- Hardware drivers must transform data before publishing to standard ROS messages.
+
+---
 
 
 ## 4.2 Unified Robot Description Format (URDF)
