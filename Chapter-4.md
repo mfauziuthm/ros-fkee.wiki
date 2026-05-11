@@ -347,13 +347,92 @@ Create a file named `my_2wd_robot.urdf.xacro` inside the `urdf` folder and paste
 </robot>
 ```
 
-Build the package so ROS 2 can find it:
+### Robot Description: my_2wd_robot
+
+This robot description code defines a complete two‑wheel differential drive robot with physics, visuals, and sensors for **Gazebo Harmonic** and **ROS 2 integration**. Let’s walk through it step by step:
+
+#### 1. Header and Robot Declaration
+- Declares XML version.  
+- Sets up the Xacro namespace.  
+- Names the robot **my_2wd_robot**.
+
+#### 2. Inertia Macros ⚙️
+- **box_inertia**: calculates mass and inertia for rectangular parts.  
+- **cylinder_inertia**: calculates mass and inertia for cylindrical parts.  
+- Automates physics properties instead of manually entering values.
+
+#### 3. Base Links
+- **base_footprint**: ground reference frame.  
+- **base_link**: main chassis, modeled as a blue box with collision geometry.  
+- **base_joint**: fixed joint connecting footprint to chassis.
+
+#### 4. Drive Wheels 🚗
+- A `wheel` macro defines geometry, collision, inertia, and a continuous joint.  
+- Instantiated twice for **left** and **right** wheels, positioned symmetrically.  
+- Continuous joints allow rotation around the Z‑axis, enabling movement.
+
+#### 5. Caster Wheel ⚪
+- Small spherical wheel at the rear for stability.  
+- Attached with a fixed joint to the chassis.  
+- Provides balance but does not drive the robot.
+
+#### 6. Laser Sensor 🔴
+- Cylindrical link representing a LiDAR sensor.  
+- Mounted on the chassis with a fixed joint.  
+- Adds sensing capability for navigation and mapping.
+
+#### 7. Gazebo Plugins 🧩
+- **Sensors plugin**: enables rendering and sensor simulation.  
+- **DiffDrive plugin**: connects wheel joints to `/cmd_vel`, publishes odometry to `/odom`.  
+- **JointStatePublisher plugin**: publishes wheel joint states to `/joint_states`.
+
+#### 8. LiDAR Sensor Configuration 🌐
+- GPU‑accelerated LiDAR attached to `laser_frame`.  
+- Publishes scans to `/scan`.  
+- Configured with:
+  - 640 samples across 360°  
+  - Range: 0.08 m → 10 m  
+  - Update rate: 10 Hz  
+- Visualized in Gazebo for debugging and teaching.
+
+#### ✅ Result
+This URDF/Xacro file defines a robot with a chassis, two drive wheels, a caster wheel, and a LiDAR sensor.  
+It includes physics properties, joints, and Gazebo plugins so the robot can be simulated in **Gazebo Harmonic** and controlled via **ROS 2**.
+
+### TF Tree Diagram
+
+```mermaid
+graph TD
+    FOOTPRINT["base_footprint"]
+    BASE["base_link"]
+    LEFT["left_wheel"]
+    RIGHT["right_wheel"]
+    CASTER["caster_wheel"]
+    LASER["laser_frame"]
+
+    FOOTPRINT --> BASE
+    BASE --> LEFT
+    BASE --> RIGHT
+    BASE --> CASTER
+    BASE --> LASER
+```
+This diagram shows the hierarchy of frames:
+
+- `base_footprint` is the ground‑level reference frame.  
+- `base_link` is the chassis.  
+- Wheels, caster, and laser sensor are all children of `base_link`.
+- The DiffDrive plugin publishes odometry (`/odom`) as a topic, but it does not create an `odom` link in the URDF. Instead, it reports motion relative to `base_footprint`.
+
+---
+
+### Build the package
 
 ```
 cd ~/ros2_ws
 colcon build
 source install/setup.bash
 ```
+---
 
 ## 🚀 Part 3: Running the Simulation (The 5-Terminal Workflow)
 
