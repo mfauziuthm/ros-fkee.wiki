@@ -1069,7 +1069,7 @@ Launch files are the backbone of robot deployment. A standard differential drive
 ### Applied Example 🏗️
 
 #### 1. Creating the Launch File (`robot_bringup.launch.py`)
-Imagine we want to start our `temp_sensor` and `temp_display` nodes from Section 3.5 at the exact same time. We create a `launch` folder inside our package and add this script:
+Imagine we want to start our `temp_sensor` and `temp_display` nodes from Section 3.5 at the exact same time. We create a `launch` folder inside our package ('node_temp_py') and create a file 'robot_bringup.launch.py' with adding this script:
 
 ```python
 from launch import LaunchDescription
@@ -1116,7 +1116,7 @@ setup(
         ('share/' + package_name, ['package.xml']),
         
         # --- ADD THIS LINE TO INSTALL LAUNCH FILES ---
-        (os.path.join('share', package_name, 'launch'), glob(os.path.join('launch', '*launch.[pxy][yma]*')))
+        (os.path.join('share', package_name, 'launch'), glob(os.path.join('launch', 'robot_bringup.launch.py')))
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -1136,22 +1136,11 @@ setup(
 #### 🛠️ How to Test the Launch File
 1. Make sure your `robot_bringup.launch.py` is saved inside a `launch/` folder in your package.
 2. Rebuild your workspace so the new launch file configuration is installed: 
-   `colcon build --packages-select my_node_py`
+   `colcon build --packages-select node_temp_py`
 3. Source your workspace to refresh your environment: 
    `source install/setup.bash`
 4. Boot up the entire system with one single command: 
-   `ros2 launch my_node_py robot_bringup.launch.py`
+   `ros2 launch node_temp_py robot_bringup.launch.py`
 
 Both the sensor node and the display node will start instantly, and you will see the publisher broadcasting and the subscriber receiving data simultaneously in the exact same terminal window!
 
-### Further Reading
-
-Once you are comfortable with the fundamentals, explore these advanced Jazzy tutorials to deepen your understanding:
-
-- **[Launch Files](https://docs.ros.org/en/jazzy/Tutorials/Launch-Files.html)** – Automate the startup of multiple nodes and configurations.  
-- **[Lifecycle Nodes](https://docs.ros.org/en/jazzy/Tutorials/Lifecycle.html)** – Learn how to manage node states for robust systems.  
-- **[Quality of Service (QoS)](https://docs.ros.org/en/jazzy/Tutorials/Quality-of-Service.html)** – Control communication reliability and performance across publishers and subscribers.  
-- **[Parameters](https://docs.ros.org/en/jazzy/Tutorials/Parameters.html)** – Advanced parameter usage and dynamic updates.  
-- **[Actions](https://docs.ros.org/en/jazzy/Tutorials/Actions.html)** – Dive deeper into long‑running tasks with feedback and results.  
-
-These resources will help you transition from **basic package creation and communication** into **scalable, production‑ready ROS 2 systems**.
