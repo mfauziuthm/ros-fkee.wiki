@@ -1,4 +1,4 @@
-# Transformations and Simulation in ROS 2
+# Transformations and Simulation
 
 ---
 
