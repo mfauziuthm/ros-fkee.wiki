@@ -237,7 +237,7 @@ def generate_launch_description():
 2. **(1 Mark)** What is the specific function of the `robot_state_publisher` node in relation to the TF (Transform) tree? If this node crashes, what happens to your RViz visualization? 
 
 
-3. **(1 Mark)** Suppose your robot chassis (`base_link`) is a box with dimensions L=0.4m, W=0.3m, and H=0.1m. If you want to place a wheel exactly on the right-side edge, centered lengthwise, what would the xyz coordinate values be for the joint's `<origin>` tag? 
+3. **(1 Mark)** Suppose your robot chassis (`base_link`) is a box with dimensions L=0.2m, W=0.1m, and H=0.04m. If you want to place a wheel exactly on the right-side edge, centered lengthwise, what would the xyz coordinate values be for the joint's `<origin>` tag? 
 
 ---
 
@@ -245,6 +245,6 @@ def generate_launch_description():
 
 **Instructions:** Assessed via instructor observation during the lab session. 
 
-* Professional Ethics & Organization:** The URDF XML structure is properly indented and uses logical naming conventions. 
+* **Professional Ethics & Organization:** The URDF XML structure is properly indented and uses logical naming conventions. 
 
-* Troubleshooting:** The student systematically troubleshoots any RViz TF tree warnings without frustration.  This includes understanding visual illusions (e.g., featureless cylinders spinning) and verifying movement using the TF axis displays.
+* **Troubleshooting:** The student systematically troubleshoots any RViz TF tree warnings without frustration.  This includes understanding visual illusions (e.g., featureless cylinders spinning) and verifying movement using the TF axis displays.
