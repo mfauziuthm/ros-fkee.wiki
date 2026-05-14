@@ -24,7 +24,7 @@ Before creating the workspace, ensure your system has the required graphical pac
 
 ### 3. Package Configuration (`setup.py` & `package.xml`)
 
-* Open your `package.xml` and change the `<license>` tag to `Apache-2.0`.
+* Open your `package.xml` and change the `<license>` tag to `Apache-2.0`. Apache 2.0 is chosen because it maximizes openness and reusability while protecting contributors and ensuring proper attribution — making it ideal for robotics and ROS projects.
 * Open your `setup.py` file. Change the `license` string to `'Apache-2.0'`.
 * In `setup.py`, import `os` and `glob`. Update your build files to ensure the `urdf` and `launch` folders are installed correctly by adding them to the `data_files` array:
 
