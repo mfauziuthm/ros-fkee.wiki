@@ -35,36 +35,127 @@ Before creating the workspace, ensure your system has the required graphical pac
 
 ```
 
-### 4. Writing the URDF & Robot Specifications 
+### 4. Writing the URDF & Robot Specifications
 
-Create a `urdf` directory inside your package and write a file named `diff_bot.urdf`. Construct a 2-wheeled differential drive robot using primitive shapes:
+Inside your `urdf` directory, write a file named `diff_bot.urdf`. You will construct a 2-wheeled differential drive robot using primitive shapes. ROS 2 uses the metric system, so all dimensions are in meters and rotations are in radians.
 
-* `base_link`**: A box representing the robot chassis.  (Dimensions: Length=0.4m, Width=0.3m, Height=0.1m)
+**Robot Physical Specifications:**
 
-* `left_wheel` & `right_wheel**`: Two cylinders connected to the chassis using continuous joints. Accurately calculate the xyz origin offsets.  (Dimensions: Radius=0.1m, Length=0.05m)
+* **Chassis (`base_link`):** A box representing the robot chassis. The dimensions are Length (x) = 0.4m, Width (y) = 0.3m, and Height (z) = 0.1m.
+* **Drive Wheels (`left_wheel` & `right_wheel`):** Two cylinders connected to the chassis using continuous joints. Dimensions: Radius = 0.1m, Length (thickness) = 0.05m.
+* **Caster Wheel (`caster_wheel`):** A sphere attached to the bottom of the chassis using a fixed joint to provide balance. Dimensions: Radius = 0.05m.
+* **LiDAR Sensor (`lidar_link`):** A small cylinder placed on top of the chassis using a fixed joint. Dimensions: Radius = 0.05m, Length = 0.05m.
 
-* `caster_wheel`**: A sphere attached to the bottom of the chassis using a fixed joint to provide balance.  (Dimensions: Radius=0.05m)
- 
-* `lidar_link`**: A small cylinder placed on top of the chassis using a fixed joint.  (Dimensions: Radius=0.05m, Length=0.05m)
-
-**`urdf/diff_bot.urdf`**:
+#### Step 4.1: Define the Robot and Chassis (Base Link)
+Begin your URDF file by declaring the XML version and the `<robot>` tag. Then, define the `base_link` using a `<box>` geometry.
 
 ```xml
 <?xml version="1.0"?>
 <robot name="diff_bot">
-  <!-- Base link: main chassis of the robot -->
 
-  <!-- Left wheel link -->
-  <!-- Joint connecting left wheel to base -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size=" ? "/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0 0 1 1"/>
+      </material>
+    </visual>
+  </link>
 
-  <!-- Right wheel link -->
-  <!-- Joint connecting right wheel to base -->
+```
 
-  <!-- Caster wheel link (fixed for stability) -->
-  <!-- Joint fixing caster wheel to base -->
+#### Step 4.2: Add the Drive Wheels 
+You must accurately calculate the `xyz` offsets of the wheel origins to attach the wheels to the chassis.
 
-  <!-- LiDAR sensor link -->
-  <!-- Joint fixing LiDAR to base -->
+* **Visual Rotation:** A cylinder in ROS stands upright on the Z-axis by default. To make it a wheel, you must rotate its visual geometry 90 degrees (1.5708 radians) around the X-axis (`rpy="1.5708 0 0"`).
+* **Joint Placement:** The chassis width is 0.3m. To place the wheel exactly on the edge, the Y-offset is half the width (0.15m) plus half the wheel thickness (0.025m), resulting in `y = ±0.175m`.
+
+```xml
+  <link name="left_wheel">
+    <visual>
+      <origin rpy=" ? " xyz="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.05"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="left_wheel_joint" type=" ? ">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz=" ? " rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="right_wheel">
+    <visual>
+      <origin rpy=" ? " xyz="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.05"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz=" ? " rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+```
+
+#### Step 4.3: Add the Caster Wheel 
+
+The caster wheel prevents the robot from tipping over. It needs to be positioned at the front of the chassis (`x = 0.15m`) and drop down just enough to touch the ground (`z = -0.05m`).
+
+```xml
+  <link name="caster_wheel">
+    <visual>
+      <geometry>
+        <sphere radius="0.05"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.5 0.5 0.5 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="caster_wheel_joint" type=" ? ">
+    <parent link="base_link"/>
+    <child link="caster_wheel"/>
+    <origin xyz=" ? " rpy="0 0 0"/>
+  </joint>
+
+```
+
+#### Step 4.4: Add the LiDAR Sensor
+
+Finally, place the LiDAR sensor on top of the chassis. Move it slightly forward (`x = 0.1m`) and sit it on top of the 0.1m tall chassis (`z = 0.05m` for half the chassis height + `0.025m` for half the sensor height = `0.075m`).
+
+```xml
+  <link name="lidar_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.05"/>
+      </geometry>
+      <material name="red">
+        <color rgba="1 0 0 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="lidar_joint" type=" ? ">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz=" ? " rpy="0 0 0"/>
+  </joint>
 
 </robot>
 
