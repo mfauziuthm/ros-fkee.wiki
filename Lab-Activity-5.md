@@ -1,0 +1,59 @@
+# 🔬 Simulation Environments, Teleoperation & Open-Loop Control
+
+**🎯 Objective** To integrate a robot model into a simulation environment, configure component interfaces, implement teleoperation control, and execute basic time-based autonomous movement.
+
+* * * * *
+
+## 🛠️ Part A: Psychomotor Tasks (5 Marks)
+
+*Instructor Observation: Students must successfully demonstrate the working system to the instructor to receive full marks.*
+
+1.  **Workspace Setup:** Create a package named `lab5_simulation`. Copy your `diff_bot.urdf` from Lab 4 into this package. Include dependencies for `ros_gz_sim`, `ros_gz_bridge`, `teleop_twist_keyboard`, and `rclpy` (or `rclcpp`).
+
+2.  **Adding Gazebo Plugins:** Modify `diff_bot.urdf` to make it compatible with Gazebo Harmonic. Add the `gz-sim-diff-drive-system` plugin, mapping it to your continuous joints. Add a GPU LiDAR plugin to your `lidar_link`.
+
+3.  **The Simulation Launch File:** Create `gazebo_sim.launch.py`. This script must launch an empty Gazebo Harmonic world and spawn your URDF model into it.
+
+4.  **The Communication Bridge:** Run the `ros_gz_bridge` node. *Crucial Step:* You must configure the bridge to translate `/cmd_vel` (to drive), `/scan` (LiDAR data), and `/odom` (wheel odometry) between ROS 2 and Gazebo. *Note: `/scan` and `/odom` are strictly required for Lab 6.*
+
+5.  **Execution & Teleoperation:**
+
+    -   Launch your simulation.
+
+    -   Open a new terminal and run `ros2 run teleop_twist_keyboard teleop_twist_keyboard`.
+
+    -   *Demonstration 1:* Drive the differential drive robot around the Gazebo Harmonic environment using your keyboard.
+
+6.  **Time-Based Autonomous Control (New):**
+
+    -   Write a simple ROS 2 publisher node (Python or C++) named `timed_mover`.
+
+    -   Program the node to publish `geometry_msgs/msg/Twist` messages to the `/cmd_vel` topic using a timer or sleep functions to execute a specific sequence: drive forward for exactly 3 seconds, stop for 1 second, rotate in place for 2 seconds, and then stop completely.
+
+    -   *Demonstration 2:* Launch the simulation and run your `timed_mover` node to show the robot moving autonomously without keyboard input.
+
+* * * * *
+
+## 🧠 Part B: Cognitive Assessment (3 Marks)
+
+*Students must answer the following questions in their lab report.*
+
+1.  **(1 Mark)** Explain the specific purpose of the `ros_gz_bridge` package. Why can't your ROS 2 teleoperation node communicate directly with Gazebo Harmonic without it?
+
+2.  **(1 Mark)** The keyboard node and your custom script both publish a `geometry_msgs/msg/Twist` message. What are the two primary vector components contained within a `Twist` message, and which specific axes are used to move and turn a standard ground robot?
+
+3.  **(1 Mark)** In Step 6, you programmed the robot to move using strictly time-based commands (open-loop control). Explain one major limitation of this approach in the real world. Why might the robot fail to travel the exact intended distance or angle?
+
+* * * * *
+
+## 🤝 Part C: Affective Assessment (1 Mark)
+
+*Assessed via instructor observation during the lab session.*
+
+-   **Professional Ethics, Organization & Understanding:**
+
+    -   **Workspace Hygiene:** The ROS 2 workspace and packages are neatly organized, with appropriately named files and clean build directories.
+
+    -   **Code Quality:** The `timed_mover` code is cleanly formatted, uses appropriate variable names, and includes basic comments explaining the timing logic.
+
+    -   **Accountability:** The student can articulate exactly *how* their code works when questioned by the instructor, proving they did not blindly copy the solution. They demonstrate patience and a systematic approach to troubleshooting bridge or plugin errors.
