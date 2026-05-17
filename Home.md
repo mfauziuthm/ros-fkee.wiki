@@ -50,6 +50,7 @@ This course does not have a final exam. The continuous assessment is distributed
 * [Lab Activity 2: ROS 2 Core Communication (Publish/Subscribe)](Lab-Activity-2)
 * [Lab Activity 3: Advanced Communication (Services)](Lab-Activity-3)
 * [Lab Activity 4: Robot Architecture & Transforms (URDF & Launch)](Lab-Activity-4)
+* [Lab Activity 5: Teleoperation & Open Loop Control](Lab-Activity-5)
 
 ---
 
