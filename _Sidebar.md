@@ -12,6 +12,7 @@
 * [Lab Activity 2: ROS 2 Core Communication (Publish/Subscribe)](Lab-Activity-2)
 * [Lab Activity 3: Advanced Communication (Services)](Lab-Activity-3)
 * [Lab Activity 4: Robot Architecture & Transforms](Lab-Activity-4)
+* [Lab Activity 5: Teleoperation & Open Loop Control](Lab-Activity-5)
 ---
 ### 🚀 3. Group Project
 * [Capstone Project: Design and Development of a 2‑Wheeled Differential Drive Robot](Capstone-Project)
