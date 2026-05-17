@@ -1,4 +1,4 @@
-# 🔬 Simulation Environments, Teleoperation & Open-Loop Control
+# 🔬 Teleoperation & Open-Loop Control Simulation
 
 **🎯 Objective** To integrate a robot model into a simulation environment, configure component interfaces, implement teleoperation control, and execute basic time-based autonomous movement.
 
@@ -10,7 +10,7 @@
 
 1.  **Workspace Setup:** Create a package named `lab5_simulation`. Copy your `diff_bot.urdf` from Lab 4 into this package. Include dependencies for `ros_gz_sim`, `ros_gz_bridge`, `teleop_twist_keyboard`, and `rclpy` (or `rclcpp`).
 
-2.  **Adding Gazebo Plugins:** Modify `diff_bot.urdf` to make it compatible with Gazebo Harmonic. Add the `gz-sim-diff-drive-system` plugin, mapping it to your continuous joints. Add a GPU LiDAR plugin to your `lidar_link`.
+2.  **Adding Gazebo Plugins:** Modify `diff_bot.urdf` to make it compatible with Gazebo Harmonic. Add the `gz-sim-diff-drive-system` plugin and map it to your continuous joints. Add a GPU LiDAR plugin to your `lidar_link`.
 
 3.  **The Simulation Launch File:** Create `gazebo_sim.launch.py`. This script must launch an empty Gazebo Harmonic world and spawn your URDF model into it.
 
