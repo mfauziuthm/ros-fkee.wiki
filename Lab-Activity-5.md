@@ -10,9 +10,9 @@
 
 *Instructor Observation: Students must successfully demonstrate the working system to the instructor to receive full marks.*
 
-1.  **Workspace Setup:** Create a package named `lab5_simulation`. Copy your `diff_bot.urdf` from Lab 4 into this package. Include dependencies for `ros_gz_sim`, `ros_gz_bridge`, `teleop_twist_keyboard`, and `rclpy` (or `rclcpp`).
+1.  **Workspace Setup:** Create a package named `lab5_simulation`. Include dependencies for `ros_gz_sim`, `ros_gz_bridge`, `teleop_twist_keyboard`, and `rclpy` (or `rclcpp`). Copy your `diff_bot.urdf` from Lab Activity 4 into this package. 
 
-2.  **Adding Physics Properties (Crucial for Gazebo):** The URDF built in Lab 4 only contains visual geometries, which is why it will not spawn in Gazebo. You must update the robot description with physical properties:
+2.  **Adding Physics Properties (Crucial for Gazebo):** The URDF built in the Lab Activity 4 only contains visual geometries, which is why it will not spawn in Gazebo. You must update the robot description with physical properties:
 
     -   **Convert to Xacro:** Rename your file to `diff_bot.urdf.xacro` to utilize the Xacro inertia macros provided in Lecture Note Chapter 4.
 
