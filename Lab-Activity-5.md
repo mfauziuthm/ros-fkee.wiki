@@ -16,7 +16,7 @@
 
     -   **Convert to Xacro:** Rename your file to `diff_bot.urdf.xacro` to utilize the Xacro inertia macros provided in Lecture Note Chapter 4.
 
-    -   **Add Collision & Inertia:** Refer to Chapter 4 to add `<collision>` and `<inertial>` tags to **every link**. *Note: Without mass and inertia, the Gazebo physics engine will ignore the robot.* Use the specifications provided in the table below toconfigure your model:
+    -   **Add Collision & Inertia:** Refer to Chapter 4 to add `<collision>` and `<inertial>` tags to **every link**. *Note: Without mass and inertia, the Gazebo physics engine will ignore the robot.* Use the specifications provided in the table below to configure your model:
 
 | Component        | Geometry / Type | Dimensions (m)              | Mass (kg) | Joint Type & Position (xyz)   | Additional Properties                                                                 |
 |------------------|-----------------|-----------------------------|-----------|-------------------------------|--------------------------------------------------------------------------------------|
