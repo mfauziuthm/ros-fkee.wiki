@@ -26,7 +26,7 @@
 
 4.  **The Simulation Launch File:** Create `gazebo_sim.launch.py`. This script must process your Xacro file using `robot_state_publisher`, launch an empty Gazebo Harmonic world, and spawn your URDF model into it using the `create` node from `ros_gz_sim`.
 
-5.  **The Communication Bridge:** Run the `ros_gz_bridge` node. *Crucial Step:* You must configure the bridge to translate `/cmd_vel` (to drive), `/scan` (LiDAR data), and `/odom` (wheel odometry) between ROS 2 and Gazebo. *Note: `/scan` and `/odom` are strictly required for Lab 6.*
+5.  **The Communication Bridge:** Run the `ros_gz_bridge` node. *Crucial Step:* You must configure the bridge to translate `/cmd_vel` (to drive), `/scan` (LiDAR data), and `/odom` (wheel odometry) between ROS 2 and Gazebo. *Note: `/scan` and `/odom` are strictly required for Lab Activity 6.*
 
 6.  **Execution & Teleoperation:**
 
