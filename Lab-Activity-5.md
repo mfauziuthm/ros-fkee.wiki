@@ -1,22 +1,34 @@
-# 🔬 Teleoperation & Open-Loop Control Simulation
+🔬 Teleoperation & Open-Loop Control Simulation
+===============================================
 
 **🎯 Objective** To integrate a robot model into a simulation environment, configure component interfaces, implement teleoperation control, and execute basic time-based autonomous movement.
 
 * * * * *
 
-## 🛠️ Part A: Psychomotor Tasks (5 Marks)
+🛠️ Part A: Psychomotor Tasks (5 Marks)
+---------------------------------------
 
 *Instructor Observation: Students must successfully demonstrate the working system to the instructor to receive full marks.*
 
 1.  **Workspace Setup:** Create a package named `lab5_simulation`. Copy your `diff_bot.urdf` from Lab 4 into this package. Include dependencies for `ros_gz_sim`, `ros_gz_bridge`, `teleop_twist_keyboard`, and `rclpy` (or `rclcpp`).
 
-2.  **Adding Gazebo Plugins:** Modify `diff_bot.urdf` to make it compatible with Gazebo Harmonic. Add the `gz-sim-diff-drive-system` plugin and map it to your continuous joints. Add a GPU LiDAR plugin to your `lidar_link`.
+2.  **Adding Physics Properties (Crucial for Gazebo):** The URDF built in Lab 4 only contains visual geometries, which is why it will not spawn in Gazebo. You must update the robot description with physical properties:
 
-3.  **The Simulation Launch File:** Create `gazebo_sim.launch.py`. This script must launch an empty Gazebo Harmonic world and spawn your URDF model into it.
+    -   **Convert to Xacro:** Rename your file to `diff_bot.urdf.xacro` to utilize the Xacro inertia macros provided in Lecture Note Chapter 4.
 
-4.  **The Communication Bridge:** Run the `ros_gz_bridge` node. *Crucial Step:* You must configure the bridge to translate `/cmd_vel` (to drive), `/scan` (LiDAR data), and `/odom` (wheel odometry) between ROS 2 and Gazebo. *Note: `/scan` and `/odom` are strictly required for Lab 6.*
+    -   **Add Collision & Inertia:** Refer to Chapter 4 to add `<collision>` and `<inertial>` tags to **every link** (`base_link`, `left_wheel`, `right_wheel`, `caster_wheel`, `lidar_link`). *Note: Without mass and inertia, the Gazebo physics engine will ignore the robot.*
 
-5.  **Execution & Teleoperation:**
+3.  **Adding Gazebo Plugins:** Modify your updated Xacro file to make it compatible with Gazebo Harmonic.
+
+    -   Add the `gz-sim-diff-drive-system` plugin and map it to your continuous wheel joints.
+
+    -   Add a GPU LiDAR plugin to your `lidar_link`.
+
+4.  **The Simulation Launch File:** Create `gazebo_sim.launch.py`. This script must process your Xacro file using `robot_state_publisher`, launch an empty Gazebo Harmonic world, and spawn your URDF model into it using the `create` node from `ros_gz_sim`.
+
+5.  **The Communication Bridge:** Run the `ros_gz_bridge` node. *Crucial Step:* You must configure the bridge to translate `/cmd_vel` (to drive), `/scan` (LiDAR data), and `/odom` (wheel odometry) between ROS 2 and Gazebo. *Note: `/scan` and `/odom` are strictly required for Lab 6.*
+
+6.  **Execution & Teleoperation:**
 
     -   Launch your simulation.
 
@@ -24,7 +36,7 @@
 
     -   *Demonstration 1:* Drive the differential drive robot around the Gazebo Harmonic environment using your keyboard.
 
-6.  **Time-Based Autonomous Control (New):**
+7.  **Time-Based Autonomous Control (New):**
 
     -   Write a simple ROS 2 publisher node (Python or C++) named `timed_mover`.
 
@@ -34,19 +46,21 @@
 
 * * * * *
 
-## 🧠 Part B: Cognitive Assessment (3 Marks)
+🧠 Part B: Cognitive Assessment (3 Marks)
+-----------------------------------------
 
 *Students must answer the following questions in their lab report.*
 
-1.  **(1 Mark)** Explain the specific purpose of the `ros_gz_bridge` package. Why can't your ROS 2 teleoperation node communicate directly with Gazebo Harmonic without it?
+1.  **(1 Mark)** Explain the specific purposeof the `ros_gz_bridge` package. Why can't your ROS 2 teleoperation node communicate directly with Gazebo Harmonic without it?
 
 2.  **(1 Mark)** The keyboard node and your custom script both publish a `geometry_msgs/msg/Twist` message. What are the two primary vector components contained within a `Twist` message, and which specific axes are used to move and turn a standard ground robot?
 
-3.  **(1 Mark)** In Step 6, you programmed the robot to move using strictly time-based commands (open-loop control). Explain one major limitation of this approach in the real world. Why might the robot fail to travel the exact intended distance or angle?
+3.  **(1 Mark)** In Step 7, you programmed the robot to move using strictly time-based commands (open-loop control). Explain one major limitation of this approach in the real world. Why might the robot fail to travel the exact intended distance or angle?
 
 * * * * *
 
-## 🤝 Part C: Affective Assessment (1 Mark)
+🤝 Part C: Affective Assessment (1 Mark)
+----------------------------------------
 
 *Assessed via instructor observation during the lab session.*
 
@@ -54,6 +68,6 @@
 
     -   **Workspace Hygiene:** The ROS 2 workspace and packages are neatly organized, with appropriately named files and clean build directories.
 
-    -   **Code Quality:** The `timed_mover` code is cleanly formatted, uses appropriate variable names, and includes basic comments explaining the timing logic.
+    -   **Code Quality:** The `timed_mover` codeis cleanly formatted, uses appropriate variable names, and includes basic comments explaining the timing logic.
 
     -   **Accountability:** The student can articulate exactly *how* their code works when questioned by the instructor, proving they did not blindly copy the solution. They demonstrate patience and a systematic approach to troubleshooting bridge or plugin errors.
