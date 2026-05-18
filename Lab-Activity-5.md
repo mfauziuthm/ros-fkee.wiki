@@ -54,7 +54,28 @@
 > * **Safe Robot Spawning:** When configuring the `create` node from `ros_gz_sim`, use the argument `['-topic', 'robot_description']` to command Gazebo to read the URDF directly from the RSP. Crucially, include the argument `['-z', '0.1']`. This spawns your robot **0.1 meters above the ground**, preventing the wheels from clipping into the floor upon initialization.
 
 
-5.  **The Communication Bridge:** Run the `ros_gz_bridge` node. *Crucial Step:* You must configure the bridge to translate `/cmd_vel` (to drive), `/scan` (LiDAR data), and `/odom` (wheel odometry) between ROS 2 and Gazebo. *Note: `/scan` and `/odom` are strictly required for Lab Activity 6.*
+5.  **Package Configuration & The Communication Bridge:** 
+
+* **Configure `setup.py`:** 
+Before building your package with `colcon build`, you must update `setup.py` so ROS 2 knows where to find your new URDF and launch files.
+
+> [!IMPORTANT] 
+> **Updating `data_files` in `setup.py`:** Make sure to import `os` and `glob` at the top of your `setup.py` file, then append the paths for your `launch` and `urdf` directories into the `data_files` list like so:
+
+ ```python
+ import os
+ from glob import glob
+ # ... inside setup() ...
+ data_files=[
+     ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
+     ('share/' + package_name, ['package.xml']),
+     (os.path.join('share', package_name, 'launch'), glob(os.path.join('launch', '*launch.[pxy][yma]*'))),
+     (os.path.join('share', package_name, 'urdf'), glob(os.path.join('urdf', '*.xacro'))),
+ ],
+ ```
+
+* **Configure the Bridge:** 
+Prepare to run the `ros_gz_bridge` node. *Crucial Step:* You must configure the bridge to translate `/cmd_vel` (to drive), `/scan` (LiDAR data), and `/odom` (wheel odometry) between ROS 2 and Gazebo. *Note: `/scan` and `/odom` are strictly required for Lab Activity 6.*
 
 6.  **Execution & Teleoperation:**
 
