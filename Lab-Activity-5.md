@@ -73,6 +73,15 @@ Before building your package with `colcon build`, you must update `setup.py` so 
      (os.path.join('share', package_name, 'urdf'), glob(os.path.join('urdf', '*.xacro'))),
  ],
  ```
+> **entry_points:** To ensure the `timed_mover` Python node you will create in Step 7 can be executed via the ros2 run command, register it under console_scripts:
+
+```python
+entry_points={
+    'console_scripts': [
+        'timed_mover = lab5_simulation.timed_mover:main',
+    ],
+},
+```
 
 * **Configure the Bridge:** 
 Prepare to run the `ros_gz_bridge` node. *Crucial Step:* You must configure the bridge to translate `/cmd_vel` (to drive), `/scan` (LiDAR data), and `/odom` (wheel odometry) between ROS 2 and Gazebo. *Note: `/scan` and `/odom` are strictly required for Lab Activity 6.*
