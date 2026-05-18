@@ -98,9 +98,19 @@ Prepare to run the `ros_gz_bridge` node. *Crucial Step:* You must configure the 
 
     -   Write a simple ROS 2 publisher node (Python or C++) named `timed_mover`.
 
-    -   Program the node to publish `geometry_msgs/msg/Twist` messages to the `/cmd_vel` topic using a timeror sleep functions to execute a specific sequence: drive forward for exactly 3 seconds, stop for 1 second, rotate in place for 2 seconds, and then stop completely.
+    -   Program the node to publish `geometry_msgs/msg/Twist` messages to the `/cmd_vel` topic using a sequence of states (e.g., move forward for 5 seconds, turn for 1.5 seconds, and repeat or stop).
 
     -   *Demonstration 2:* Launch the simulation and run your `timed_mover` node to show the robot moving autonomously without keyboard input.
+
+> [!TIP] 
+> **In `timed_mover` Node:**
+>
+> -   **Non-blocking State Machine:** Avoid using `time.sleep()`, as it freezes your ROS 2 node and prevents it from handling callbacks. Instead, use a high-frequency timer (e.g., `self.create_timer(0.1, self.timer_callback)`). Inside the callback, use a variable like `self.current_state` (e.g., "FORWARD", "TURN") to track what the robot should be doing at that exact moment.
+>
+> -   **Time Tracking:** Import Python's `time` module. Record the start time of the current state (`self.state_start_time = time.time()`). During each timer callback, calculate `elapsed_time = time.time() - self.state_start_time`. When the elapsed time exceeds your desired duration, switch to the next state and reset the `state_start_time` tracker.
+>
+> -   **Graceful Shutdown (Crucial):** If you terminate your node (via CTRL+C) while the robot is moving, Gazebo will continue applying the last received velocity command, causing a "runaway robot"! To fix this, wrap your `rclpy.spin()` function inside a `try... except KeyboardInterrupt:` block. In the `except` block, publish one final `Twist` message with `linear.x = 0.0` and `angular.z = 0.0` before destroying the node.
+>
 
 * * * * *
 
