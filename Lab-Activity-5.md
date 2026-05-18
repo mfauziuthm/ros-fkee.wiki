@@ -10,25 +10,44 @@
 
 *Instructor Observation: Students must successfully demonstrate the working system to the instructor to receive full marks.*
 
-1.  **Workspace Setup:** Create a package named `lab5_simulation`. Include dependencies for `ros_gz_sim`, `ros_gz_bridge`, `teleop_twist_keyboard`, and `rclpy` (or `rclcpp`). Copy your `diff_bot.urdf` from Lab Activity 4 into this package. 
+1.  **Workspace Setup:** Create a package named `lab5_simulation`. Include dependencies for `ros_gz_sim`, `ros_gz_bridge`, `teleop_twist_keyboard`, and `rclpy` (or `rclcpp`). Copy your `diff_bot.urdf` from Lab Activity 4 into this package.
 
 2.  **Adding Physics Properties (Crucial for Gazebo):** The URDF built in the Lab Activity 4 only contains visual geometries, which is why it will not spawn in Gazebo. You must update the robot description with physical properties:
 
     -   **Convert to Xacro:** Rename your file to `diff_bot.urdf.xacro` to utilize the Xacro inertia macros provided in Lecture Note Chapter 4.
 
-    -   **Add Collision & Inertia:** Refer to Chapter 4 to add `<collision>` and `<inertial>` tags to **every link** (`base_link`, `left_wheel`, `right_wheel`, `caster_wheel`, `lidar_link`). *Note: Without mass and inertia, the Gazebo physics engine will ignore the robot.*
+    -   **Add Collision & Inertia:** Refer to Chapter 4 to add `<collision>` and `<inertial>` tags to **every link**. *Note: Without mass and inertia, the Gazebo physics engine will ignore the robot.* Use the specifications provided in the table below toconfigure your model:
 
-3.  **Adding Gazebo Plugins:** Modify your updated Xacro file to make it compatible with Gazebo Harmonic.
+| Component        | Geometry / Type | Dimensions (m)              | Mass (kg) | Joint Type & Position (xyz)   | Additional Properties                                                                 |
+|------------------|-----------------|-----------------------------|-----------|-------------------------------|--------------------------------------------------------------------------------------|
+| Base Link (base_link) | Box             | 0.4 × 0.3 × 0.1             | 5.0       | Root Link                     | Color: Blue                                                                          |
+| Left Wheel (left_wheel) | Cylinder        | Radius: 0.1, Length: 0.05   | 1.0       | Continuous [-0.15, 0.175, 0.0] | Color: Black; Friction (μ₁, μ₂): 1.0                                                 |
+| Right Wheel (right_wheel) | Cylinder        | Radius: 0.1, Length: 0.05   | 1.0       | Continuous [-0.15, -0.175, 0.0] | Color: Black; Friction (μ₁, μ₂): 1.0                                                 |
+| Caster Wheel (caster_wheel) | Sphere         | Radius: 0.05                | 0.5       | Fixed [0.15, 0.0, -0.05]       | Color: Grey; Friction (μ₁, μ₂): 0.0 (Frictionless)                                   |
+| LiDAR Sensor (lidar_link) | Cylinder        | Radius: 0.05, Length: 0.05  | 0.5       | Fixed [0.1, 0.0, 0.075]        | Color: Red; Update Rate: 10 Hz; Range: 0.12 m – 10.0 m; FOV: 360° (360 samples)      |
+
+
+1.  **Adding Gazebo Plugins:** Modify your updated Xacro file to make it compatible with Gazebo Harmonic using the plugin specifications below:
+
+    -   **Drive System:** `gz::sim::systems::DiffDrive`
+
+    -   **Wheel Separation:** 0.35 m
+
+    -   **Wheel Radius:** 0.1 m
+
+    -   **Odometry Publish Frequency:** 30 Hz
+
+    -   **Topics:** Control Topic: `cmd_vel`, Odometry Topic: `odom`
 
     -   Add the `gz-sim-diff-drive-system` plugin and map it to your continuous wheel joints.
 
     -   Add a GPU LiDAR plugin to your `lidar_link`.
 
-4.  **The Simulation Launch File:** Create `gazebo_sim.launch.py`. This script must process your Xacro file using `robot_state_publisher`, launch an empty Gazebo Harmonic world, and spawn your URDF model into it using the `create` node from `ros_gz_sim`.
+2.  **The Simulation Launch File:** Create `gazebo_sim.launch.py`. This script must process your Xacro file using `robot_state_publisher`, launch an empty Gazebo Harmonic world, and spawn your URDF model into it using the `create` node from `ros_gz_sim`.
 
-5.  **The Communication Bridge:** Run the `ros_gz_bridge` node. *Crucial Step:* You must configure the bridge to translate `/cmd_vel` (to drive), `/scan` (LiDAR data), and `/odom` (wheel odometry) between ROS 2 and Gazebo. *Note: `/scan` and `/odom` are strictly required for Lab Activity 6.*
+3.  **The Communication Bridge:** Run the `ros_gz_bridge` node. *Crucial Step:* You must configure the bridge to translate `/cmd_vel` (to drive), `/scan` (LiDAR data), and `/odom` (wheel odometry) between ROS 2 and Gazebo. *Note: `/scan` and `/odom` are strictly required for Lab Activity 6.*
 
-6.  **Execution & Teleoperation:**
+4.  **Execution & Teleoperation:**
 
     -   Launch your simulation.
 
@@ -36,11 +55,11 @@
 
     -   *Demonstration 1:* Drive the differential drive robot around the Gazebo Harmonic environment using your keyboard.
 
-7.  **Time-Based Autonomous Control (New):**
+5.  **Time-Based Autonomous Control (New):**
 
     -   Write a simple ROS 2 publisher node (Python or C++) named `timed_mover`.
 
-    -   Program the node to publish `geometry_msgs/msg/Twist` messages to the `/cmd_vel` topic using a timer or sleep functions to execute a specific sequence: drive forward for exactly 3 seconds, stop for 1 second, rotate in place for 2 seconds, and then stop completely.
+    -   Program the node to publish `geometry_msgs/msg/Twist` messages to the `/cmd_vel` topic using a timeror sleep functions to execute a specific sequence: drive forward for exactly 3 seconds, stop for 1 second, rotate in place for 2 seconds, and then stop completely.
 
     -   *Demonstration 2:* Launch the simulation and run your `timed_mover` node to show the robot moving autonomously without keyboard input.
 
