@@ -27,7 +27,7 @@
 | LiDAR Sensor (lidar_link) | Cylinder        | Radius: 0.05, Length: 0.05  | 0.5       | Fixed [0.1, 0.0, 0.075]        | Color: Red; Update Rate: 10 Hz; Range: 0.12 m – 10.0 m; FOV: 360° (360 samples)      |
 
 
-1.  **Adding Gazebo Plugins:** Modify your updated Xacro file to make it compatible with Gazebo Harmonic using the plugin specifications below:
+3.  **Adding Gazebo Plugins:** Modify your updated Xacro file to make it compatible with Gazebo Harmonic using the plugin specifications below:
 
     -   **Drive System:** `gz::sim::systems::DiffDrive`
 
@@ -43,11 +43,11 @@
 
     -   Add a GPU LiDAR plugin to your `lidar_link`.
 
-2.  **The Simulation Launch File:** Create `gazebo_sim.launch.py`. This script must process your Xacro file using `robot_state_publisher`, launch an empty Gazebo Harmonic world, and spawn your URDF model into it using the `create` node from `ros_gz_sim`.
+4.  **The Simulation Launch File:** Create `gazebo_sim.launch.py`. This script must process your Xacro file using `robot_state_publisher`, launch an empty Gazebo Harmonic world, and spawn your URDF model into it using the `create` node from `ros_gz_sim`.
 
-3.  **The Communication Bridge:** Run the `ros_gz_bridge` node. *Crucial Step:* You must configure the bridge to translate `/cmd_vel` (to drive), `/scan` (LiDAR data), and `/odom` (wheel odometry) between ROS 2 and Gazebo. *Note: `/scan` and `/odom` are strictly required for Lab Activity 6.*
+5.  **The Communication Bridge:** Run the `ros_gz_bridge` node. *Crucial Step:* You must configure the bridge to translate `/cmd_vel` (to drive), `/scan` (LiDAR data), and `/odom` (wheel odometry) between ROS 2 and Gazebo. *Note: `/scan` and `/odom` are strictly required for Lab Activity 6.*
 
-4.  **Execution & Teleoperation:**
+6.  **Execution & Teleoperation:**
 
     -   Launch your simulation.
 
@@ -55,7 +55,7 @@
 
     -   *Demonstration 1:* Drive the differential drive robot around the Gazebo Harmonic environment using your keyboard.
 
-5.  **Time-Based Autonomous Control (New):**
+7.  **Time-Based Autonomous Control:**
 
     -   Write a simple ROS 2 publisher node (Python or C++) named `timed_mover`.
 
