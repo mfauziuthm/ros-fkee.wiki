@@ -1,4 +1,4 @@
-# ROS 2 Core Communication (Publish/Subscribe)
+# 🔬 ROS 2 Core Communication (Publish/Subscribe)
 
 ### 🎯 Objective
 To develop practical competency in creating ROS 2 packages and establishing one‑way communication between nodes using Topics.
