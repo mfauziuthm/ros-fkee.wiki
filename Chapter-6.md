@@ -277,8 +277,9 @@ Always verify the connection chain:
 
 -   Run `ros2 topic list -t` to verify the topics and their message types are correctly registered on the ROS 2 network.
 
-6.9 Future Applications in Commercial Mobile and Manipulation Robotics
-----------------------------------------------------------------------
+* * * * *
+
+## 6.9 Future Applications in Commercial Mobile and Manipulation Robotics
 
 While our examples have focused on an ESP32 controlling a simple 2WD robot, micro-ROS is rapidly transitioning from academic labs into enterprise deployments. By enabling microcontrollers to participate natively in the DDS network, micro-ROS is fundamentally changing how commercial robots are designed, moving the industry away from centralized monoliths toward modular, distributed architectures.
 
