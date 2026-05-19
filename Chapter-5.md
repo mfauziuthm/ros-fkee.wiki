@@ -161,6 +161,18 @@ Nav2 builds "Costmaps" (2D or 3D grids representing safe and unsafe areas) using
 
 For a 2WD (differential drive) robot, the `diff_drive_controller` (part of `ros2_controllers`) acts as the bridge between Nav2 and the wheels. It ingests the `/cmd_vel` target velocities, uses the robot's wheel radius and track width to calculate the required rotational speeds for the left and right wheels, and sends those commands to the hardware interface. Simultaneously, it computes wheel odometry and publishes it to the `/odom` topic and the `tf` tree.
 
+### From Velocity Commands to Motor Control: The PID Loop
+
+While Nav2 generates the high-level path and the `diff_drive_controller` calculates the required RPM for the left and right wheels, the system still needs a way to drive the physical motors to those exact speeds. This is where **PID (Proportional-Integral-Derivative) Control** comes in.
+
+-   **The Command:** The `diff_drive_controller` outputs a target *velocity* command to the `ros2_control` hardware interface.
+
+-   **The Feedback:** The wheel encoders read the *actual* velocity of the spinning wheels.
+
+-   **The PID Loop:** The hardware interface continuously compares the target velocity against the actual velocity. It uses a PID algorithm to calculate the necessary *effort* (voltage or PWM) to send to the motors to close the gap between the two values.
+
+In a simulation like Gazebo Harmonic, the `gz_ros2_control` plugin simulates this PID loop internally to apply virtual torque to the wheel joints. On real hardware, this PID loop is typically executed by the embedded microcontroller (like an ESP32) to ensure real-time responsiveness.
+
 * * * * *
 
 ## 5.4 Environment Setup in Gazebo Harmonic
@@ -283,9 +295,41 @@ wget https://raw.githubusercontent.com/ros-planning/navigation2/jazzy/nav2_bring
 
 *Note: Open this file and ensure `use_sim_time: True` is set globally for all Nav2 nodes since we are using Gazebo.*
 
-**3\. Provide a Map (`maps/world_map.yaml` & `maps/world_map.pgm`)**: Nav2 needs a known map to plan global routes. You can generate one using `slam_toolbox` (covered in later chapters), or copy an existing `.pgm` and `.yaml` map pair from the `nav2_bringup` dummy maps into your `maps/` directory.
+**3\. Provide a Map**: Copy an existing `.pgm` and `.yaml` map pair from the `nav2_bringup` dummy maps into your `maps/` directory.
 
-### Step 4: Creating the ROS-GZ Bridge and Launch File
+### Step 4: Practical Exercise -- Tuning Wheel PID in Gazebo
+
+Because Gazebo Harmonic simulates real-world physics, the motors require realistic torque. If your PID values are wrong, your robot will either refuse to move, react sluggishly, or violently oscillate.
+
+**1\. The Tuning Setup** Launch your simulation. Instead of using Nav2, send a direct, constant velocity command to act as a "step input" for our PID loop:
+
+```bash
+ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}" -r 10
+```
+
+**2\. Visualizing the PID Response** Open a new terminal and run `rqt_plot` to graph ROS 2 topic data in real-time:
+
+```bash
+ros2 run rqt_plot rqt_plot
+```
+
+Add the velocity states of your wheels:
+
+-   `/joint_states/velocity[0]` *(Left wheel actual velocity)*
+
+-   `/joint_states/velocity[1]` *(Right wheel actual velocity)*
+
+**3\. The Tuning Process** Stop the simulation (Ctrl+C), edit the `gains` section in your `config/controllers.yaml`, and restart the simulation to test the new values:
+
+-   **Step A: Proportional (P)** - Set `i: 0.0` and `d: 0.0`. Start with a low `p` (e.g., `0.1`). Gradually increase it until the wheel velocity quickly reaches the target (0.5), then start oscillating slightly around it.
+
+-   **Step B: Derivative (D)** - Slowly increase `d` (e.g., `0.01`, `0.05`). This acts as a damper, predicting future error and smoothing out the oscillations caused by the high `P` gain.
+
+-   **Step C: Integral (I)** - If the speed stabilizes but remains slightly below the target due to simulated friction (steady-state error), introduce a very small `i` value (e.g., `0.01`). Keep this number small and utilize `i_clamp: 1.0` to limit integral windup.
+
+**Goal:** The perfect tune in `rqt_plot` will show the velocity curve jumping up quickly to meet the target when the command is sent, with zero overshoot, and holding a flat, stable line.
+
+### Step 5: Creating the ROS-GZ Bridge and Launch File
 
 We need to launch Gazebo Harmonic, spawn the robot, bridge the `/scan` and `/tf` topics, and bring up Nav2. Create `launch/navigation_sim.launch.py`:
 
@@ -357,7 +401,7 @@ def generate_launch_description():
 
 *(Note: Assume `robot_state_publisher` and controller spawners are managed in a separate `robot_description.launch.py` which you should also include here, as done in Chapter 4).*
 
-### Step 5: Build the Workspace
+### Step 6: Build the Workspace
 
 Before running, make sure to update your `CMakeLists.txt` to install the newly created directories:
 
@@ -377,7 +421,7 @@ source install/setup.bash
 
 ```
 
-### Step 6: Running the Simulation and Testing Navigation
+### Step 7: Running the Simulation and Testing Navigation
 
 Now, execute the launch file to start the entire system:
 
