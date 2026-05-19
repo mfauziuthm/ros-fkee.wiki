@@ -7,7 +7,7 @@
 * [Chapter 3: Basic Concepts](Chapter-3)
 * [Chapter 4: TF and Simulation](Chapter-4)
 * [Chapter 5: Autonomous Navigation](Chapter-5)
-* [Chapter 6: Embedded Robotics with micro-ROS](Chapter-6)
+* [Chapter 6: Embedded Robotics](Chapter-6)
 ---
 ### 💻 2. Lab Activity
 * [Lab Activity 1: The Robotics Workstation Foundation](Lab-Activity-1)
