@@ -43,6 +43,7 @@ This course does not have a final exam. The continuous assessment is distributed
 * [Chapter 3: Basic Concepts](Chapter-3)
 * [Chapter 4: TF and Simulation](Chapter-4)
 * [Chapter 5: Autonomous Navigation](Chapter-5)
+* [Chapter 6: Embedded Robotics with micro-ROS](Chapter-6)
 
 ---
 
