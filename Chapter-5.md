@@ -24,6 +24,7 @@ To answer these questions, autonomous systems generally operate on a continuous 
 
 -   **Motion Control (Act):** The final step translates the calculated local trajectory into specific electrical signals. The system computes the exact rotational velocities required for the left and right wheels to execute the planned movement and sends those commands to the motor drivers.
 
+![Concept of an Autonomous Navigation System](https://copilot.microsoft.com/th/id/BCO.b2b4eef7-196d-4a47-8757-2a273f69f1ef.png)
 * * * * *
 
 ## 5.2 Introduction to Navigation2 (Nav2)
