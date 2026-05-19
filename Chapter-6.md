@@ -276,3 +276,32 @@ Always verify the connection chain:
 -   Run `ros2 node list` on the PC. You should see your `esp32_node`.
 
 -   Run `ros2 topic list -t` to verify the topics and their message types are correctly registered on the ROS 2 network.
+
+6.9 Future Applications in Commercial Mobile and Manipulation Robotics
+----------------------------------------------------------------------
+
+While our examples have focused on an ESP32 controlling a simple 2WD robot, micro-ROS is rapidly transitioning from academic labs into enterprise deployments. By enabling microcontrollers to participate natively in the DDS network, micro-ROS is fundamentally changing how commercial robots are designed, moving the industry away from centralized monoliths toward modular, distributed architectures.
+
+### Distributed Architectures in Mobile Robots (AMRs)
+
+Modern Autonomous Mobile Robots (AMRs) used in warehouses and hospitals require dozens of sensors. Traditionally, these are all wired back to a single, powerful central computer. micro-ROS enables a **distributed node architecture**:
+
+-   **Smart Peripherals:** Instead of running thick wire harnesses across a robot chassis, manufacturers can build "smart bumpers" or "smart battery management systems." An embedded MCU handles the localized raw data and publishes clean ROS 2 messages (e.g., `sensor_msgs/BatteryState`) directly over a lightweight internal network (like CAN bus or Single-Pair Ethernet) to the central compute unit.
+
+-   **Fault Isolation:** If a micro-ROS node managing a specific sensor array crashes, it does not bring down the main Linux OS running Nav2. The central computer simply registers that the node has dropped off the DDS network and can trigger specific safety protocols.
+
+### Smart Actuators in Manipulation and Cobots
+
+In robotic arms and collaborative robots (cobots), routing heavy cables through rotating joints is a major mechanical constraint and point of failure.
+
+-   **Decentralized Joint Control:** micro-ROS allows for the creation of "smart joints." A microcontroller embedded directly inside the motor housing can run a Real-Time Operating System (RTOS) alongside micro-ROS. It handles the high-frequency, localized PID control loop for that specific joint while subscribing directly to `trajectory_msgs/JointTrajectory` from the central ROS 2 controller.
+
+-   **Intelligent End-Effectors:** Robotic grippers, welding torches, or suction tools can run micro-ROS natively. This means a new gripper can be physically bolted onto an arm, plugged into the power and data bus, and immediately begin publishing its tactile feedback or force-torque data to the ROS 2 network, enabling true "plug-and-play" robotic tooling.
+
+### Swarm Robotics and Industrial IoT
+
+Micro XRCE-DDS's lightweight nature makes it ideal for environments with strict bandwidth and power constraints.
+
+-   **Swarm Logistics:** In agricultural robotics or massive warehouse sorting grids, deploying hundreds of robots requiring full Linux SBCs is cost-prohibitive. micro-ROS enables fleets of low-cost, ESP32-class robots to share global coordinate data and coordinate movements natively over Wi-Fi or Thread networks.
+
+-   **Infrastructure as a ROS Node:** micro-ROS extends the robotic ecosystem into the building itself. Smart factory doors, IoT light curtains, or conveyor belts can run micro-ROS firmware, acting as standard ROS 2 nodes that communicate directly with approaching mobile robots without needing intermediate cloud servers or custom API bridges.
