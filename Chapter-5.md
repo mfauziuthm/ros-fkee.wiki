@@ -152,53 +152,198 @@ Once launched, testing is typically done using RViz2. You first initialize the r
 
 * * * * *
 
-## 5.6 Case Study: 2WD Robot Navigation
+## 5.6 Applied Example: 2WD Robot Navigation
 
-### Example YAML Configs for Controllers
+In Chapter 4, we built a 2WD differential drive robot and simulated it in Gazebo. Now, we will extend that exact robot by integrating the Nav2 stack, enabling it to autonomously navigate through a simulated environment in Gazebo Harmonic using ROS 2 Jazzy.
 
-Here is a minimal configuration for a 2WD robot using `diff_drive_controller`:
+This step-by-step guide will take you from setting up a clean workspace to setting your first autonomous navigation goal.
+
+### Step 1: Workspace Creation and Package Setup
+
+First, let's create a new workspace (or extend your existing one) and initialize a new package for our navigation files.
+
+```bash
+# Create the workspace and source directory
+mkdir -p ~/nav2_ws/src
+cd ~/nav2_ws/src
+
+# Create a new package with ament_cmake
+ros2 pkg create --build-type ament_cmake my_2wd_nav2 --dependencies rclcpp nav2_bringup ros_gz_sim ros_gz_bridge robot_state_publisher
+
+# Navigate into the package and create standard directories
+cd my_2wd_nav2
+mkdir launch config maps rviz urdf worlds
+
+```
+
+### Step 2: Preparing the URDF and Sensors for Gazebo Harmonic
+
+For Nav2 to work, your Chapter 4 URDF must include a simulated LIDAR and the `gz_ros2_control` hardware interface.
+
+Ensure your `robot.urdf.xacro` contains the following plugin for Gazebo Harmonic to bridge the controllers:
+
+
+```xml
+<gazebo>
+  <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+    <parameters>$(find my_2wd_nav2)/config/controllers.yaml</parameters>
+  </plugin>
+</gazebo>
+```
+
+Additionally, ensure you have a simulated LIDAR link emitting standard laser scan data. Gazebo Harmonic uses the `gz::sim::systems::Sensors` plugin for this.
+
+### Step 3: Configuring Controllers and Nav2 Parameters
+
+Nav2 requires two primary configuration files: the controller setup (for `ros2_control`) and the Nav2 behavior parameters.
+
+**1\. `config/controllers.yaml`**: Configure the differential drive and joint state broadcasters.
 
 ```yaml
 controller_manager:
   ros__parameters:
     update_rate: 50
     use_sim_time: true
-
-    diff_drive_base_controller:
+    diff_drive_controller:
       type: diff_drive_controller/DiffDriveController
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
 
-diff_drive_base_controller:
+diff_drive_controller:
   ros__parameters:
     left_wheel_names: ["left_wheel_joint"]
     right_wheel_names: ["right_wheel_joint"]
     wheel_separation: 0.35
     wheel_radius: 0.1
-    use_stamped_vel: false
-    base_frame_id: base_link
     publish_rate: 50.0
     odom_frame_id: odom
-    enable_odom_tf: true
+    base_frame_id: base_link
+    use_stamped_vel: false
+
 ```
 
-### Launch File Integration with Gazebo Harmonic
+**2\. `config/nav2_params.yaml`**: Because the Nav2 parameter file is extensive, the best practice is to copy the default ROS 2 Jazzy configuration and modify it for your robot footprint.
 
-A complete launch file for testing involves several nodes:
 
-1.  **Gazebo Sim:** Starting the Harmonic world.
+```bash
+# Download the default Jazzy Nav2 params into your config folder
+wget https://raw.githubusercontent.com/ros-planning/navigation2/jazzy/nav2_bringup/params/nav2_params.yaml -O ~/nav2_ws/src/my_2wd_nav2/config/nav2_params.yaml
+```
 
-2.  **Robot State Publisher:** Broadcasting the URDF to `tf`.
+*Note: Open this file and ensure `use_sim_time: True` is set globally for all Nav2 nodes since we are using Gazebo.*
 
-3.  **Spawner:** Injecting the URDF into Gazebo.
+**3\. Provide a Map (`maps/world_map.yaml` & `maps/world_map.pgm`)**: Nav2 needs a known map to plan global routes. You can generate one using `slam_toolbox` (covered in later chapters), or copy an existing `.pgm` and `.yaml` map pair from the `nav2_bringup` dummy maps into your `maps/` directory.
 
-4.  **ROS-GZ Bridge:** Bridging `/scan`, `/clock`, and `/tf`.
+### Step 4: Creating the ROS-GZ Bridge and Launch File
 
-5.  **Controller Spawner:** Starting the `diff_drive_controller` and `joint_state_broadcaster`.
+We need to launch Gazebo Harmonic, spawn the robot, bridge the `/scan` and `/tf` topics, and bring up Nav2. Create `launch/navigation_sim.launch.py`:
 
-6.  **Nav2 Bringup:** Launching the configured navigation stack.
 
-### Running a Navigation Demo
+```python
+import os
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch_ros.actions import Node
 
-When running the full stack, you can observe the interplay of systems. By setting a goal in RViz2 behind a dynamic obstacle (like a block dropped into Gazebo), you can watch the Nav2 global planner generate a path around it. If you move the block directly in front of the moving robot, the local controller (e.g., DWB) will instantly recalculate a trajectory to avoid collisions without needing a new global path.
+def generate_launch_description():
+    pkg_dir = get_package_share_directory('my_2wd_nav2')
+    nav2_bringup_dir = get_package_share_directory('nav2_bringup')
+
+    # Paths to config files
+    map_file = os.path.join(pkg_dir, 'maps', 'world_map.yaml')
+    params_file = os.path.join(pkg_dir, 'config', 'nav2_params.yaml')
+    world_file = os.path.join(pkg_dir, 'worlds', 'test_world.sdf')
+
+    # 1. Start Gazebo Harmonic
+    gz_sim = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')
+        ),
+        launch_arguments={'gz_args': f'-r {world_file}'}.items()
+    )
+
+    # 2. ROS-GZ Bridge for Clock, LIDAR, and Cmd_Vel
+    gz_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        arguments=[
+            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
+            '/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan',
+        ],
+        output='screen'
+    )
+
+    # 3. Include Nav2 Bringup
+    nav2_bringup = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(nav2_bringup_dir, 'launch', 'bringup_launch.py')
+        ),
+        launch_arguments={
+            'map': map_file,
+            'params_file': params_file,
+            'use_sim_time': 'true'
+        }.items()
+    )
+
+    # 4. RViz2 for visualization
+    rviz = Node(
+        package='rviz2',
+        executable='rviz2',
+        arguments=['-d', os.path.join(nav2_bringup_dir, 'rviz', 'nav2_default_view.rviz')],
+        parameters=[{'use_sim_time': True}]
+    )
+
+    return LaunchDescription([
+        gz_sim,
+        gz_bridge,
+        nav2_bringup,
+        rviz
+    ])
+
+```
+
+*(Note: Assume `robot_state_publisher` and controller spawners are managed in a separate `robot_description.launch.py` which you should also include here, as done in Chapter 4).*
+
+### Step 5: Build the Workspace
+
+Before running, make sure to update your `CMakeLists.txt` to install the newly created directories:
+
+```cmake
+install(DIRECTORY launch config maps rviz urdf worlds
+  DESTINATION share/${PROJECT_NAME}
+)
+
+```
+
+Compile the workspace and source the setup file:
+
+```bash
+cd ~/nav2_ws
+colcon build --symlink-install
+source install/setup.bash
+
+```
+
+### Step 6: Running the Simulation and Testing Navigation
+
+Now, execute the launch file to start the entire system:
+
+```bash
+ros2 launch my_2wd_nav2 navigation_sim.launch.py
+
+```
+
+**Testing the System in RViz2:** Once Gazebo Harmonic and RViz2 are running, follow these steps to send the robot on its way:
+
+1.  **Initialize Localization:** Click the **"2D Pose Estimate"** button in the top toolbar of RViz2. Click and drag on the map where your robot is currently spawned in Gazebo. This aligns the AMCL particle filter with the simulated world, allowing the robot to know its starting position.
+
+2.  **Observe the Costmaps:** You should instantly see a colored inflation radius around walls and obstacles. The LIDAR data (often shown in red dots) should align neatly with the black walls of your static map.
+
+3.  **Set the Goal:** Click the **"Nav2 Goal"** button in the RViz2 toolbar. Click and drag on an open area of the map to set the destination and desired final orientation.
+
+4.  **Watch it Move:** Nav2 will generate a global path (usually a thin line) and a local trajectory (a thicker path directly in front of the robot). In Gazebo, your 2WD robot will begin driving autonomously, avoiding any dynamic obstacles in its way until it reaches the goal.
 
 * * * * *
 
