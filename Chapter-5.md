@@ -46,6 +46,8 @@ All of this is coordinated using a **Behavior Tree**, which lets developers defi
 
 Nav2 operates as a distributed, highly modular system. It relies on a central navigator that uses formal structures to orchestrate multiple independent Action Servers. This architecture allows developers to easily swap out algorithms or add custom behaviors tailored to specific robot kinematics.
 
+![Nav2 Core Architecture](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/Nav2_Core_Architecture.png)
+
 The system is built upon six core components:
 
 #### 1\. Behavior Tree Navigator (`bt_navigator`)
