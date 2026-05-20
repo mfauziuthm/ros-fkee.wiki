@@ -4,7 +4,7 @@ While high-level algorithms like Navigation2 run on powerful computers, the actu
 
 ## 6.1 Introduction to [micro-ROS](https://micro.vulcanexus.org)
 
-### Why ROS 2 on Microcontrollers?
+### Why ROS 2 on [Microcontrollers](https://micro.vulcanexus.org/docs/overview/hardware)?
 
 Historically, integrating microcontrollers (MCUs) with ROS required custom serial protocols and bridge nodes (like `rosserial`). micro-ROS changes this paradigm. It allows MCUs to run actual ROS 2 nodes, offering several advantages:
 
