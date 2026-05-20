@@ -219,54 +219,140 @@ This step-by-step guide will take you from setting up a clean workspace to setti
 
 ### Step 1: Workspace Creation and Package Setup
 
-First, let's create a new workspace (or extend your existing one) and initialize a new package for our navigation files.
+First, create a clean ROS 2 workspace and initialize a new package with the necessary dependencies.
 
 ```bash
 # Create the workspace and source directory
 mkdir -p ~/nav2_ws/src
 cd ~/nav2_ws/src
 
-# Create a new package with ament_cmake
-ros2 pkg create --build-type ament_cmake my_2wd_nav2 --dependencies rclcpp nav2_bringup ros_gz_sim ros_gz_bridge robot_state_publisher
+# Create a new package
+ros2 pkg create my_2wd_nav2 --build-type ament_cmake --dependencies rclcpp rclpy geometry_msgs sensor_msgs nav_msgs tf2_ros ros2_control ros2_controllers nav2_bringup ros_gz_sim ros_gz_bridge
 
-# Navigate into the package and create standard directories
+# Create necessary subdirectories
 cd my_2wd_nav2
-mkdir launch config maps rviz urdf worlds
+mkdir launch urdf config maps rviz worlds
 
 ```
 
-### Step 2: Preparing the URDF and Sensors for Gazebo Harmonic
+### Step 2: Preparing the URDF with Effort Limits
 
-For Nav2 to work, your Chapter 4 URDF must include a simulated LIDAR and the `gz_ros2_control` hardware interface.
+Your robot needs a Unified Robot Description Format (URDF) file that defines the physical links, Gazebo sensor plugins, and realistic joint limits so the PID controller has boundaries.
 
-Ensure your `robot.urdf.xacro` contains the following plugin for Gazebo Harmonic to bridge the controllers:
-
+Create `urdf/robot.urdf.xacro`:
 
 ```xml
-<gazebo>
-  <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-    <parameters>$(find my_2wd_nav2)/config/controllers.yaml</parameters>
-  </plugin>
-</gazebo>
+<?xml version="1.0"?>
+<robot name="my_2wd_robot" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <link name="base_link">
+    <visual><geometry><box size="0.4 0.3 0.1"/></geometry></visual>
+    <collision><geometry><box size="0.4 0.3 0.1"/></geometry></collision>
+    <inertial>
+      <mass value="5.0"/>
+      <inertia ixx="0.04" ixy="0" ixz="0" iyy="0.07" iyz="0" izz="0.1"/>
+    </inertial>
+  </link>
+
+  <link name="left_wheel">
+    <visual><geometry><cylinder radius="0.1" length="0.05"/></geometry></visual>
+    <collision><geometry><cylinder radius="0.1" length="0.05"/></geometry></collision>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 0.175 0" rpy="-1.5708 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10.0" velocity="20.0"/>
+  </joint>
+
+  <link name="right_wheel">
+    <visual><geometry><cylinder radius="0.1" length="0.05"/></geometry></visual>
+    <collision><geometry><cylinder radius="0.1" length="0.05"/></geometry></collision>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 -0.175 0" rpy="-1.5708 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10.0" velocity="20.0"/>
+  </joint>
+
+  <link name="lidar_link">
+    <visual><geometry><cylinder radius="0.05" length="0.05"/></geometry></visual>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.15 0 0.075" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <pose>0 0 0 0 0 0</pose>
+      <topic>/scan</topic>
+      <update_rate>10</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range><min>0.12</min><max>10.0</max></range>
+      </ray>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+    </sensor>
+  </gazebo>
+
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="left_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find my_2wd_nav2)/config/ros2_controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+</robot>
+
 ```
 
-Additionally, ensure you have a simulated LIDAR link emitting standard laser scan data. Gazebo Harmonic uses the `gz::sim::systems::Sensors` plugin for this.
+### Step 3: Configuring `ros2_control` with PID Gains
 
-### Step 3: Configuring Controllers and Nav2 Parameters
+Define how `ros2_control` operates your hardware. Providing a `gains` block forces Gazebo to simulate physical torque instead of instant, perfect velocity.
 
-Nav2 requires two primary configuration files: the controller setup (for `ros2_control`) and the Nav2 behavior parameters.
-
-**1\. `config/controllers.yaml`**: Configure the differential drive and joint state broadcasters.
+Create `config/ros2_controllers.yaml`:
 
 ```yaml
 controller_manager:
   ros__parameters:
     update_rate: 50
     use_sim_time: true
-    diff_drive_controller:
-      type: diff_drive_controller/DiffDriveController
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+# PID Gains for Gazebo Harmonic hardware simulation
+gains:
+  left_wheel_joint: {p: 1.0, i: 0.0, d: 0.0, i_clamp: 5.0, antiwindup: true}
+  right_wheel_joint: {p: 1.0, i: 0.0, d: 0.0, i_clamp: 5.0, antiwindup: true}
 
 diff_drive_controller:
   ros__parameters:
@@ -274,120 +360,138 @@ diff_drive_controller:
     right_wheel_names: ["right_wheel_joint"]
     wheel_separation: 0.35
     wheel_radius: 0.1
-    publish_rate: 50.0
-    odom_frame_id: odom
-    base_frame_id: base_link
     use_stamped_vel: false
+    base_frame_id: base_link
 
 ```
 
-**2\. `config/nav2_params.yaml`**: Because the Nav2 parameter file is extensive, the best practice is to copy the default ROS 2 Jazzy configuration and modify it for your robot footprint.
+### Step 4: Low-Level Testing and PID Tuning (Before Nav2)
 
+Before launching navigation, you must tune the math equation that drives the motors: $u(t) = K_p e(t) + K_i \int e(t) dt + K_d \frac{de(t)}{dt}$.
 
-```bash
-# Download the default Jazzy Nav2 params into your config folder
-wget https://raw.githubusercontent.com/ros-planning/navigation2/jazzy/nav2_bringup/params/nav2_params.yaml -O ~/nav2_ws/src/my_2wd_nav2/config/nav2_params.yaml
-```
+1.  **Build and Source:**
 
-*Note: Open this file and ensure `use_sim_time: True` is set globally for all Nav2 nodes since we are using Gazebo.*
+    ```bash
+    cd ~/nav2_ws
+    colcon build --symlink-install
+    source install/setup.bash
 
-**3\. Provide a Map**: Copy an existing `.pgm` and `.yaml` map pair from the `nav2_bringup` dummy maps into your `maps/` directory.
+    ```
 
-### Step 4: Practical Exercise -- Tuning Wheel PID in Gazebo
+2.  **Launch Gazebo** (spawn the robot and load the `diff_drive_controller`).
 
-Because Gazebo Harmonic simulates real-world physics, the motors require realistic torque. If your PID values are wrong, your robot will either refuse to move, react sluggishly, or violently oscillate.
+3.  **Open rqt_plot:**
 
-**1\. The Tuning Setup** Launch your simulation. Instead of using Nav2, send a direct, constant velocity command to act as a "step input" for our PID loop:
+    ```bash
+    ros2 run rqt_plot rqt_plot
 
-```bash
-ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}" -r 10
-```
+    ```
 
-**2\. Visualizing the PID Response** Open a new terminal and run `rqt_plot` to graph ROS 2 topic data in real-time:
+    *(Subscribe to `/joint_states` and plot the velocity of both wheels).*
 
-```bash
-ros2 run rqt_plot rqt_plot
-```
+4.  **Publish a constant velocity command:**
 
-Add the velocity states of your wheels:
+    ```bash
+    ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5}, angular: {z: 0.0}}"
 
--   `/joint_states/velocity[0]` *(Left wheel actual velocity)*
+    ```
 
--   `/joint_states/velocity[1]` *(Right wheel actual velocity)*
+5.  **The Iterative Tuning Loop:**
 
-**3\. The Tuning Process** Stop the simulation (Ctrl+C), edit the `gains` section in your `config/controllers.yaml`, and restart the simulation to test the new values:
+    For each adjustment below, edit `ros2_controllers.yaml`, save, restart Gazebo, and observe the `rqt_plot` curve:
 
--   **Step A: Proportional (P)** - Set `i: 0.0` and `d: 0.0`. Start with a low `p` (e.g., `0.1`). Gradually increase it until the wheel velocity quickly reaches the target (0.5), then start oscillating slightly around it.
+    -   **Step A: Proportional ($K_p$):** Start with $K_i = 0$, $K_d = 0$. Gradually increase `p` (e.g., 1.0, 5.0, 10.0). **Goal:** The curve should quickly rise, slightly overshoot the 0.5 target, and bounce. Stop increasing `p` when you see this oscillation.
 
--   **Step B: Derivative (D)** - Slowly increase `d` (e.g., `0.01`, `0.05`). This acts as a damper, predicting future error and smoothing out the oscillations caused by the high `P` gain.
+    -   **Step B: Derivative ($K_d$):** Keep your $K_p$. Slowly increase `d` (e.g., 0.01, 0.1, 0.5) to act as a damper. **Goal:** The curve should shoot up and flatten out perfectly on the target line with zero bouncing (critical damping).
 
--   **Step C: Integral (I)** - If the speed stabilizes but remains slightly below the target due to simulated friction (steady-state error), introduce a very small `i` value (e.g., `0.01`). Keep this number small and utilize `i_clamp: 1.0` to limit integral windup.
+    -   **Step C: Integral ($K_i$):** If the flattened line sits slightly below the target (steady-state error), introduce a small `i` (e.g., 0.05). **Goal:** This closes the final tiny gap over 1-2 seconds. Always keep `i_clamp: 5.0` to prevent integral windup (crashing the physics engine if the robot hits a wall).
 
-**Goal:** The perfect tune in `rqt_plot` will show the velocity curve jumping up quickly to meet the target when the command is sent, with zero overshoot, and holding a flat, stable line.
+### Step 5: Fetch and Customize Nav2 Parameters
 
-### Step 5: Creating the ROS-GZ Bridge and Launch File
+Once the wheels respond perfectly to raw commands, configure the Nav2 "brain" for your robot's exact dimensions.
 
-We need to launch Gazebo Harmonic, spawn the robot, bridge the `/scan` and `/tf` topics, and bring up Nav2. Create `launch/navigation_sim.launch.py`:
+1.  **Download the default Jazzy config:**
 
+    ```bash
+    cd ~/nav2_ws/src/my_2wd_nav2/config
+    wget https://raw.githubusercontent.com/ros-navigation/navigation2/jazzy/nav2_bringup/params/nav2_params.yaml
+
+    ```
+
+2.  **Update the footprint:** A 0.4m x 0.3m robot needs a polygon footprint, not a circular radius, for accurate collision avoidance. Open `nav2_params.yaml` and update **both** the `local_costmap` and `global_costmap` sections. Comment out `robot_radius` and add your exact footprint:
+
+    ```yaml
+    # robot_radius: 0.22
+    footprint: "[ [0.2, 0.15], [0.2, -0.15], [-0.2, -0.15], [-0.2, 0.15] ]"
+
+    ```
+
+### Step 6: Create the Full Navigation Launch File
+
+This file bridges Gazebo Harmonic to ROS 2 and launches the Nav2 stack.
+
+Create `launch/navigation_sim.launch.py`:
 
 ```python
 import os
-from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
+from launch.actions import IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
+from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
     pkg_dir = get_package_share_directory('my_2wd_nav2')
-    nav2_bringup_dir = get_package_share_directory('nav2_bringup')
-
-    # Paths to config files
-    map_file = os.path.join(pkg_dir, 'maps', 'world_map.yaml')
-    params_file = os.path.join(pkg_dir, 'config', 'nav2_params.yaml')
-    world_file = os.path.join(pkg_dir, 'worlds', 'test_world.sdf')
+    nav2_dir = get_package_share_directory('nav2_bringup')
 
     # 1. Start Gazebo Harmonic
     gz_sim = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')
         ),
-        launch_arguments={'gz_args': f'-r {world_file}'}.items()
+        launch_arguments={'gz_args': '-r empty.sdf'}.items()
     )
 
-    # 2. ROS-GZ Bridge for Clock, LIDAR, and Cmd_Vel
+    # 2. Spawn Robot
+    spawn_robot = Node(
+        package='ros_gz_sim',
+        executable='create',
+        arguments=['-name', 'my_2wd_robot', '-topic', 'robot_description'],
+        output='screen'
+    )
+
+    # 3. ROS-GZ Bridge (Crucial for Lidar and Clock)
     gz_bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
         arguments=[
-            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
             '/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan',
+            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'
         ],
         output='screen'
     )
 
-    # 3. Include Nav2 Bringup
+    # 4. Nav2 Bringup (Using your updated footprint)
     nav2_bringup = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(nav2_bringup_dir, 'launch', 'bringup_launch.py')
-        ),
+        PythonLaunchDescriptionSource(os.path.join(nav2_dir, 'launch', 'bringup_launch.py')),
         launch_arguments={
-            'map': map_file,
-            'params_file': params_file,
+            'map': os.path.join(pkg_dir, 'maps', 'my_map.yaml'), # Provide your saved map
+            'params_file': os.path.join(pkg_dir, 'config', 'nav2_params.yaml'),
             'use_sim_time': 'true'
         }.items()
     )
 
-    # 4. RViz2 for visualization
+    # 5. RViz2
     rviz = Node(
         package='rviz2',
         executable='rviz2',
-        arguments=['-d', os.path.join(nav2_bringup_dir, 'rviz', 'nav2_default_view.rviz')],
+        arguments=['-d', os.path.join(nav2_dir, 'rviz', 'nav2_default_view.rviz')],
         parameters=[{'use_sim_time': True}]
     )
 
     return LaunchDescription([
         gz_sim,
+        spawn_robot,
         gz_bridge,
         nav2_bringup,
         rviz
@@ -395,11 +499,11 @@ def generate_launch_description():
 
 ```
 
-*(Note: Assume `robot_state_publisher` and controller spawners are managed in a separate `robot_description.launch.py` which you should also include here, as done in Chapter 4).*
+*(Note: You will also need your `robot_state_publisher` node to parse the XACRO and publish `/robot_description`, typically included before spawning).*
 
-### Step 6: Build the Workspace
+### Step 7: Final Build and Autonomous Testing
 
-Before running, make sure to update your `CMakeLists.txt` to install the newly created directories:
+Ensure your `CMakeLists.txt` installs all the directories you created:
 
 ```cmake
 install(DIRECTORY launch config maps rviz urdf worlds
@@ -408,7 +512,7 @@ install(DIRECTORY launch config maps rviz urdf worlds
 
 ```
 
-Compile the workspace and source the setup file:
+**Build the workspace:**
 
 ```bash
 cd ~/nav2_ws
@@ -417,24 +521,20 @@ source install/setup.bash
 
 ```
 
-### Step 7: Running the Simulation and Testing Navigation
-
-Now, execute the launch file to start the entire system:
+**Run the complete system:**
 
 ```bash
 ros2 launch my_2wd_nav2 navigation_sim.launch.py
 
 ```
 
-**Testing the System in RViz2:** Once Gazebo Harmonic and RViz2 are running, follow these steps to send the robot on its way:
+**Operating in RViz2:**
 
-1.  **Initialize Localization:** Click the **"2D Pose Estimate"** button in the top toolbar of RViz2. Click and drag on the map where your robot is currently spawned in Gazebo. This aligns the AMCL particle filter with the simulated world, allowing the robot to know its starting position.
+1.  Click **"2D Pose Estimate"** in the toolbar and drag an arrow on the map to tell AMCL where the robot is currently spawned.
 
-2.  **Observe the Costmaps:** You should instantly see a colored inflation radius around walls and obstacles. The LIDAR data (often shown in red dots) should align neatly with the black walls of your static map.
+2.  Verify that the inflated costmaps (colorful gradients) tightly wrap around the walls based on your 0.4x0.3 footprint, and that the red Lidar dots align with the static map.
 
-3.  **Set the Goal:** Click the **"Nav2 Goal"** button in the RViz2 toolbar. Click and drag on an open area of the map to set the destination and desired final orientation.
-
-4.  **Watch it Move:** Nav2 will generate a global path (usually a thin line) and a local trajectory (a thicker path directly in front of the robot). In Gazebo, your 2WD robot will begin driving autonomously, avoiding any dynamic obstacles in its way until it reaches the goal.
+3.  Click **"Nav2 Goal"** and click a destination. Because you meticulously tuned the PID loop at the hardware level, the robot base will confidently and smoothly execute the Controller Server's trajectory to reach the goal.
 
 * * * * *
 
