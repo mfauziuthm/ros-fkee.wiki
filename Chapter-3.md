@@ -72,7 +72,6 @@ While the open-source community maintains libraries for languages like Rust (rcl
  * ⚙️ **rclcpp**: The client library for C++. It is the standard for high-performance, real-time, and resource-intensive robotics applications.
 > **💡 Note:** ROS 2 is completely language-agnostic at the network level. A node written in Python (rclpy) can seamlessly communicate and share messages with a node written in C++ (rclcpp).
 > 
-![Client Libraries in ROS 2 Jazzy](https://copilot.microsoft.com/th/id/BCO.ca94dc07-4753-47cd-9003-d3b2c1954b0b.png)
 
 Both `rclpy` (Python) and `rclcpp` (C++) provide APIs to build ROS 2 nodes, but they differ in syntax, performance, and usage.  
 Here’s a side‑by‑side comparison of their main components:
