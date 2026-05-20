@@ -11,7 +11,7 @@ The official documentation provides **up‑to‑date, step‑by‑step interacti
 
 When you build a ROS 2 workspace, the system generates a structured set of folders to manage your code, executables, and logs.
 
-![ROS 2 Workspace Structure](https://copilot.microsoft.com/th/id/BCO.5ab6526f-1206-49cf-b1d3-7a99b2e5a1a6.png)
+![ROS 2 Workspace Structure](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/ROS2_workspace.jpg)
 
 #### Explanation
 - **`src/`** → The core of your workspace.  
@@ -177,7 +177,7 @@ The ROS 2 Command Line Interface (CLI) provides powerful tools to start and in
 - `ros2 run rqt_graph rqt_graph`  
   Launches the **rqt_graph** visualization tool, which shows the ROS 2 computation graph. This is particularly useful for debugging and teaching, as it makes node interactions visible.
 
-![rqt_graph Visualization](https://copilot.microsoft.com/th/id/BCO.5c7b7f6b-fb49-469c-bfa2-7bd1af5e08d4.png)
+![rqt_graph Visualization](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/rqt_graph_visualization.jpg)
 
 > How to Read the Diagram
 - **Nodes (boxes):** Represent active ROS 2 nodes (e.g., `/my_node_py`, `/listener_node`).
