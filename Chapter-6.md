@@ -283,6 +283,8 @@ Always verify the connection chain:
 
 While our examples have focused on an ESP32 controlling a simple 2WD robot, micro-ROS is rapidly transitioning from academic labs into enterprise deployments. By enabling microcontrollers to participate natively in the DDS network, micro-ROS is fundamentally changing how commercial robots are designed, moving the industry away from centralized monoliths toward modular, distributed architectures.
 
+![Future Application of micro-ROS](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/future_micro-ROS.jpg)
+
 ### Distributed Architectures in Mobile Robots (AMRs)
 
 Modern Autonomous Mobile Robots (AMRs) used in warehouses and hospitals require dozens of sensors. Traditionally, these are all wired back to a single, powerful central computer. micro-ROS enables a **distributed node architecture**:
