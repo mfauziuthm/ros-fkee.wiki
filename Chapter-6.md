@@ -306,3 +306,22 @@ Micro XRCE-DDS's lightweight nature makes it ideal for environments with strict 
 -   **Swarm Logistics:** In agricultural robotics or massive warehouse sorting grids, deploying hundreds of robots requiring full Linux SBCs is cost-prohibitive. micro-ROS enables fleets of low-cost, ESP32-class robots to share global coordinate data and coordinate movements natively over Wi-Fi or Thread networks.
 
 -   **Infrastructure as a ROS Node:** micro-ROS extends the robotic ecosystem into the building itself. Smart factory doors, IoT light curtains, or conveyor belts can run micro-ROS firmware, acting as standard ROS 2 nodes that communicate directly with approaching mobile robots without needing intermediate cloud servers or custom API bridges.
+
+---
+
+### 🔗 References: Robots for Learning
+
+- 🤖 [Linorobot2](https://github.com/linorobot/linorobot2)  
+  Open‑source multi‑drive robot platform (diff drive, skid‑steer, mecanum, ackermann) with ROS 2 integration. Ideal for teaching navigation and SLAM.
+
+- ⚙️ [Yahboom MicroROS ESP32 Robot](https://www.yahboom.net/study/MicroROS-ESP32)  
+  Educational robot kit using ESP32 + micro‑ROS. Includes tutorials for Wi‑Fi and serial transport, perfect for embedded ROS 2 labs.
+
+- 🛠️ [Husarion](https://husarion.com/)  
+  Provides autonomous mobile robot platforms (ROSbot series) with ROS 2 support. Useful for project‑based learning in localization and path planning.
+
+- 🚜 [AgileX Robotics](https://www.agilex.ai/)  
+  Industrial‑grade mobile robots (Scout, Hunter, Bunker) widely used in research labs. Supports ROS 2 navigation stacks for outdoor robotics.
+
+- 🦾 [Elephant Robotics MyCobot](https://www.elephantrobotics.com/en/mycobot-en/)  
+  Affordable collaborative robotic arms with ROS 2 drivers. Great for teaching manipulation, kinematics, and integration with `ros2_control`.
