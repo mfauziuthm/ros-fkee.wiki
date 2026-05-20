@@ -2,7 +2,7 @@
 
 While high-level algorithms like Navigation2 run on powerful computers, the actual movement of a robot relies on low-level hardware---motors, encoders, and embedded microcontrollers. This chapter bridges the gap between the ROS 2 software stack and the physical world by introducing micro-ROS, enabling microcontrollers like the ESP32 to act as first-class ROS 2 nodes.
 
-## 6.1 Introduction to micro-ROS
+## 6.1 Introduction to [micro-ROS](https://micro.vulcanexus.org)
 
 ### Why ROS 2 on Microcontrollers?
 
