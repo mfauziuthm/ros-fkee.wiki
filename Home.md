@@ -60,7 +60,7 @@ This course does not have a final exam. The continuous assessment is distributed
 
 **Official Documentation**
 * [ROS 2 Jazzy Jalisco Official Documentation](https://docs.ros.org/en/jazzy/index.html) 
-* [micro-ROS Official Documentation](https://micro.ros.org/docs/overview/hardware/) 
+* [micro-ROS Official Documentation](https://micro.vulcanexus.org/) 
 * [Ubuntu 24.04 LTS Release Notes & Guide](https://documentation.ubuntu.com/release-notes/24.04/)
 
 **Recommended Textbooks & Articles**
