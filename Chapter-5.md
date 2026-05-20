@@ -42,7 +42,7 @@ It doesn’t just find the shortest path — it also:
 All of this is coordinated using a **Behavior Tree**, which lets developers define how the robot should act in different situations.
 
 
-### Deep Dive: Nav2 Core Architecture
+### Navigation 2 (Nav2) Architecture
 
 Nav2 operates as a distributed, highly modular system. It relies on a central navigator that uses formal structures to orchestrate multiple independent Action Servers. This architecture allows developers to easily swap out algorithms or add custom behaviors tailored to specific robot kinematics.
 
