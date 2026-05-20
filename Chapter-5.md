@@ -237,7 +237,7 @@ mkdir launch urdf config maps rviz worlds
 
 ### Step 2: Preparing the URDF with Effort Limits
 
-Your robot needs a Unified Robot Description Format (URDF) file that defines the physical links, Gazebo sensor plugins, and realistic joint limits so the PID controller has boundaries.
+Your robot needs a Unified Robot Description Format (URDF) file that defines the physical links, Gazebo sensor plugins, and realistic joint limits to provide boundaries for the PID controller.
 
 Create `urdf/robot.urdf.xacro`:
 
@@ -369,34 +369,97 @@ diff_drive_controller:
 
 Before launching navigation, you must tune the math equation that drives the motors: $u(t) = K_p e(t) + K_i \int e(t) dt + K_d \frac{de(t)}{dt}$.
 
-1.  **Build and Source:**
+**1\. Create a Tuning Launch File:** Create `launch/hardware_tuning.launch.py` to spawn the robot and start `ros2_control` independently.
 
-    ```bash
-    cd ~/nav2_ws
-    colcon build --symlink-install
-    source install/setup.bash
+```python
+import os
+from launch import LaunchDescription
+from launch.actions import IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch_ros.actions import Node
+from launch.substitutions import Command
+from ament_index_python.packages import get_package_share_directory
 
-    ```
+def generate_launch_description():
+    pkg_dir = get_package_share_directory('my_2wd_nav2')
+    xacro_file = os.path.join(pkg_dir, 'urdf', 'robot.urdf.xacro')
 
-2.  **Launch Gazebo** (spawn the robot and load the `diff_drive_controller`).
+    robot_state_publisher = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        parameters=[{'robot_description': Command(['xacro ', xacro_file]), 'use_sim_time': True}]
+    )
 
-3.  **Open rqt_plot:**
+    gz_sim = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')
+        ),
+        launch_arguments={'gz_args': '-r empty.sdf'}.items()
+    )
 
-    ```bash
-    ros2 run rqt_plot rqt_plot
+    spawn_robot = Node(
+        package='ros_gz_sim',
+        executable='create',
+        arguments=['-name', 'my_2wd_robot', '-topic', 'robot_description', '-z', '0.1'],
+        output='screen'
+    )
 
-    ```
+    clock_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],
+        output='screen'
+    )
+
+    joint_state_broadcaster = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=['joint_state_broadcaster', '--controller-manager', '/controller_manager'],
+    )
+
+    diff_drive_controller = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=['diff_drive_controller', '--controller-manager', '/controller_manager'],
+    )
+
+    return LaunchDescription([
+        robot_state_publisher, gz_sim, spawn_robot, clock_bridge,
+        joint_state_broadcaster, diff_drive_controller
+    ])
+
+```
+
+**2\. Build, Launch, and Verify:**
+
+```bash
+cd ~/nav2_ws
+colcon build --symlink-install
+source install/setup.bash
+ros2 launch my_2wd_nav2 hardware_tuning.launch.py
+```
+
+Open a new terminal and verify the controllers are active:
+
+```bash
+ros2 control list_controllers
+```
+
+**3\. Open rqt_plot:**
+
+```bash
+ros2 run rqt_plot rqt_plot
+```
 
     *(Subscribe to `/joint_states` and plot the velocity of both wheels).*
 
-4.  **Publish a constant velocity command:**
+**4\. Publish a constant velocity command:**
 
-    ```bash
-    ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5}, angular: {z: 0.0}}"
+```bash
+ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5}, angular: {z: 0.0}}"
+```
 
-    ```
-
-5.  **The Iterative Tuning Loop:**
+**5\. The Iterative Tuning Loop:**
 
 For every adjustment you make below, you will follow this exact cycle:
 
