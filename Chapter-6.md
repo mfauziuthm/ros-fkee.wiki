@@ -28,9 +28,9 @@ Because the MCU is running a lightweight client, it cannot directly participate 
 
 ### Hardware: The ESP32
 
-For this chapter, we will use the ESP32 (e.g., standard ESP32 DevKit or an M5StickC Plus). The ESP32 is highly recommended for micro-ROS due to its powerful dual-core processor, ample RAM, and built-in Wi-Fi and Bluetooth, making it ideal for untethered robotic applications.
+For this chapter, we will use the ESP32 (e.g., standard [ESP32 DevKit](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html) or an [M5StickC Plus](https://docs.m5stack.com/en/core/m5stickc_plus)). The ESP32 is highly recommended for micro-ROS due to its powerful dual-core processor, ample RAM, and built-in Wi-Fi and Bluetooth, making it ideal for untethered robotic applications.
 
-### Software Setup: Arduino IDE / PlatformIO
+### Software Setup: [Arduino IDE](https://www.arduino.cc/en/software/) / [PlatformIO](https://platformio.org)
 
 You can develop micro-ROS firmware using standard embedded toolchains:
 
