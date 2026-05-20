@@ -450,8 +450,7 @@ ros2 control list_controllers
 ```bash
 ros2 run rqt_plot rqt_plot
 ```
-
-    *(Subscribe to `/joint_states` and plot the velocity of both wheels).*
+*(Subscribe to `/joint_states` and plot the velocity of both wheels).*
 
 **4\. Publish a constant velocity command:**
 
@@ -471,7 +470,7 @@ For every adjustment you make below, you will follow this exact cycle:
 
 4.  Observe the `/joint_states` velocity curves in `rqt_plot`.
 
-### Step A: Tuning the Proportional Gain ($K_p$)
+#### Step A: Tuning the Proportional Gain ($K_p$)
 
 The proportional term acts like a spring. The further the actual velocity is from the target velocity, the harder it pushes the motor.
 
@@ -496,7 +495,7 @@ gains:
 
 You want to find the "sweet spot" where the velocity shoots up quickly, briefly **overshoots** the target line (goes above 0.5 rad/s), and then bounces (oscillates) once or twice before settling. Once you see this slight bouncing, **stop adjusting $K_p$**.
 
-### Step B: Tuning the Derivative Gain ($K_d$)
+#### Step B: Tuning the Derivative Gain ($K_d$)
 
 The derivative term acts as a shock absorber. It looks at the *rate of change* of the error. If the velocity is changing too rapidly (like when bouncing from a high $K_p$), it applies resistance to smooth it out.
 
@@ -520,7 +519,7 @@ gains:
 
 You are aiming for **critical damping**. The velocity curve should shoot up to the target line quickly, round off smoothly right as it hits the target, and stay perfectly flat. There should be zero bouncing.
 
-### Step C: Tuning the Integral Gain ($K_i$)
+#### Step C: Tuning the Integral Gain ($K_i$)
 
 The integral term looks at the past. It accumulates past errors over time. Sometimes, due to simulated friction or weight, $K_p$ and $K_d$ alone cannot push the wheel all the way to the target (e.g., it settles at 0.48 rad/s instead of 0.5 rad/s). This is called **steady-state error**.
 
