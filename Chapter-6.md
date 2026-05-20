@@ -1,6 +1,6 @@
-# Embedded Robotics with micro-ROS (ESP32)
+# Embedded Robotics with micro-ROS
 
-While high-level algorithms like Navigation2 run on powerful computers, the actual movement of a robot relies on low-level hardware---motors, encoders, and embedded microcontrollers. This chapter bridges the gap between the ROS 2 software stack and the physical world by introducing micro-ROS, enabling microcontrollers like the ESP32 to act as first-class ROS 2 nodes.
+While high-level algorithms like Navigation2 run on powerful computers, the actual movement of a robot relies on low-level hardware — motors, encoders, and embedded microcontrollers. This chapter bridges the gap between the ROS 2 software stack and the physical world by introducing micro-ROS, enabling microcontrollers to act as first-class ROS 2 nodes.
 
 ## 6.1 Introduction to [micro-ROS](https://micro.vulcanexus.org)
 
@@ -10,7 +10,7 @@ Historically, integrating microcontrollers (MCUs) with ROS required custom seria
 
 -   **Real-time execution:** MCUs excel at handling strict timing requirements for reading encoders or driving PWM signals.
 
--   **Low-cost & Energy-efficient:** MCUs consume a fraction of the power of a Single Board Computer (SBC) like a Raspberry Pi.
+-   **Low-cost & Energy-efficient:** MCUs consume a fraction of the power of a single-board computer (SBC) like a Raspberry Pi.
 
 -   **Direct Integration:** Hardware sensors and actuators publish and subscribe directly to ROS 2 topics, utilizing standard ROS 2 message types.
 
@@ -20,7 +20,7 @@ Standard ROS 2 relies on robust DDS (Data Distribution Service) implementations 
 
 ### Overview of the micro-ROS Agent
 
-Because the MCU is running a lightweight client, it cannot directly participate in the standard ROS 2 DDS network. It requires a **micro-ROS Agent**. The Agent runs on your main PC or SBC, acting as a proxy. It receives the lightweight XRCE-DDS messages from the MCU and translates them into standard DDS messages for the rest of your ROS 2 network.
+Because the MCU is running a lightweight client, it cannot directly participate in the standard ROS 2 DDS network. It requires a **micro-ROS Agent**. The Agent runs on your main PC or SBC and acts as a proxy. It receives the lightweight XRCE-DDS messages from the MCU and translates them into standard DDS messages for the rest of your ROS 2 network.
 
 * * * * *
 
