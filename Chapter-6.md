@@ -311,17 +311,14 @@ Micro XRCE-DDS's lightweight nature makes it ideal for environments with strict 
 
 ### 🔗 References: Robots for Learning
 
-- 🤖 [Linorobot2](https://github.com/linorobot/linorobot2)  
+- 🚜 [Linorobot2](https://github.com/linorobot/linorobot2)  
   Open‑source multi‑drive robot platform (diff drive, skid‑steer, mecanum, ackermann) with ROS 2 integration. Ideal for teaching navigation and SLAM.
 
-- ⚙️ [Yahboom MicroROS ESP32 Robot](https://www.yahboom.net/study/MicroROS-ESP32)  
+- 🚜 [Yahboom MicroROS ESP32 Robot](https://www.yahboom.net/study/MicroROS-ESP32)  
   Educational robot kit using ESP32 + micro‑ROS. Includes tutorials for Wi‑Fi and serial transport, perfect for embedded ROS 2 labs.
 
-- 🛠️ [Husarion](https://husarion.com/)  
-  Provides autonomous mobile robot platforms (ROSbot series) with ROS 2 support. Useful for project‑based learning in localization and path planning.
+- 🚜 [Husarion ROSbot Manual](https://husarion.com/manuals/rosbot/)  
+  Official documentation for ROSbot 2R, 2 PRO, and ROSbot 3. Provides hardware specifications, setup guides, and ROS 2 navigation examples. Excellent for students learning autonomous mobile robotics with `ros2_control` and Nav2.
 
-- 🚜 [AgileX Robotics](https://www.agilex.ai/)  
-  Industrial‑grade mobile robots (Scout, Hunter, Bunker) widely used in research labs. Supports ROS 2 navigation stacks for outdoor robotics.
-
-- 🦾 [Elephant Robotics MyCobot](https://www.elephantrobotics.com/en/mycobot-en/)  
-  Affordable collaborative robotic arms with ROS 2 drivers. Great for teaching manipulation, kinematics, and integration with `ros2_control`.
+- 🚜 [LIMO‑Cobot (AgileX LIMO Pro + Elephant Robotics MyCobot)](https://www.elephantrobotics.com/en/limo-cobot-en)  
+  A compound robot platform combining mobile navigation and collaborative manipulation. Can support ROS 2 Humble with micro‑ROS bridging for embedded hardware.
