@@ -57,7 +57,7 @@ The system is built upon six core components:
 
 The `bt_navigator` acts as the central decision-maker of the Nav2 stack.
 
--   **Concept:** It uses **Behavior Trees (BTs)** - an XML-defined hierarchical structure - to coordinate complex navigation tasks.
+-   **Concept:** It uses **Behavior Trees (BTs)**, an XML-defined hierarchical structure, to coordinate complex navigation tasks.
 
 -   **Role:** The navigator orchestrates the overall mission by actively communicating with independent task servers (planners, controllers, and recoveries) over ROS interfaces. Based on the real-time status returned by these servers, the Behavior Tree dictates the robot's next logical action.
 
