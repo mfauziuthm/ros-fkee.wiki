@@ -398,13 +398,94 @@ Before launching navigation, you must tune the math equation that drives the mot
 
 5.  **The Iterative Tuning Loop:**
 
-    For each adjustment below, edit `ros2_controllers.yaml`, save, restart Gazebo, and observe the `rqt_plot` curve:
+For every adjustment you make below, you will follow this exact cycle:
 
-    -   **Step A: Proportional ($K_p$):** Start with $K_i = 0$, $K_d = 0$. Gradually increase `p` (e.g., 1.0, 5.0, 10.0). **Goal:** The curve should quickly rise, slightly overshoot the 0.5 target, and bounce. Stop increasing `p` when you see this oscillation.
+1.  Edit `config/ros2_controllers.yaml` and save.
 
-    -   **Step B: Derivative ($K_d$):** Keep your $K_p$. Slowly increase `d` (e.g., 0.01, 0.1, 0.5) to act as a damper. **Goal:** The curve should shoot up and flatten out perfectly on the target line with zero bouncing (critical damping).
+2.  Restart the Gazebo simulation and the `ros2_control` nodes.
 
-    -   **Step C: Integral ($K_i$):** If the flattened line sits slightly below the target (steady-state error), introduce a small `i` (e.g., 0.05). **Goal:** This closes the final tiny gap over 1-2 seconds. Always keep `i_clamp: 5.0` to prevent integral windup (crashing the physics engine if the robot hits a wall).
+3.  Publish your constant velocity command: `ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5}, angular: {z: 0.0}}"`
+
+4.  Observe the `/joint_states` velocity curves in `rqt_plot`.
+
+### Step A: Tuning the Proportional Gain ($K_p$)
+
+The proportional term acts like a spring. The further the actual velocity is from the target velocity, the harder it pushes the motor.
+
+**1\. Initial Setup:**
+
+Open your `ros2_controllers.yaml` and isolate the $K_p$ term by zeroing out the others.
+
+```yaml
+gains:
+  left_wheel_joint: {p: 1.0, i: 0.0, d: 0.0, i_clamp: 5.0, antiwindup: true}
+  right_wheel_joint: {p: 1.0, i: 0.0, d: 0.0, i_clamp: 5.0, antiwindup: true}
+
+```
+
+**2\. Observation & Adjustment:**
+
+-   **If the response is too slow:** The velocity curve slowly ramps up and takes seconds to reach the target line. **Action:** Double the `p` value (e.g., from 1.0 to 2.0, then 4.0).
+
+-   **If the response is erratic:** The velocity spikes violently above the target and drops down below it continuously without stopping. **Action:** Cut the `p` value in half.
+
+**3\. The Goal:**
+
+You want to find the "sweet spot" where the velocity shoots up quickly, briefly **overshoots** the target line (goes above 0.5 rad/s), and then bounces (oscillates) once or twice before settling. Once you see this slight bouncing, **stop adjusting $K_p$**.
+
+### Step B: Tuning the Derivative Gain ($K_d$)
+
+The derivative term acts as a shock absorber. It looks at the *rate of change* of the error. If the velocity is changing too rapidly (like when bouncing from a high $K_p$), it applies resistance to smooth it out.
+
+**1\. Initial Setup:**
+
+Keep the $K_p$ value you found in Step A. Start with a very small $K_d$ value.
+
+```yaml
+gains:
+  left_wheel_joint: {p: 4.0, i: 0.0, d: 0.01, i_clamp: 5.0, antiwindup: true}
+
+```
+
+**2\. Observation & Adjustment:**
+
+-   **If the curve still bounces (under-damped):** The shock absorber is too weak. **Action:** Gradually increase `d` (e.g., 0.01, 0.05, 0.1).
+
+-   **If the curve becomes sluggish again (over-damped):** You added too much friction, and now the wheel is fighting itself to reach the target speed. **Action:** Decrease `d`.
+
+**3\. The Goal:**
+
+You are aiming for **critical damping**. The velocity curve should shoot up to the target line quickly, round off smoothly right as it hits the target, and stay perfectly flat. There should be zero bouncing.
+
+### Step C: Tuning the Integral Gain ($K_i$)
+
+The integral term looks at the past. It accumulates past errors over time. Sometimes, due to simulated friction or weight, $K_p$ and $K_d$ alone cannot push the wheel all the way to the target (e.g., it settles at 0.48 rad/s instead of 0.5 rad/s). This is called **steady-state error**.
+
+**1\. Observation:**
+
+Zoom in closely on your `rqt_plot` graph. If your flattened line from Step B is perfectly on 0.5, **skip this step entirely**. You do not need $K_i$.
+
+**2\. Initial Setup (If Needed):**
+
+If there is a steady-state error, introduce a very small $K_i$ value.
+
+```yaml
+gains:
+  left_wheel_joint: {p: 4.0, i: 0.05, d: 0.1, i_clamp: 5.0, antiwindup: true}
+
+```
+
+**3\. The Importance of `i_clamp` (Anti-Windup):**
+
+Because $K_i$ accumulates error over time, it can be dangerous. Imagine your simulated robot gets stuck against a wall. The target speed is 0.5, but the actual speed is 0.0. The integral term will accumulate that error indefinitely, eventually requesting a billion volts of torque and crashing the Gazebo physics engine (called "integral windup").
+
+The `i_clamp: 5.0` parameter sets a hard limit on how much accumulated torque the integral term is allowed to request. Always ensure this is set when using $K_i$.
+
+**4\. The Goal:**
+
+With a small $K_i$ applied, you should watch the velocity curve in `rqt_plot` hit 0.48, and then slowly creep up over the next 1-2 seconds until it perfectly matches 0.5.
+
+Once your curves are sharp, clean, and exact, your simulated motors are ready to reliably receive complex, rapidly changing commands from Nav2's local planner.
 
 ### Step 5: Fetch and Customize Nav2 Parameters
 
