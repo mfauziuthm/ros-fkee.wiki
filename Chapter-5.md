@@ -27,7 +27,7 @@ To answer these questions, autonomous systems generally operate on a continuous 
 ![Concept of an Autonomous Navigation System](https://github.com/mfauziuthm/ros-fkee/blob/main/Figure/concept_of_autonomous_navigation_system.png)
 * * * * *
 
-## 5.2 Introduction to Navigation2 (Nav2)
+## 5.2 Introduction to [Navigation2 (Nav2)](https://docs.nav2.org/index.html)
 
 With the conceptual foundation established, we can look at how these theories are implemented in the ROS 2 ecosystem. Navigation2 (Nav2) is the spiritual successor to the original ROS 1 Navigation Stack. It is a production-grade framework that provides the "Plan" and parts of the "Sense" and "Act" capabilities for mobile robots.
 
@@ -103,7 +103,7 @@ The Smoother Server provides additional quality improvements to the planned path
 
 ---
 
-### Integration with `ros2_control`
+### Integration with [`ros2_control`](https://control.ros.org/jazzy/index.html)
 
 Nav2 does not directly control hardware. Instead, it computes and publishes velocity commands to the `/cmd_vel` topic (as `geometry_msgs/msg/Twist` messages). It is the job of `ros2_control` to subscribe to these high-level velocity commands and translate them into low-level motor signals (e.g., individual wheel speeds) tailored to the robot's specific kinematics.
 
@@ -113,7 +113,7 @@ Nav2 does not directly control hardware. Instead, it computes and publishes velo
 
 #### ✨ Key Benefits
 - **Hardware Abstraction**  
-  Provides a standardized interface so the same navigation stack can work with different robots (2WD, 4WD, manipulators, etc.) without rewriting control logic.
+  Provides a standardized interface so the same navigation stack can work with different robots (2WD, 4WD, manipulators, etc.) without requiring control logic to be rewritten.
 
 - **Controller Management**  
   Supports modular controllers (e.g., `diff_drive_controller`, `joint_trajectory_controller`) that can be loaded, started, stopped, or swapped dynamically.
