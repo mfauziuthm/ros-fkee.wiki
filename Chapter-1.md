@@ -59,8 +59,8 @@ ROS operates as a computation graph—a peer-to-peer network of independent prog
 * **✉️ Messages:** The actual data structure being transmitted (e.g., an integer or a 3D point cloud).
 * **🗣️ Publishers & Subscribers:** A node *publishes* data to a topic, and other nodes *subscribe* to listen to that data.
 
-## 🌐 1.6 ROS 2 Distributions & Ecosystem
-**ROS 2 Jazzy Jalisco:**
+## 🌐 1.6 ROS 2 Ecosystem
+
 In this course, we use **ROS 2 Jazzy Jalisco** (released May 2024 for Ubuntu 24.04 LTS). It is a Long Term Support release, meaning it will receive stability updates until May 2029.
 
 **The Ecosystem Structure:**
