@@ -31,6 +31,8 @@ To answer these questions, autonomous systems generally operate on a continuous 
 
 With the conceptual foundation established, we can look at how these theories are implemented in the ROS 2 ecosystem. Navigation2 (Nav2) is the spiritual successor to the original ROS 1 Navigation Stack. It is a production-grade framework that provides the "Plan" and parts of the "Sense" and "Act" capabilities for mobile robots.
 
+---
+
 ### 🎯 Purpose of Nav2 in Robotics
 
 Nav2 helps robots move safely and intelligently.  
@@ -41,6 +43,7 @@ It doesn’t just find the shortest path — it also:
 
 All of this is coordinated using a **Behavior Tree**, which lets developers define how the robot should act in different situations.
 
+---
 
 ### 🔀 Navigation 2 (Nav2) Architecture
 
@@ -98,6 +101,8 @@ The Smoother Server provides additional quality improvements to the planned path
 
 -   **Role:** It removes sharp corners and ensures continuous curvature, guaranteeing dynamic feasibility for the commands. This results in smoother execution by the Controller, reducing mechanical wear and producing a more natural movement profile.
 
+---
+
 ### Integration with `ros2_control`
 
 Nav2 does not directly control hardware. Instead, it computes and publishes velocity commands to the `/cmd_vel` topic (as `geometry_msgs/msg/Twist` messages). It is the job of `ros2_control` to subscribe to these high-level velocity commands and translate them into low-level motor signals (e.g., individual wheel speeds) tailored to the robot's specific kinematics.
@@ -121,17 +126,6 @@ Nav2 does not directly control hardware. Instead, it computes and publishes velo
 
 - **Feedback Loop**  
   Controllers not only send commands but also publish feedback (odometry, joint states). This ensures Nav2 receives accurate state information for localization and planning.
-
----
-
-### 📌 Example: Differential Drive Robot
-For a 2WD robot:
-- Nav2 publishes velocity commands (`/cmd_vel`).
-- `diff_drive_controller` converts these into left/right wheel speeds.
-- The hardware interface (real or simulated) applies those speeds to the motors.
-- Odometry is computed and published back to `/odom` and `tf`, closing the loop.
-
-![ROS2 Control Workflow Diagram](https://copilot.microsoft.com/th/id/BCO.173a6e12-8f10-4967-923d-ede42dbb7bde.png)
 
 * * * * *
 
