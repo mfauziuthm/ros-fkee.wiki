@@ -1,4 +1,4 @@
-## **BEE41603 ROS @ FKEE-UTHM**
+## **BEE41603 ROS-FKEE @ UTHM**
 ### [🏠 Course Home](Home)
 ---
 ### 📚 1. Lecture Notes
