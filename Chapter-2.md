@@ -310,8 +310,6 @@ Open a terminal and practice these essential tasks:
 - Use `chmod` to make it executable.  
 - Try to find where your ROS 2 global setup script is located using `ls /opt/ros/`.  
 
----
-
 **Exercise 2: Python and C++ OOP**  
 Create a class `Robot` that takes a `name` and `battery_level`. Add a method `check_status` that prints: `"Robot [name] is at [level]%."`
 
