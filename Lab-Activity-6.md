@@ -18,7 +18,7 @@
 
 ### Step 1: Workspace Setup and Prerequisite Integration
 
-You will utilize the simulated Gazebo environment constructed in Lab 5. Ensure your ROS 2 workspace is actively sourced.
+You will utilize the simulated Gazebo environment constructed in [Lab Activity 5: Teleoperation & Open Loop Control](Lab-Activity-5). Ensure your ROS 2 workspace is actively sourced.
 
 1.  Open a terminal emulator and navigate to your ROS 2 workspace source directory:
 
