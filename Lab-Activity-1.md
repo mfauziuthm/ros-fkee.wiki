@@ -138,7 +138,7 @@ If the listener terminal prints messages matching the talker terminal, your ROS 
 **Step 2: Building the micro-ROS Agent 🏗️**
 Open a Terminal and run:
 1. `mkdir -p ~/microros_ws/src`
-2. `cd ~/microros_ws`
+2. `cd ~/microros_ws/src`
 3. `git clone -b jazzy https://github.com/micro-ROS/micro_ros_setup.git src/micro_ros_setup`
 4. `sudo apt update && rosdep update`
 5. `rosdep install --from-paths src --ignore-src -y`
