@@ -53,6 +53,7 @@ This course does not have a final exam. The continuous assessment is distributed
 * [Lab Activity 3: Advanced Communication (Services)](Lab-Activity-3)
 * [Lab Activity 4: Robot Architecture & Transforms (URDF & Launch)](Lab-Activity-4)
 * [Lab Activity 5: Teleoperation & Open Loop Control](Lab-Activity-5)
+* [Lab Activity 6: Autonomous Navigation](Lab-Activity-6)
 
 ---
 
