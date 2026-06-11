@@ -1,4 +1,4 @@
-🔬 Autonomous Navigation Stack Setup (Online Modality)
+🔬 Autonomous Navigation (Online Modality)
 ===================================================================
 
 **Software Requirements:** Ubuntu 24.04 (native or WSL2), ROS 2 Jazzy Jalisco, Gazebo Harmonic
