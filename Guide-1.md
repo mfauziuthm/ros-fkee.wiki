@@ -33,8 +33,8 @@ RUN apt-get update && apt-get install -y \
     python3-pyaudio \
     joystick \
     jstest-gtk \
-    gazebo11 \
-    libgazebo11-dev \
+    gazebo \
+    libgazebo-dev \
     ros-$ROS_DISTRO-gazebo-ros-pkgs \
     ros-$ROS_DISTRO-gazebo-ros \
     # --- SLAM Toolbox + Nav2 stack ---
