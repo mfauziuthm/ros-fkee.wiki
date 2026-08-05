@@ -1,5 +1,3 @@
-📦 Complete ROS 2 Humble Docker Setup Guide
-===========================================
 > Note: Tested on Ubuntu 26.04 
 
 
