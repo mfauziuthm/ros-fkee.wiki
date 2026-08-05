@@ -37,6 +37,16 @@ RUN apt-get update && apt-get install -y \
     libgazebo11-dev \
     ros-$ROS_DISTRO-gazebo-ros-pkgs \
     ros-$ROS_DISTRO-gazebo-ros \
+    # --- SLAM Toolbox + Nav2 stack ---
+    ros-$ROS_DISTRO-slam-toolbox \
+    ros-$ROS_DISTRO-nav2-bringup \
+    ros-$ROS_DISTRO-nav2-controller \
+    ros-$ROS_DISTRO-nav2-planner \
+    ros-$ROS_DISTRO-nav2-lifecycle-manager \
+    ros-$ROS_DISTRO-nav2-map-server \
+    ros-$ROS_DISTRO-nav2-amcl \
+    ros-$ROS_DISTRO-nav2-costmap-2d \
+    ros-$ROS_DISTRO-nav2-rviz-plugins \
  && rm -rf /var/lib/apt/lists/*
 
 # Constraints for numpy
