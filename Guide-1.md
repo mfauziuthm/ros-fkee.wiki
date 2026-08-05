@@ -76,6 +76,8 @@ services:
       - DISPLAY=${DISPLAY}
       - QT_X11_NO_MITSHM=1
       - LIBGL_ALWAYS_SOFTWARE=1
+      - ROS_DISTRO=humble
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp   # Explicit DDS middleware
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - ~/workspaces/ros2_workshop:/root/ros2_ws
@@ -86,7 +88,6 @@ services:
       - /dev/snd:/dev/snd             # Audio Devices
     stdin_open: true
     tty: true
-
 ```
 
 ### 3\. ⌨️ Quick `nano` Editor Controls
