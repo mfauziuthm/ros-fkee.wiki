@@ -23,3 +23,6 @@
 ### 🤖 4. Teaching Tool
 * [Robot 1: Segway Nova Carter P1](Segway-Nova-Carter-P1)
 ---
+### 🤖 5. Guide
+* [Robot 1: Segway Nova Carter P1](Segway-Nova-Carter-P1)
+---
