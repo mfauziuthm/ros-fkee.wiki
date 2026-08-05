@@ -7,34 +7,36 @@
 Place this file in your project directory (`~/workspaces/ros2_workshop/Dockerfile`):
 
 ```Dockerfile
-# Base image: ROS 2 Humble (Ubuntu 22.04)
-FROM ros:humble-ros-base
+# Base image: ROS 2 Humble Desktop (Ubuntu 22.04)
+FROM osrf/ros:humble-desktop
 
 # Set ROS distro environment variable
 ENV ROS_DISTRO=humble
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Install ROS packages + system dependencies
-RUN apt-get update && apt-get install -y\
-    tree\
-    nano\
-    ros-$ROS_DISTRO-teleop-twist-keyboard\
-    ros-$ROS_DISTRO-teleop-twist-joy\
-    ros-$ROS_DISTRO-joy\
-    ros-$ROS_DISTRO-twist-mux\
-    ros-$ROS_DISTRO-usb-cam\
-    ros-$ROS_DISTRO-camera-calibration\
-    ros-$ROS_DISTRO-vision-msgs\
-    ros-$ROS_DISTRO-turtlesim\
-    ros-$ROS_DISTRO-rqt\
-    ros-$ROS_DISTRO-rqt-common-plugins\
-    python3-pip\
-    python3-colcon-common-extensions\
-    libzbar0\
-    portaudio19-dev\
-    python3-pyaudio\
-    joystick\
-    jstest-gtk\
+RUN apt-get update && apt-get install -y \
+    tree \
+    nano \
+    ros-$ROS_DISTRO-teleop-twist-keyboard \
+    ros-$ROS_DISTRO-teleop-twist-joy \
+    ros-$ROS_DISTRO-joy \
+    ros-$ROS_DISTRO-twist-mux \
+    ros-$ROS_DISTRO-usb-cam \
+    ros-$ROS_DISTRO-camera-calibration \
+    ros-$ROS_DISTRO-vision-msgs \
+    ros-$ROS_DISTRO-turtlesim \
+    python3-pip \
+    python3-colcon-common-extensions \
+    libzbar0 \
+    portaudio19-dev \
+    python3-pyaudio \
+    joystick \
+    jstest-gtk \
+    gazebo11 \
+    libgazebo11-dev \
+    ros-$ROS_DISTRO-gazebo-ros-pkgs \
+    ros-$ROS_DISTRO-gazebo-ros \
  && rm -rf /var/lib/apt/lists/*
 
 # Constraints for numpy
@@ -42,11 +44,10 @@ RUN echo "numpy<2.0.0" > /constraints.txt
 ENV PIP_CONSTRAINT=/constraints.txt
 
 # Automatically source ROS 2 setup in every bash session
-RUN echo "source /opt/ros/humble/setup.bash" >> /root/.bashrc
+RUN echo "source /opt/ros/$ROS_DISTRO/setup.bash" >> /root/.bashrc
 
 # Set default working directory inside container
 WORKDIR /root/ros2_ws
-
 ```
 
 ### 2\. `docker-compose.yml`
